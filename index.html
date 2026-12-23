@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<title>仙草共鸣计算器</title>
+<meta name="description" content="一个《斗罗大陆：猎魂世界》仙草共鸣计算器。填入现有的仙草和想做的武魂个数，就能算出最省的方案或最少要开几个自选，并把每个武魂两页的点法画成花盘，标出每一格要点到几级。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0e1d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Only the characters used on this page. New words need theirs added to text=. -->
+<link id="fonts" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@500;700;900&amp;display=swap&amp;text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C3%97%E2%80%9C%E2%80%9D%E2%80%A6%E2%86%92%E2%88%92%E2%91%A0%E2%91%A1%E2%91%A2%E2%91%A3%E2%91%A4%E2%91%A5%E2%91%A6%E2%91%A7%E2%91%A8%E2%91%A9%E2%91%AA%E2%91%AB%E2%91%AC%E2%91%AD%E2%91%AE%E2%91%AF%E2%91%B0%E2%91%B1%E2%91%B2%E2%91%B3%E2%94%94%E3%80%80%E3%80%81%E3%80%82%E3%80%8A%E3%80%8B%E3%80%90%E3%80%91%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%8E%E4%B8%96%E4%B8%A4%E4%B8%AA%E4%B9%88%E4%B9%8B%E4%B9%9F%E4%BA%8C%E4%BA%9B%E4%BB%96%E4%BB%99%E4%BB%A3%E4%BB%A5%E4%BC%9A%E4%BD%8F%E4%BD%93%E4%BD%A0%E4%BD%BF%E4%BE%A7%E4%BF%9D%E4%BF%A1%E4%BF%AE%E5%81%9A%E5%81%9C%E5%83%8F%E5%85%85%E5%85%88%E5%85%A5%E5%85%A8%E5%85%AB%E5%85%B0%E5%85%B1%E5%85%B3%E5%85%B6%E5%85%B7%E5%86%8D%E5%86%99%E5%86%B0%E5%86%B3%E5%87%8F%E5%87%A0%E5%87%BA%E5%88%99%E5%88%9A%E5%88%B0%E5%88%B6%E5%88%B7%E5%89%8D%E5%89%A9%E5%8A%A0%E5%8A%A8%E5%8A%A9%E5%8E%BB%E5%8F%82%E5%8F%8A%E5%8F%91%E5%8F%AA%E5%8F%AF%E5%8F%B3%E5%90%84%E5%90%88%E5%90%8C%E5%90%AB%E5%92%8C%E5%93%81%E5%93%AA%E5%95%86%E5%99%A8%E5%9B%A2%E5%9B%BE%E5%9C%86%E5%9C%A8%E5%9C%B0%E5%9D%87%E5%A1%AB%E5%A2%9E%E5%A4%8D%E5%A4%96%E5%A4%9A%E5%A4%9F%E5%A4%A7%E5%A4%B1%E5%A5%87%E5%A5%BD%E5%A7%8B%E5%A8%87%E5%AD%97%E5%AE%8C%E5%AE%98%E5%AE%9A%E5%AE%B6%E5%AF%B9%E5%AF%BC%E5%B0%8F%E5%B0%91%E5%B0%B1%E5%B0%BD%E5%B7%A5%E5%B7%A6%E5%B7%AE%E5%B7%B1%E5%B7%B2%E5%B9%B6%E5%B9%BD%E5%BA%8F%E5%BC%80%E5%BC%BA%E5%BD%92%E5%BE%A1%E5%BE%AE%E5%BF%83%E5%BF%B5%E6%80%8E%E6%80%9D%E6%80%BB%E6%83%B3%E6%88%8F%E6%88%90%E6%88%91%E6%88%96%E6%89%80%E6%89%87%E6%89%BE%E6%8A%8A%E6%8B%A9%E6%8C%89%E6%8D%A2%E6%8E%A5%E6%8E%A7%E6%8E%A8%E6%90%AD%E6%92%A4%E6%92%AD%E6%94%B6%E6%94%B9%E6%94%BB%E6%94%BE%E6%95%8F%E6%95%B0%E6%96%97%E6%96%AD%E6%96%B0%E6%96%B9%E6%97%81%E6%97%A0%E6%97%A7%E6%97%B6%E6%98%AF%E6%99%B6%E6%9A%82%E6%9B%B4%E6%9C%80%E6%9C%89%E6%9C%9B%E6%9D%83%E6%9D%8F%E6%9D%A5%E6%9E%9C%E6%9E%9D%E6%9F%A5%E6%A0%87%E6%A0%AA%E6%A0%B7%E6%A0%B8%E6%A0%BC%E6%A1%88%E6%AD%A3%E6%AD%A6%E6%AF%8F%E6%AF%94%E6%B0%B4%E6%B2%A1%E6%B3%95%E6%B6%88%E6%B8%85%E6%B8%B8%E7%81%AB%E7%81%B5%E7%82%B9%E7%83%88%E7%89%87%E7%89%88%E7%8B%AC%E7%8C%8E%E7%8E%89%E7%8E%A9%E7%8E%AF%E7%8E%B0%E7%93%A3%E7%94%9F%E7%94%A8%E7%94%B1%E7%94%BB%E7%95%8C%E7%96%8F%E7%9A%84%E7%9B%98%E7%9B%AE%E7%9B%B8%E7%9C%81%E7%9C%8B%E7%9F%A5%E7%A1%AE%E7%A4%BA%E7%A7%8B%E7%A7%8D%E7%A7%92%E7%A8%8B%E7%A9%BA%E7%A9%BF%E7%AB%8B%E7%AC%AC%E7%AD%89%E7%AE%97%E7%B0%BF%E7%B3%BB%E7%BA%A2%E7%BA%A7%E7%BB%92%E7%BB%93%E7%BB%98%E7%BB%A2%E7%BB%AE%E7%BC%BA%E7%BD%97%E8%80%97%E8%82%A0%E8%83%BD%E8%84%82%E8%87%AA%E8%87%B3%E8%88%AA%E8%89%B2%E8%8A%9D%E8%8A%AC%E8%8A%B1%E8%8A%B3%E8%8D%89%E8%8D%90%E8%8F%8A%E8%97%8F%E8%A1%80%E8%A1%8C%E8%A1%A1%E8%A1%A8%E8%A6%81%E8%A7%84%E8%A7%92%E8%AE%A1%E8%AE%A4%E8%AF%95%E8%AF%9D%E8%AF%B7%E8%B0%81%E8%B4%A5%E8%B5%B7%E8%B6%B3%E8%B7%B3%E8%BE%83%E8%BE%85%E8%BF%91%E8%BF%98%E8%BF%99%E8%BF%9C%E8%BF%9E%E9%80%82%E9%80%89%E9%80%9A%E9%81%93%E9%83%A8%E9%85%8D%E9%87%8C%E9%87%8F%E9%87%91%E9%92%9F%E9%94%80%E9%97%B4%E9%98%B2%E9%98%B6%E9%99%86%E9%99%90%E9%9A%90%E9%9B%B6%E9%9C%80%E9%9C%B2%E9%9D%9E%E9%9D%A2%E9%A1%B5%E9%A1%BA%E9%A2%9C%E9%A2%9D%E9%A6%99%E9%AA%A8%E9%AD%82%E9%B8%A3%E9%BB%84%E9%BE%99%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9A%EF%BC%9B%EF%BC%9F">
+<script>{const l=document.getElementById("fonts"),on=()=>l.media="all";l.sheet?on():l.addEventListener("load",on)}</script>
+<style>
+:root{color-scheme:light;--paper:#d6d7df;--bg:#f6f8fd;--panel:#ebecf4;--raise:#fff;--line:#b4b7c9;--edge:#6c74a8;--deep:#4a528c;--text:#3a4061;--soft:#53587a;--bronze:#7c4900;--bad:#9c2f1f;--amber:#7c4900;--x:#d0405a;--y:#a94eac;--w:#8a9860;--c:#c08419;--d:#cf3f78;--r:clamp(44px,9vw,104px);
+--room:radial-gradient(34% 26% at 86% 4%,#6b6d78 0,transparent),radial-gradient(22% 20% at 4% 12%,#5a2a68,transparent),radial-gradient(16% 14% at 0 36%,#7a5a2c,transparent),radial-gradient(40% 16% at 38% 101%,#6d5a35,transparent),radial-gradient(46% 20% at 74% 101%,#2c5488,transparent),#0a0e1d}
+/* 大草 and 小草 in the colours of each type's real herbs */
+.t0{--c:#c08419;--d:#cf3f78}.t1{--c:#93449c;--d:#cb4a28}.t2{--c:#3a6bcb;--d:#2b8aac}.t3{--c:#a48a0e;--d:#5676cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgb(108 116 168/.18);background:#0a0e1d}
+body{margin:0;background:#0a0e1d;color:var(--text);font:400 16px/1.6 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,fieldset,ul{margin:0;padding:0}fieldset{border:0}ul{list-style:none}
+h1,h2,h3,.hanzi{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:700;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(28px,3.2vw,40px)}
+svg{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:3px solid #2f55c4;outline-offset:3px;border-radius:3px}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(18px,calc((100vw - 1200px)/2),env(safe-area-inset-left,0px))}
+main{display:block;background:var(--paper);border-radius:var(--r) 0 var(--r) 0;position:relative;z-index:1}
+.skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--bg);padding:10px 16px;z-index:9}.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:3px solid var(--deep);background:var(--deep);color:#fff;font:500 17px/1.2 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s}
+.btn:hover{background:#3b4378;border-color:#3b4378}.btn.line{background:var(--bg);color:var(--text);border-color:var(--edge)}.btn.line:hover{background:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* opening: the game card */
+.room{position:relative;background:var(--room);color:#494f6d;height:calc(100svh - 30px);min-height:560px;padding:clamp(14px,3.4vw,44px)}
+.card{position:relative;height:100%;max-width:1240px;margin:auto;background:var(--paper);border-radius:var(--r) 0 var(--r) 0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:clamp(8px,1.6vw,20px) clamp(20px,5vw,60px) clamp(22px,4vw,44px)}
+.card::after{content:"";position:absolute;inset:44px -11px -10px 30%;border:solid #8d8f9a;border-width:0 1.5px 1.5px 0;border-radius:0 0 calc(var(--r) + 8px) 0;opacity:.75;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 60%);mask:linear-gradient(90deg,transparent,#000 60%)}
+.hold{container-type:size;width:100%;height:100%;display:grid;grid-template-columns:100%;place-items:center}
+.comp{position:relative;width:min(100cqw + 20px,100cqh);aspect-ratio:1;container-type:size}
+.comp svg{position:absolute;inset:0;width:100%;height:100%}
+.win{position:absolute;inset:12.32%;border-radius:50%;overflow:hidden;isolation:isolate}.win img{display:block;width:100%;height:100%;border-radius:50%}.win::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1.35cqw #dcbc82,inset 0 -5cqw 9cqw -5cqw #dcbc82}
+.spin{animation:spin 160s linear infinite;transform-origin:0 0}@keyframes spin{to{transform:rotate(360deg)}}
+.txt{padding-top:clamp(10px,2vh,22px)}.txt{container-type:inline-size}.txt h1{font-weight:900;font-size:min(clamp(36px,6.4vw,62px),10.6cqw);line-height:1.15;color:#494f6d;display:flex;align-items:center;gap:0 .32em}
+.txt h1 b{font-weight:inherit;white-space:nowrap}.txt h1 small{font-size:.54em;font-weight:700;letter-spacing:.04em;margin-left:.3em;color:#555b7d}
+.txt h1 span{display:flex;gap:.18em}.txt h1 svg{width:.62em;height:.62em;border-radius:50%;box-shadow:0 0 0 2px #b3b4be}
+.rule{height:2px;background:#bcbdc6;margin:8px 4px;position:relative}.rule::before,.rule::after{content:"";position:absolute;top:-2.5px;width:7px;height:7px;background:#bcbdc6;rotate:45deg}.rule::before{left:-4px}.rule::after{right:-4px}
+.de{font-size:clamp(17px,2.5vw,23px);line-height:1.5}.de b{font-weight:400;color:#874a00}
+.rows{display:grid;gap:9px;margin-top:14px}
+.rows a{position:relative;display:flex;align-items:center;gap:20px;min-height:58px;padding:8px 22px;background:var(--bg);border:3px solid var(--edge);font-size:clamp(18px,2.7vw,24px);text-decoration:none;overflow:hidden;transition:background .2s}.rows a::before{content:"";width:9px;height:9px;background:#83869c;rotate:45deg;flex:none}
+.rows svg{position:absolute;right:0;top:0;height:100%;width:96px;transition:translate .25s}.rows a:hover{background:#fff}.rows a:hover svg{translate:4px 0}
+@media(min-aspect-ratio:115/100){.card{grid-template:minmax(0,1fr)/minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:36px;max-height:740px;top:50%;translate:0 -50%}}
+@media(max-width:620px){.rows a{min-height:50px}}
+
+.pause{min-height:44px;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;justify-self:start}.pause:hover{color:#fff}
+.still .turn,.still .spin{animation-play-state:paused!important}
+@media(max-width:999px){html{scroll-padding-bottom:92px}}
+
+/* planner */
+.plan{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;padding-top:clamp(36px,5vw,72px)}
+@media(min-width:1000px){.plan{grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:64px}}
+form{display:grid;gap:clamp(48px,5vw,64px)}
+.head{margin-bottom:22px}legend.head{width:100%;padding:0}.head h2,.boards h2{font-size:clamp(25px,2.5vw,32px);position:relative;padding-bottom:14px;margin-bottom:12px;color:#494f6d}.head h2::before,.boards h2::before{content:"";position:absolute;inset:auto 4px 0;height:2px;background:#bcbdc6}.head h2::after,.boards h2::after{content:"";position:absolute;left:0;right:0;bottom:-2.5px;height:7px;background:linear-gradient(#bcbdc6,#bcbdc6) 0/7px 7px no-repeat,linear-gradient(#bcbdc6,#bcbdc6) 100%/7px 7px no-repeat;-webkit-mask:conic-gradient(from 45deg at 3.5px 3.5px,#000 0 0) 0/7px 7px;clip-path:polygon(0 3.5px,3.5px 0,7px 3.5px,3.5px 7px,0 3.5px,calc(100% - 7px) 3.5px,calc(100% - 3.5px) 0,100% 3.5px,calc(100% - 3.5px) 7px,calc(100% - 7px) 3.5px)}.head p,.hint{color:var(--soft);max-width:62ch}.head p{margin-top:8px}.hint{font-size:15px;margin-top:14px}
+.pick{display:flex;flex-wrap:wrap;gap:2px;background:var(--edge);border:3px solid var(--edge)}
+.pick label{position:relative;cursor:pointer;flex:1 1 auto}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick span{display:grid;place-content:center;text-align:center;height:100%;min-height:60px;padding:8px 18px;background:var(--bg);line-height:1.35;transition:background .2s,color .2s}
+.pick small{font-size:13px;color:var(--soft)}
+.pick label:hover span{background:#fff}.pick input:checked+span{background:var(--deep);color:#fff;font-weight:500}.pick input:checked+span small{color:#dfe2f3}
+.pick input:focus-visible+span{outline:3px solid #7f9bff;outline-offset:-5px}
+@media(max-width:380px){#who span{padding-inline:4px;font-size:15px;white-space:nowrap}}
+.acts[hidden]{display:none}.zero{position:relative}#reset{position:absolute;top:-4px;right:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border:2px solid var(--edge);border-radius:14px 0 14px 0;background:var(--bg);color:var(--deep);font:500 16px/1 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s}#reset svg{width:19px;height:19px}#reset:hover{background:var(--deep);color:#fff}#reset:focus-visible{outline:3px solid #8a5a12;outline-offset:2px}
+.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}#form>div{container-type:inline-size}
+.fld img{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--g) 42%,transparent))}
+.full{display:block;font:400 13px/1.4 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--soft)}
+input[type=number]{width:100%;min-height:48px;padding:4px 12px;font:500 19px/1 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);border:2px solid #8a90b4;border-radius:0;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield;transition:border-color .2s}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+input[type=number]:hover{border-color:var(--deep)}input[type=number]:focus-visible{outline-offset:0}
+input::placeholder{color:var(--soft)}
+.use{display:block;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:12px;line-height:1.3}
+.use i{display:block;height:4px;background:#cfd2df;margin-bottom:8px;overflow:hidden}.use u{display:block;height:100%;background:var(--h);transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.use.lack{color:var(--bad)}.use.lack u{background:var(--bad)}.use.box{color:var(--amber)}.use.box u{background:var(--amber)}
+.count{background:var(--bg);border-radius:26px 0 26px 0;padding:16px 14px;display:grid;gap:14px;align-content:space-between}.count>div:first-child{display:flex;align-items:center;gap:10px}
+.count svg,.type header svg{width:40px;height:40px;flex:none}.count h3,.type h3{font-size:21px;line-height:1.1;white-space:nowrap}.count h3 small{display:block;margin-top:4px;font:400 12.5px/1 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--soft)}.count .cap{margin-left:auto}
+.bag{display:grid;gap:14px}
+.type{--n:2;background:radial-gradient(60% 80% at 0 100%,color-mix(in srgb,var(--c) 10%,transparent),transparent),radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--d) 10%,transparent),transparent),var(--bg);border-radius:34px 0 34px 0;padding:20px 18px 22px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
+.type header{grid-column:1/-1;display:flex;align-items:center;gap:12px}.fld{display:flex;align-items:center;gap:10px;margin-bottom:12px;line-height:1.35}.fld img{display:block;width:60px;height:60px;margin-left:-4px;flex:none}.fld b{display:block;font-weight:500;font-size:17px}.fld .full{white-space:nowrap}
+.all{--n:3;--c:var(--x);--d:var(--w)}form:not(.mix) .all{--n:2;--d:var(--y)}.own{--c:var(--bronze);--d:var(--edge)}
+.four{display:flex;padding-right:7px}.fld .four img{width:clamp(30px,10.5cqw,40px);height:auto;aspect-ratio:1;margin:0 -7px 0 0}
+@container(max-width:639px){.own .fld{flex-direction:column;align-items:flex-start;gap:6px}}
+@container(max-width:520px){.all{gap:16px 12px}.all .fld{flex-direction:column;gap:4px;text-align:center}.all .fld img{margin:0}.all .full{font-size:12px}.all .use{text-align:center;font-size:13px}.all input[type=number]{text-align:center;padding-inline:4px}}
+@container(max-width:310px){.count{padding-inline:10px}.count>div:first-child{gap:6px}.count svg{width:32px;height:32px}.count h3{font-size:19px}.count .cap{font-size:13px}}
+@container(min-width:600px){.counts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+@container(min-width:640px){.type{grid-template-columns:86px repeat(var(--n),minmax(0,1fr));gap:0 22px;padding:22px 26px 24px 22px;border-radius:44px 0 44px 0}.type header{grid-column:1;flex-direction:column;justify-content:center;gap:10px;padding-right:18px;border-right:1px solid #cdd0df}}
+.cap{display:block;font-size:14px;color:var(--soft);white-space:nowrap}
+.step{display:grid;grid-template-columns:minmax(34px,44px) minmax(28px,1fr) minmax(34px,44px);align-items:center;border:2px solid #8a90b4;background:var(--bg)}
+.step button{height:44px;border:0;background:none;color:var(--text);font:400 22px/1 "Noto Sans",sans-serif;cursor:pointer;touch-action:manipulation;transition:background .2s}.step button:hover{background:var(--raise)}
+.step input[type=number]{min-height:44px;height:44px;border:0;text-align:center;padding:0;font-size:20px;background:none}
+.type.off .use{visibility:hidden}
+.total{max-width:200px;margin-top:20px}.total label{display:block;margin-bottom:6px}
+form:not(.mix) .only,form:not(.free) .auto,.free .set{display:none!important}
+details{border-block:2px solid #bcbdc6}details[open]{padding-bottom:24px}
+summary{cursor:pointer;min-height:64px;display:flex;align-items:center;gap:14px;font:700 19px/1.3 "Noto Serif SC",serif;list-style:none}summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--deep)}footer a:hover{color:#fff}summary svg{width:18px;height:18px;flex:none;color:var(--bronze);transition:transform .25s}details[open] summary svg{transform:rotate(45deg)}
+.rank{display:grid;grid-template-columns:48px minmax(0,1fr) 9em;gap:0 18px;align-items:center;padding:4px 0}.rank output{font-size:15px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#9297b5}
+input[type=range]::-moz-range-track{height:3px;background:#9297b5}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:var(--deep);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--deep)}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--deep);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--deep)}
+
+@media(max-width:520px){.rank{grid-template-columns:48px minmax(0,1fr)}.rank output{grid-column:2;margin-top:-10px}.pick label{flex-basis:28%}}
+
+/* answer */
+#out{align-self:start;position:relative;background:var(--bg);border:3px solid var(--edge);border-radius:52px 0 52px 0;padding:32px 28px 30px;overflow:hidden;transition:background .3s,border-color .3s}
+@media(min-width:1000px){#out{position:sticky;top:28px}}
+#out.bad{background:#fdf3ef;border-color:#b0563f}#out.bad #verdict{color:var(--bad)}#out.ok{background:#eff8f0;border-color:#4b8d60}#out.ok #verdict{color:#22633a}#out.warn{background:#fef7df;border-color:#c99a2e}#out.warn #verdict{color:#6f4a00}.warn .ask{border-color:#e4d3a0}#plans [aria-pressed=false] .own{color:var(--amber)}
+#out>svg{position:absolute;right:-60px;top:-60px;width:120px;height:120px;opacity:.75}
+#out.busy>svg{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+#verdict{font-size:clamp(26px,2.4vw,30px);position:relative}#verdict small{display:block;margin-top:6px;font:500 18px/1.4 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei","PingFang SC","Microsoft YaHei",sans-serif}
+#why{margin-top:16px;color:var(--soft);position:relative}
+#open{margin-top:28px}#open:empty{display:none}.ask{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 10px;padding:14px 0 0;border-top:1px solid #cfd3e3;color:var(--text)}.bad .ask{border-color:#dfc3ba}.ask+.ask{margin-top:16px}.ask h3{font-size:18px}.ask p{font-size:15px;line-height:1;white-space:nowrap}.ask p b{margin-left:2px;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.ask .gap{color:var(--bad);font-weight:600}.ask ul,.ask .bar,.ask .ends{grid-column:1/-1}.ask ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px 8px;margin:0;padding:0;list-style:none}.ask li{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.35;color:var(--soft)}.ask li img{flex:none;width:40px;height:40px}.ask li b{display:block;font-size:17px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}.ask .bar{height:8px;border-radius:8px 0 8px 0;background:linear-gradient(90deg,var(--f) var(--w),#ead2c9 var(--w))}.ask.c{--f:#c08a2e}.ask.d{--f:#6c74a8}.ask .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}.ask .bar+.ends{margin-top:-5px}@media(min-width:1000px){.ask{gap:8px 10px;padding-top:10px}.ask+.ask{margin-top:10px}.ask ul{gap:6px 8px}.ask p b{font-size:25px}.ask .bar+.ends{margin-top:-3px}}#plans b{white-space:nowrap}#plans b span{margin-left:-.35em}@media(max-width:350px){#plans button b{font-size:13px}}@media(max-width:350px){#out{padding-inline:18px}}
+#plans{margin-top:22px;transition:opacity .2s}#plans.old{opacity:.45;pointer-events:none}#plans h3{font-size:20px}#plans .top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}#plans .top .sw{display:flex;align-items:center;gap:8px;width:auto;min-height:44px;margin:0;padding:0;border:0;background:none;font-size:14.5px;white-space:nowrap;color:var(--soft)}@media(max-width:350px){#plans .top h3{font-size:18px}#plans .top .sw{font-size:13px;gap:6px}}#plans .sw u{flex:none;position:relative;width:40px;height:24px;border-radius:12px;background:#a3a8c4;transition:background .2s}#plans .sw u::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}#plans .sw[aria-checked=true]{color:var(--text)}#plans .sw[aria-checked=true] u{background:var(--deep)}#plans .sw[aria-checked=true] u::after{left:19px}#plans p{margin-top:4px;font-size:14.5px;color:var(--soft)}#plans p.wait{margin-top:12px}#plans .wait span{display:block;height:4px;margin-top:8px;background:linear-gradient(90deg,#d9b06a var(--w),#d5d7e4 var(--w))}#plans .ph,#plans [data-plan]{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,clamp(27px,11.6cqw,58px)) minmax(42px,11cqw);align-items:center}#plans:not(.free) [data-plan]{align-items:start}#plans:not(.free) button[data-plan]{padding-block:6px}#plans.free .ph,#plans.free [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,clamp(30px,11cqw,64px))}#plans .ph{margin:12px 0 6px;padding:0 12px;font-size:13.5px;line-height:1.25;color:var(--soft)}#plans .ph span+i~span{text-align:right}#plans .ph svg{width:26px;height:26px;margin:auto}
+#plans button{width:100%;min-height:52px;margin-top:6px;padding:4px 10px;border:2px solid #b9bdd6;background:#fff;color:var(--text);font:400 17px/1.2 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s,border-color .2s}#plans [data-plan]{border-radius:12px 0 12px 0}#plans button:hover{border-color:var(--deep)}#plans button b{font-weight:500;font-size:16px;line-height:20px}#plans b small{display:block;margin-top:3px;font-weight:400;font-size:13px;line-height:1;color:#5f6484}#plans i{font-style:normal;text-align:center}#plans em{font-style:normal;font-weight:700;font-size:18px;text-align:right}#plans em small{display:block;margin-top:2px;font-weight:600;font-size:13px;line-height:1;color:var(--bad)}#plans i small{display:block;margin:3px -4px 0;font-size:13px;line-height:1.05;white-space:nowrap}#plans .n{color:var(--bad);font-weight:600}#plans .z{color:#767a96;font-weight:400}
+#plans [aria-pressed=true]{background:var(--deep);border-color:#d9b06a;box-shadow:0 0 0 1px #d9b06a;color:#fff}#plans [aria-pressed=true] .n{color:#ffcfa3}#plans [aria-pressed=true] .n:not(.own),#plans [aria-pressed=true] em small{width:max-content;margin-block:1px -2px;padding:2px 5px;border-radius:5px 0 5px 0;background:#fde9e3;color:var(--bad)}#plans [aria-pressed=true] .n:not(.own){margin-left:50%;translate:-50%}#plans [aria-pressed=true] em{display:grid;justify-items:end}#plans .gap{color:var(--bad)}#plans [aria-pressed=true] .gap{width:max-content;justify-self:end;margin:-1px -5px 0 0;padding:2px 5px;border-radius:5px 0 5px 0;background:#fde9e3}#plans [aria-pressed=true] em small{margin:1px -5px -4px 0}#plans [aria-pressed=true] .z,#plans [aria-pressed=true] b small{color:#d3d6ea}#plans .rest{border-style:dashed;text-align:center;font-size:16px;color:var(--deep)}#which{margin-top:6px;color:var(--soft)}#which:empty{display:none}#out{container-type:inline-size}
+@media(max-width:480px){#out{padding-inline:20px}#plans .ph svg{width:22px;height:22px}#plans button{padding-inline:8px}#plans .ph{padding-inline:10px}#plans button b{font-size:15px}#plans .ph,#plans [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,clamp(27px,11.6cqw,38px)) 42px}#plans i small{font-size:12.5px}#plans.free .ph,#plans.free [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,clamp(28px,10.5cqw,40px))}}@media(max-width:350px){#plans button b{font-size:13.5px}#plans button b span{display:block;margin-left:-5px;font-size:12px;line-height:16px}#plans i small{font-size:12px}#plans:not(.free) .ph,#plans:not(.free) [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,32px) 36px}}#why:empty{display:none}@media(min-width:1000px){#out{max-height:calc(100vh - 56px);padding-block:22px 20px;overflow:hidden auto;scrollbar-width:thin}#why{margin-top:10px}#plans{margin-top:12px}#plans .ph{margin:8px 0 4px}#plans button{min-height:42px;margin-top:4px;padding-block:2px}#plans .rest{min-height:36px}#plans:not(.free) button[data-plan]{padding-block:3px}#open{margin-top:14px}#out .acts.acts{margin-top:14px}}
+#out .acts{margin-top:26px}
+#peek{--on:var(--deep);position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)) 20px;border-top:3px solid var(--edge);border-radius:28px 0 0 0;background:var(--bg);color:var(--on);text-decoration:none;box-shadow:0 -12px 30px rgb(40 45 90/.3);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility .35s,background .3s,border-color .3s}
+#peek>span{flex:1;min-width:0}#peek b{display:block;font:700 22px/1.3 "Noto Serif SC","Songti SC","STSong","SimSun",serif;text-wrap:balance}#peek small{display:block;margin-top:1px;font:500 14px/1.4 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei","PingFang SC","Microsoft YaHei",sans-serif;color:var(--soft)}#peek small:empty{display:none}
+#peek .mk{flex:none;width:38px;height:38px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}#peek .mk circle{fill:var(--on);stroke:none}
+#peek em{flex:none;display:flex;align-items:center;gap:7px;min-height:48px;padding:0 16px 0 20px;border-radius:18px 0 18px 0;background:var(--on);color:#fff;font:500 17px/1 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei","PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;transition:filter .2s}#peek em svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#peek:hover em{filter:brightness(1.12)}#peek.none em svg{transform:rotate(180deg)}#peek:focus-visible{outline:4px solid #2f55c4;outline-offset:-6px}
+#peek.ok{--on:#22633a;background:#e3f3e6;border-color:#4b8d60}#peek.ok small{color:#41604c}#peek.warn{--on:#6f4a00;background:#fdefc2;border-color:#c99a2e}#peek.warn small{color:#6c5526}#peek.bad{--on:#9c2f1f;background:#fbe6df;border-color:#b0563f}#peek.bad small{color:#7c4a3f}
+#peek.busy .mk circle{fill:none;stroke:var(--edge);stroke-dasharray:70 40;transform-origin:center;animation:spin 1.1s linear infinite}#peek.busy em{display:none}
+#peek.pop .mk{animation:mark .5s cubic-bezier(.2,.9,.3,1.4)}#peek.pop em svg{animation:nudge .55s ease-in-out 2}@keyframes mark{0%{scale:.5}}@keyframes nudge{50%{translate:0 4px}}
+#peek.on{transform:none;visibility:visible}@media(max-width:480px){#peek{gap:10px;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px)) 16px}#peek b{font-size:20px}#peek small{font-size:13.5px}#peek .mk{width:34px;height:34px}#peek em{font-size:16px;padding:0 12px 0 15px;gap:5px}}@media(max-width:350px){#peek{gap:8px}#peek .mk{width:32px;height:32px}#peek em svg{display:none}#peek em{padding:0 12px}}@media(prefers-reduced-motion:reduce){#peek.pop .mk,#peek.pop em svg{animation:none}}@media(max-width:999px){html{scroll-padding-bottom:120px}}@media(min-width:1000px){#peek{display:none}}
+
+/* boards */
+.boards{padding-top:0}
+.key{display:flex;flex-wrap:wrap;gap:14px 34px;margin:22px 0 clamp(36px,4vw,56px);color:var(--soft)}.key li{display:flex;align-items:center;gap:12px}.key svg{width:44px;height:44px;flex:none;overflow:visible}.key .wide{width:64px;height:26px}
+#plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,352px),1fr));gap:clamp(48px,5vw,76px) clamp(36px,5vw,64px)}
+.build header{display:flex;align-items:center;gap:14px;margin-bottom:14px}.build header svg{width:40px;height:40px}.build h3{font-size:24px}.build header b{margin-left:auto;font-weight:500;color:var(--bronze);font-size:17px}
+.mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:16px}.mats li{display:flex;align-items:center;gap:12px;line-height:1.3}
+.mats i{flex:none;margin:5px;width:80px;height:80px;border-radius:50%;box-shadow:0 0 0 2.5px #dcbc82,0 0 0 5px #fff}.mats img{display:block;width:100%;height:100%;border-radius:50%}@container(max-width:444px){.mats i{width:clamp(52px,50cqw - 114px,80px);height:auto;aspect-ratio:1}.mats li{gap:8px}}
+.mats b{display:block;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums}.mats .full{white-space:nowrap}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px;border:3px solid var(--edge);background:var(--bg)}
+.tabs::before{content:"";position:absolute;inset:0 50% 0 0;background:var(--deep);transform:translateX(calc(var(--p,0)*100%))}
+.tabs button,.lone{display:flex;align-items:center;gap:clamp(6px,2.2cqw,12px);min-height:64px;padding:6px 6px 6px 8px;font:500 clamp(13.5px,4.3cqw,17px)/1.25 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);text-align:left}
+.tabs button{position:relative;border:0;background:none;cursor:pointer;touch-action:manipulation;transition:color .2s}.tabs button+button{border-left:3px solid var(--edge)}
+.tabs button:focus-visible{outline:3px solid #7f9bff;outline-offset:-5px}
+.tabs [aria-selected=true]{color:#fff}.tabs small,.lone small{display:block;font-size:clamp(13.5px,4cqw,15px);color:var(--bronze)}.tabs [aria-selected=true] small{color:#f3dcae}
+.tabs svg,.lone svg{flex:none;width:clamp(32px,11.4cqw,50px);height:auto}.lone{margin:0 0 18px;border:3px solid transparent}
+.pages{display:grid;grid-template-columns:100% 100%;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:0}.pages::-webkit-scrollbar{display:none}
+.pages>i{grid-area:1/1;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}.pages>i+i{grid-column:2}.stay{grid-area:1/1/2/3;position:sticky;left:0;width:50%;display:grid}.stay>.pg{grid-area:1/1}.pg{min-width:0}.pg[aria-hidden=true]{pointer-events:none}
+.stay>:first-child>:not(svg){opacity:calc(1 - 1.75*var(--p,0));translate:calc(-10px*var(--p,0))}.stay>:last-child .ds{opacity:var(--p,0)}.stay>:first-child .fl{opacity:calc(1 - 1.75*var(--p,0))}.stay>:last-child .fl{opacity:calc(1.75*var(--p,0) - .75)}.stay>:last-child>:not(svg){opacity:calc(1.75*var(--p,0) - .75);translate:calc(10px - 10px*var(--p,0))}
+.build .plate{display:block;width:100%}.pages,.build>.pg{margin-inline:-11px}.pg .mats,.pg p{margin-inline:11px}
+.build{container-type:inline-size}@container(min-width:640px){.pg{display:grid;grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:1fr auto auto 1fr;column-gap:16px}.pages,.build>.pg{margin-inline:0}.pg .plate{grid-row:1/-1}.pg .mats{grid-area:2/2;grid-template-columns:1fr;gap:10px;margin:0}.pg .mats li{gap:8px}.pg p{grid-area:3/2;margin-inline:0}}.pg p{font-size:14px;color:var(--soft);margin-top:14px}
+.plate text{font-family:"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:500;text-anchor:middle;dominant-baseline:central}
+.plate .nm{font-family:"Noto Serif SC",serif;font-weight:700}
+.turn{animation:spin 240s linear infinite}
+.go .ln{animation:draw .9s ease-out backwards}.go .pt{animation:pop .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.35s + var(--i)*14ms)}.go .nu{animation:fade .5s backwards;animation-delay:1.1s}
+@keyframes draw{from{stroke-dashoffset:1}}@keyframes pop{from{transform:scale(.2);opacity:0}}@keyframes fade{from{opacity:0}}
+.ln{stroke-dasharray:1;stroke-dashoffset:0}
+
+footer{color:#b3b8d2;font-size:15px;padding:44px max(18px,calc((100vw - 1200px)/2)) calc(56px + env(safe-area-inset-bottom,0px));display:grid;gap:14px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer .hanzi{font-size:26px;color:#e6e8f3}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#verdict{padding-right:20px}#verdict,#why,.hint,.head p,footer p{word-break:keep-all;overflow-wrap:anywhere}
+/*tabs*/.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;border:0;background:none}.tabs::before{content:"";position:absolute;transform:translateX(calc(var(--p,0)*100%))}
+.tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 8px;border:0;background:none;cursor:pointer;touch-action:manipulation;color:#565b7c;font:700 18px/1.2 "Noto Serif SC",serif;transition:color .25s,opacity .25s}
+.tabs button+button{border-left:0}.tabs button span{display:flex;align-items:baseline;gap:8px}.tabs small{display:inline;font:500 15px/1.2 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--bronze)}.tabs [aria-selected=true],.tabs [aria-selected=true] small{color:#2f3560}.tabs [aria-selected=true] small{color:var(--bronze)}
+.tabs button:focus-visible{outline:3px solid #2f55c4;outline-offset:-3px;border-radius:12px}
+.tabs,.lone{margin:0 0 20px;background:linear-gradient(90deg,transparent,#c2ad7c 14%,#c2ad7c 86%,transparent) bottom/100% 1.5px no-repeat}.tabs svg,.lone svg{display:none}
+.tabs::before{inset:0 50% 0 0;background:linear-gradient(90deg,transparent,#c18f3c 26%,#c18f3c 74%,transparent) bottom/100% 3px no-repeat,radial-gradient(50% 78% at 50% 100%,rgb(255 247 224/.95),rgb(255 247 224/.4) 58%,transparent)}
+.tabs::after{content:"";position:absolute;left:calc(25% + var(--p,0)*50% - 7px);bottom:-6px;width:14px;height:14px;box-sizing:border-box;border:2.5px solid #c18f3c;background:#fffaf0;background:radial-gradient(#c18f3c 0 2px,#fffaf0 2.6px);box-shadow:0 0 0 3px var(--paper);transform:rotate(45deg)}
+.tabs button,.lone{min-height:58px;padding:4px 4px 12px;color:#5c6182;font:700 clamp(18px,5.4cqw,21px)/1.2 "Noto Serif SC",serif}.tabs button span,.lone span{display:flex;align-items:center;gap:clamp(6px,2.2cqw,10px)}.tabs button:hover{color:#2f3560}.tabs button:focus-visible{outline:2px solid #8a5a12;outline-offset:-4px;border-radius:14px}
+.tabs small,.lone small{display:block;padding:3px 9px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #c2ad7c;font:500 14px/1.3 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--bronze);transition:background .25s,box-shadow .25s,color .25s}.tabs [aria-selected=true] small{color:#452d04;background:#e2b968;box-shadow:inset 0 0 0 1.5px #c18f3c}
+.tabs button::after{content:"";position:absolute;top:calc(50% - 8px);right:clamp(2px,2.4cqw,18px);width:8px;height:8px;border:solid #a9772a;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);transition:opacity .25s,translate .2s}.tabs button:first-child::after{right:auto;left:clamp(2px,2.4cqw,18px);transform:rotate(-135deg)}.tabs [aria-selected=true]::after{opacity:0}
+@media(hover:hover){.tabs button:hover::after{translate:3px 0}.tabs button:first-child:hover::after{translate:-3px 0}}
+.lone{display:flex;justify-content:center;border:0}@container(min-width:640px){.tabs,.lone{margin-right:192px}}
+@container(max-width:310px){.tabs small,.lone small{padding-inline:6px}.tabs button span{gap:5px}.tabs button::after{right:0}.tabs button:first-child::after{left:0}}
+</style></head><body>
+<a class="skip" href="#planner">跳到计算器</a>
+<header class="room"><div class="card">
+  <div class="hold"><div class="comp" id="ring"><div class="win"><img src="herbs/opening.webp" srcset="herbs/opening-m.webp 760w, herbs/opening.webp 1200w" sizes="(min-aspect-ratio:115/100) min(38vw,530px), 64vw" width="1200" height="1200" fetchpriority="high" alt="相思断肠红、望穿秋水露、幽香绮罗仙品和八瓣仙脂兰同生一枝，绘在绢面上，像一把旧时的团扇"></div></div></div>
+  <div class="txt"><h1><b>仙草共鸣<small>计算器</small></b><span id="marks" aria-hidden="true"></span></h1><div class="rule"></div><p class="de">按<b>你现有的仙草</b>，算出最省点法。</p><div class="rule"></div>
+    <nav class="rows" aria-label="页面导航"><a href="#planner">开始计算<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#e9ebf4"/><path d="M54 16L69 29L54 42Z" fill="#6c74a8"/></svg></a><a href="#boards" id="to-boards">查看点法<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#e9ebf4"/><path d="M54 16L69 29L54 42Z" fill="#6c74a8"/></svg></a></nav></div>
+</div></header>
+<main>
+<section class="band plan" id="planner" aria-label="计算器">
+<form id="form">
+  <div class="first"><fieldset><legend class="head"><h2>目标阶数</h2></legend>
+    <div class="pick" id="modes"></div></fieldset></div>
+  <div><div class="head"><h2>想做的武魂</h2></div>
+    <div class="pick" role="radiogroup" id="who" aria-label="各系数量由谁决定"><label><input type="radio" name="who" id="who-me" value="me"><span>我自己定各系数量</span></label><label><input type="radio" name="who" id="who-auto" value="auto" checked><span>自动搭配各系</span></label></div>
+    <div class="total auto"><label for="total">武魂总数</label><div class="step"><button type="button" data-for="total" data-by="-1" aria-label="减少武魂总数">−</button><input type="number" inputmode="numeric" autocomplete="off" min="0" max="20" id="total" name="total" value="12"><button type="button" data-for="total" data-by="1" aria-label="增加武魂总数">+</button></div></div>
+    <div class="counts" id="types"></div></div>
+  <div><div class="head zero"><h2>现有仙草</h2><button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4v5.5H10M5 9.2A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>仙草全部清零</span></button></div>
+    <div class="bag" id="herbs"></div></div>
+  <details><summary><svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-10V10M-10 0H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>缺额顺序：不够时先缺哪种</summary>
+    <div id="pri"></div></details>
+</form>
+<section id="out" aria-label="计算结果"><div aria-live="polite"><h2 id="verdict">正在计算…</h2><p id="why"></p></div><div id="plans" role="group" aria-label="选择方案" hidden></div><div id="open"></div>
+  <div class="acts" id="after" hidden><a class="btn" href="#boards">查看点法</a><button type="button" class="btn line" id="copy">复制方案</button></div></section>
+</section>
+<section class="band boards" id="boards"><h2>每个武魂怎么点</h2><p id="which"></p>
+  <ul class="key" id="key"></ul>
+  <div id="plan"></div>
+</section>
+</main>
+<footer><p class="hanzi" translate="no">仙草共鸣</p><p>玩家自制的非官方工具，与游戏及发行商无关。仙草图片的版权归游戏发行商所有。</p><p>规则来自 <a href="https://herb-resonance.pages.dev/" rel="noopener" target="_blank">herb-resonance.pages.dev</a> 和微信小程序“清念算簿”。使用仙草之前，请先在游戏里核对每一格的消耗。</p><button type="button" class="pause" id="still">暂停动画</button></footer>
+<a id="peek" class="busy" href="#boards"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><path d=""/></svg><span><b>正在计算…</b><small></small></span><em><span>查看方案</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12M4.8 10.6 10 15.8l5.2-5.2"/></svg></em></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"><clipPath id="round"><circle r="233"/></clipPath><radialGradient id="disc" cy=".4" r=".62"><stop stop-color="#f8f0dc"/><stop offset="1" stop-color="#e9dab6"/></radialGradient></defs></svg>
+<script id="solver">
+const TYPES = ['强攻', '敏攻', '控制', '辅助'];
+const SIDE = [0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 18];                       // 大草 used on one side at 0级 to 10级: each level costs 1 1 1 1 1 1 2 2 3 5
+const SIDE_POINTS = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 8: 14, 10: 16, 13: 27, 18: 50 };
+const sideRoom = s => s >= 18 ? 10 : s >= 8 ? 6 : s >= 4 ? 2 : 0;         // 小草 that fit beside it
+const Y_ROOM = [0, 6, 12, 18, 24, 27, 30];                                // 小草 beside 幽香, split evenly
+
+// First page: the least 小草 that reaches the target, for every amount of 相思, 幽香 and 大草.
+function firstPage(target) {
+  const best = new Map();
+  for (const a of SIDE) for (const b of SIDE) {
+    if (b > a) continue;
+    const bonus = [];                                                     // 小草 amounts that give 1 extra point
+    let at = 0;
+    for (const s of [a, b]) if (s >= 8) bonus.push(at += 3, at += 3);
+    bonus.push(at += 10, at += 10);
+    for (let x = 0; x <= 2; x++) for (let y = 0; y <= 6; y++) {
+      const base = x * 15 + y * 4 + SIDE_POINTS[a] + SIDE_POINTS[b], room = 20 + [0, 6, 9][x] + Y_ROOM[y] + sideRoom(a) + sideRoom(b);
+      for (let d = 0; d <= room; d++) {
+        const score = base + d + bonus.filter(s => d >= s).length;
+        if (score < target) continue;
+        const id = x + ',' + y + ',' + (a + b), old = best.get(id);
+        if (!old || d < old.d) best.set(id, { x, y, c: a + b, d, score, sides: [a, b] });
+        break;
+      }
+    }
+  }
+  return [...best.values()];
+}
+
+// Second page: ways to gain 1 or 2 stages, as [stages, 相思, 幽香, 望穿, 大草, 小草]. Rules from the WeChat calculator 清念算簿.
+function secondPage(level, xFull, cFull) {
+  const list = [], add = (...o) => list.push(o);
+  const mix = (l, x, y, w, n) => { for (let c = 0; c <= n; c += 2) add(l, x, y, w, c, n - c); };
+  if (xFull) { mix(1, 1, 0, 1, 2); add(1, 1, 2, 0, 0, 4); add(2, 2, 3, 0, 0, 8); mix(2, 3, 0, 0, 6); }
+  mix(1, 0, 0, 2, 10); mix(2, 0, 0, 4, 18); mix(2, 0, 0, 6, 2);
+  if (cFull) { add(1, 0, 0, 0, 20, 5); add(2, 0, 0, 0, 20, 31); add(2, 0, 6, 0, 16, 10); }
+  const out = list.filter(o => o[0] >= level), sum = (a, b) => a.map((v, i) => v + b[i]);
+  if (level === 2) list.forEach((a, i) => {
+    if (a[0] !== 1) return;
+    for (const b of list.slice(i + 1)) if (b[0] === 1) out.push(sum(a, b));
+    if (a[4] >= 18) out.push(sum(a, [1, 0, 3, 0, 8, 5]));
+  });
+  return out.map(([, x, y, w, c, d]) => ({ x, y, w, c, d }));
+}
+
+// Which slot of a second page takes what, as levels. Pairs are [right, left]. Returns null if a total can't be placed. High levels need a 武魂 of a high level, so they are kept low.
+function place2(p) {
+  // 望穿: the slot above 相思 can take some of it, so 2 can be 1 below and 1 above instead of 2 below.
+  let best = null;
+  for (const w of p.x ? { 0: [[0, 0]], 1: [[1, 0]], 2: [[1, 1], [2, 0]], 3: [[2, 1]] }[p.w] || [] : { 0: [[0, 0]], 2: [[2, 0]], 4: [[3, 0]], 6: [[4, 0]] }[p.w] || []) {
+    const a = place2with(p, w), v = a && Object.values(a).flat().reduce((s, v) => s + v * v, 0);
+    if (a && (!best || v < best.v)) best = { a, v };
+  }
+  return best && best.a;
+}
+function place2with(p, w) {
+  const far = !p.x && p.y, full = p.c >= 20;
+  const [up, arm] = far ? [[0, 0], [0, 0]] : { 0: [[0, 0], [0, 0]], 2: [[1, 1], [1, 1]], 3: [[2, 0], [3, 1]] }[p.y] || [];
+  if (!up || p.x && p.y === 3 && p.x < 2) return null;
+  const low = far ? [p.y === 6 ? 2 : 0, 2] : [0, 0], hand = far ? [2, 2] : [full ? 2 : 0, 0], k = p.c / 2;
+  const c = full ? [8, k - 9] : far ? [4, 4] : [Math.ceil(k / 2), k >> 1];   // 8 costs 18, so 20 is 8 on one side and 1 on the other
+  let rest = (p.d - 5 * (hand[0] + hand[1]) / 2) / 2 - arm[0] - arm[1];
+  const cap = [0, 1, 2, 3, 3][w[0]], by = [...arm], side = [0, 0], inner = [0, 0], outer = [0, 0];
+  // Every level up to 3 costs 2, so they are spread out: always one more level for the lowest slot. High levels need a 武魂 of a high level.
+  // Only the plan with 26 left over goes further: 14 for level 5, which opens the slot behind it, then 6 and 6.
+  if (rest === 13) { rest = 0; inner[0] = 5; inner[1] = outer[0] = 3; }
+  const open = [...(p.y || p.w || !p.x ? [] : [[by, 0, 3], [by, 1, 3]]), [side, 0, cap], [side, 1, cap], [inner, 0, 3], [inner, 1, 3]];
+  while (rest > 0) { const free = open.filter(([l, i, n]) => l[i] < n); if (!free.length) break; const [l, i] = free.reduce((a, b) => b[0][b[1]] < a[0][a[1]] ? b : a); l[i]++; rest--; }
+  const at = { x: p.x, w: w[0], top: w[1], up, low, c, hand, arm: by, side, inner, outer };
+  return rest || c[1] > 6 ? null : at;
+}
+// How high the levels of a second page are. Levels 0 and 1 are free, 2 counts 1, and each level above that eight times as much as the one before.
+const strain = p => { if (!p) return 0; const a = place2(p); return a ? Object.values(a).flat().reduce((s, v) => s + (v > 1 ? 8 ** (v - 2) : 0), 0) : 1e9; };
+
+// Drop builds that need at least as much of everything as another one.
+function pareto(list) {
+  const kept = [];
+  list.sort((a, b) => a.x + a.y + a.w + a.c + a.d - (b.x + b.y + b.w + b.c + b.d));
+  for (const a of list) if (!kept.some(b => b.x <= a.x && b.y <= a.y && b.w <= a.w && b.c <= a.c && b.d <= a.d)) kept.push(a);
+  return kept;
+}
+const buildCache = {};
+// kind: 'one' = first page only, 'two' = uses the second page, 'any' = either. x…d are totals over both pages.
+function buildsFor(mode, kind) {
+  const id = mode + kind;
+  if (buildCache[id]) return buildCache[id];
+  let list = [];
+  if (kind !== 'two') list = firstPage(mode === 'mix' ? 175 : +mode).map(p => ({ x: p.x, y: p.y, w: 0, c: p.c, d: p.d, level: 0, one: p }));
+  if (kind !== 'one') for (const [target, level] of [[140, 1], [108, 2]]) {
+    const pages = {};
+    for (const p of firstPage(target)) {
+      const xf = p.x === 2, cf = p.c === 36;
+      for (const s of pages[[xf, cf]] ||= pareto(secondPage(level, xf, cf))) list.push({ x: p.x + s.x, y: p.y + s.y, w: s.w, c: p.c + s.c, d: p.d + s.d, level, one: p, two: s });
+    }
+  }
+  for (const o of list) o.strain = strain(o.two);
+  return buildCache[id] = pareto(list.sort((a, b) => a.strain - b.strain));   // of builds that take the same herbs, the one with the lowest levels stays
+}
+
+const flat = set => set.flat5 ||= { n: set.length, d5: Float64Array.from(set.flatMap(o => [o.x, o.y, o.w, o.c, o.d])) };
+const NONE = 32767, LATE = 'late', aloneCache = {}, THIN = 250, LEAD = 400, SPARE = 300;                 // SPARE: how long to look for a plan that uses less, once it is settled what has to be opened
+const USE = { x: 1, y: 1, w: 5, c: 10, d: 3 };                             // when the stock is enough: how much using one of each herb counts
+const WORTH = { x: 15, y: 4, w: 8, c: 1, d: 1 };                         // 大草 and 小草: one 自选 each. The others: roughly how much 小草 it takes to replace one
+/* job: { mode: '48'|'73'|'108'|'175'|'mix', own: {x, y, w, types: [{c, d}×4]}, count: [4],
+          second: [4: how many builds use the second page, null = free],
+          rank: {x, y, w, c, d}: 1 = run short of it first … 5 = protect it most. The same number counts equally. 6 = cannot run short,
+          box: {c, d}: 大草自选 and 小草自选 owned; each gives one herb of any type,
+          total: how many builds in all, when the planner may choose the split. count is then the least for each type,
+          bar: types that must not need any 自选 (optional),
+          less: {t, k, far} (optional): each 自选 for type t counts k times, k whole. far: also those that aren't owned,
+          lacks (optional): known from another run that the stock alone isn't enough (unsure: only assumed). least: the smallest shortage known to be possible,
+          most (optional): only a plan that owes at most this much is wanted (owe: what a plan opens and still lacks, as returned),
+          plain (optional): first look for the smallest shortage as if no 自选 were owned. If those owned cover it, nothing opens fewer. }
+   Order of importance: nothing missing after opening the 自选 owned, then fewest 自选 opened. After that a short look for a plan that uses less.
+   Each step up in rank makes a herb count three times as much;
+   one that cannot run short counts so much that it only does when every plan would. A herb still missing counts as much as opening 100.
+   Returns exact: false if time ran out before the plan was proven best, and none: true if it is proven that the stock alone isn't enough. */
+/* Of a long list, the builds that are among the best n for some price of each herb, and the best many for each of the prices given. */
+function shortList(set, n, prices, many, also = []) {
+  if (set.length < 400) return set;
+  const top = (p, n) => { const v = Float64Array.from(set, o => p[0] * o.x + p[1] * o.y + p[2] * o.w + p[3] * o.c + p[4] * o.d), line = Float64Array.from(v).sort()[n - 1], l = []; for (let i = 0; i < v.length && l.length < n; i++) if (v[i] <= line) l.push(i); return l; };
+  const keep = new Set(set.tops ||= [4, 15, 45].flatMap(x => [1, 4, 11].flatMap(y => [3, 8, 22].flatMap(w => [.6, 1, 3.3].flatMap(c => top([x, y, w, c, 1], n))))));
+  for (const p of prices) for (const i of top(p, many)) keep.add(i);
+  set.forEach((o, i) => { if (also.some(b => b.x === o.x && b.y === o.y && b.w === o.w && b.c === o.c && b.d === o.d)) keep.add(i); });
+  return [...keep].sort((a, b) => a - b).map(i => set[i]);
+}
+
+function solveHerbs(job, seconds = 25, onBetter) {
+  let begin = Date.now();
+  // A split that already adds up to the total is a fixed split, which is quicker to solve.
+  if (job.total && job.count.reduce((a, b) => a + b, 0) === job.total) job = { ...job, total: 0, second: job.count.map(n => n > 1 && job.mode === 'mix' ? null : 0) };
+  const { own } = job, box = { c: job.box?.c || 0, d: job.box?.d || 0 }, FAR = box.c || box.d ? 100 : 1, FINE = FAR > 1 ? 10 : 1;
+  let end = begin + seconds * 400;                                        // moved later for the second stage
+  const N = job.total || 0, parts = [];                                   // N > 0: the planner chooses the split
+  job.count.forEach((n, t) => {
+    if (!n && !N) return;
+    const k = N ? null : job.mode === 'mix' ? job.second[t] : 0;
+    const steps = N ? Array(N).fill('any') : k === null ? Array(n).fill('any') : [...Array(k).fill('two'), ...Array(n - k).fill('one')];
+    parts.push({ t, n, own: own.types[t], steps: steps.map(s => { const set = buildsFor(job.mode, job.mode === 'mix' ? s : 'one'); return job.thin?.[t]?.get(set) || set; }) });
+  });
+  // One weight per herb: 相思, 幽香, 望穿, then 大草 and 小草 for each type.
+  const R = 3 + parts.length * 2, have = [own.x, own.y, own.w, ...parts.flatMap(p => [p.own.c, p.own.d])];
+  const herb = i => i < 3 ? 'xyw'[i] : i % 2 ? 'c' : 'd';
+  const use = have.map((_, i) => USE[herb(i)]);
+  const open = {}, gone = {};                                             // price of opening one 自选, and of one herb still missing
+  Object.keys(WORTH).forEach(h => { const k = Math.min(job.rank[h], 5), p = WORTH[h] * 3 ** (k - 1) * FINE; gone[h] = p * FAR * (job.rank[h] > 5 ? 200 : 1); open[h] = box[h] ? p : gone[h]; });
+  const barred = i => i > 2 && !!job.bar?.includes(parts[(i - 3) >> 1].t);  // no 自选 for this type: running short counts as much as for a herb that cannot run short
+  const tilt = have.map((_, i) => i > 2 && job.less?.t === parts[(i - 3) >> 1].t ? (job.less.k - 1) * (job.less.far ? gone : open)[herb(i)] : 0);
+  const miss = have.map((_, i) => gone[herb(i)] * (barred(i) && job.rank[herb(i)] < 6 ? 200 : 1) + tilt[i]);   // 大草 and 小草 are adjusted in step 2
+
+  // Cheapest builds under the weights, and how much those would use in total.
+  // rest(i, s, done): the least the remaining builds can cost once type i has s builds (done: it gets no more).
+  function cheapest(m) {
+    const used = new Float64Array(R), low = [], pick = [];
+    parts.forEach((p, i) => {
+      const [a, b, w] = m, c = m[3 + 2 * i], d = m[4 + 2 * i];
+      let last, v, at;
+      pick.push([]);
+      low.push(p.steps.map(set => {
+        if (set !== last) {
+          const f = flat(set), { n, d5 } = f;
+          let k = 0; v = Infinity;
+          for (let j = 0, q = 0; j < n; j++, q += 5) { const z = a * d5[q] + b * d5[q + 1] + w * d5[q + 2] + c * d5[q + 3] + d * d5[q + 4]; if (z < v) { v = z; k = j; } }
+          at = set[k]; last = set;
+        }
+        pick[i].push(at);
+        return v;
+      }));
+    });
+    const add = (i, o, n) => { used[0] += n * o.x; used[1] += n * o.y; used[2] += n * o.w; used[3 + 2 * i] += n * o.c; used[4 + 2 * i] += n * o.d; };
+    let sum = 0;
+    if (!N) {
+      low.forEach((l, i) => l.forEach((v, s) => { sum += v; add(i, pick[i][s], 1); }));
+      return { sum, used, rest: (i, s) => { let v = sum; for (let j = 0; j < s; j++) v -= low[i][j]; return v; } };
+    }
+    const each = low.map(l => l[0]), least = Math.min(...each), best = each.indexOf(least);
+    let left = N;
+    parts.forEach((p, i) => { sum += p.n * each[i]; left -= p.n; add(i, pick[i][0], p.n); });
+    sum += left * least; add(best, pick[best][0], left);
+    const other = each.map((_, i) => Math.min(...each.filter((_, j) => j !== i)));
+    return { sum, used, rest: (i, s, done) => {
+      const own = Math.max(0, parts[i].n - s);
+      if (done && own) return Infinity;
+      let v = own * each[i], n = N - s - own;
+      parts.forEach((p, j) => { if (j !== i) { v += p.n * each[j]; n -= p.n; } });
+      return n < 0 ? Infinity : n ? v + n * (done ? other[i] : least) : v;
+    } };
+  }
+  /* Best weights, from a small linear program that allows fractions of builds (simplex, adding builds as needed).
+     goal: 'use' = least herbs used within the stock, 'short' = least missing, 'fit' = smallest share of the stock,
+     'tie' = least used when S may be missing (rate: what one missing herb is then worth),
+     'pool' = least missing with shared 自选 (pool: what one missing 大草 and 小草 then cost). */
+  function weights(goal, S) {
+    const sets = [];                                                      // which builds count towards which row
+    let M = R;
+    const need = [], total = N ? M++ : -1;
+    if (N) need[total] = N;
+    const top = Math.max(...miss), B = goal === 'tie' ? M++ : -1;           // B: the row that limits how much is missing
+    if (B >= 0) need[B] = S / top + 1e-7;
+    const pools = goal === 'pool' ? { c: M++, d: M++ } : null;
+    if (pools) for (const h in pools) need[pools[h]] = box[h] + 1e-7;
+    parts.forEach((p, i) => {
+      if (N) { const rows = [total]; if (p.n) { need[M] = p.n; rows.push(M++); } sets.push({ i, set: p.steps[0], rows }); }
+      else for (const set of new Set(p.steps)) { need[M] = p.steps.filter(q => q === set).length; sets.push({ i, set, rows: [M++] }); }
+    });
+    const BIG = 1e6, HUGE = Math.max(BIG, goal === 'short' || pools ? 1e3 * top : 0), base = goal === 'use' || goal === 'tie' ? use : have.map(() => 0), extra = goal === 'tie' ? have.map(() => 0) : goal === 'short' ? miss : pools ? have.map((_, i) => barred(i) ? miss[i] : open[herb(i)] + tilt[i]) : have.map(() => BIG);
+    let rate = 0;
+    const pool = {};
+    const inv = Array.from({ length: M }, (_, r) => Float64Array.from({ length: M }, (_, c) => +(r === c))), price = new Float64Array(M), at = new Float64Array(M);
+    for (let r = 0; r < M; r++) { at[r] = r < R ? (goal === 'fit' ? 0 : have[r]) + 1e-7 * (r + 1) : need[r]; price[r] = r < R ? 0 : HUGE; }
+    let m = null;
+    for (let turn = 0; turn < 600; turn++) {
+      const pi = new Float64Array(M);
+      for (let r = 0; r < M; r++) if (price[r]) for (let c = 0; c < M; c++) pi[c] += price[r] * inv[r][c];
+      m = base.map((v, r) => v - pi[r]);                                  // weights including the current shadow prices
+      if (B >= 0) rate = Math.max(0, -pi[B] / top);
+      if (pools) for (const h in pools) pool[h] = Math.min(gone[h], Math.max(open[h], Math.round(open[h] - pi[pools[h]])));
+      let best = -1e-7, col = null;
+      const offer = (v, make) => { if (v < best) { best = v; col = make; } };
+      for (const { i, set, rows } of sets) {
+        const { n, d5 } = flat(set), [a, b, w] = m, c = m[3 + 2 * i], d = m[4 + 2 * i];
+        let v = Infinity, k = 0;
+        for (let j = 0, q = 0; j < n; j++, q += 5) { const z = a * d5[q] + b * d5[q + 1] + w * d5[q + 2] + c * d5[q + 3] + d * d5[q + 4]; if (z < v) { v = z; k = q; } }
+        offer(v - rows.reduce((x, r) => x + pi[r], 0), () => {
+          const a = new Float64Array(M); a[0] = d5[k]; a[1] = d5[k + 1]; a[2] = d5[k + 2]; a[3 + 2 * i] = d5[k + 3]; a[4 + 2 * i] = d5[k + 4]; for (const r of rows) a[r] = 1;
+          return [a, base[0] * a[0] + base[1] * a[1] + base[2] * a[2] + base[3 + 2 * i] * a[3 + 2 * i] + base[4 + 2 * i] * a[4 + 2 * i]];
+        });
+      }
+      const unit = (r, v) => { const a = new Float64Array(M); a[r] = v; return a; };
+      for (let r = 0; r < M; r++) {
+        if (r < R) { offer(-pi[r], () => [unit(r, 1), 0]); const q = barred(r) ? undefined : pools?.[herb(r)]; offer(extra[r] + pi[r] - (B >= 0 ? pi[B] * miss[r] / top : 0) - (q ? pi[q] : 0), () => { const a = unit(r, -1); if (B >= 0) a[B] = miss[r] / top; if (q) a[q] = 1; return [a, extra[r]]; }); }   // left over, missing
+        else if (r === pools?.c || r === pools?.d) { const h = r === pools.c ? 'c' : 'd'; offer(-pi[r], () => [unit(r, 1), 0]); offer(gone[h] - open[h] + pi[r], () => [unit(r, -1), gone[h] - open[h]]); }
+        else if (r === B) offer(-pi[r], () => [unit(r, 1), 0]);
+        else if (N && r !== total) offer(pi[r], () => [unit(r, -1), 0]);                                               // more than the minimum
+      }
+      if (goal === 'fit') offer(1 + have.reduce((x, v, r) => x + pi[r] * v, 0), () => { const a = new Float64Array(M); have.forEach((v, r) => a[r] = -v); return [a, 1]; });
+      if (!col) break;
+      const [a, c] = col(), dir = inv.map(row => row.reduce((x, v, k) => x + v * a[k], 0));
+      let out = -1, ratio = Infinity;
+      for (let r = 0; r < M; r++) if (dir[r] > 1e-9 && at[r] / dir[r] < ratio) { ratio = at[r] / dir[r]; out = r; }
+      if (out < 0) break;
+      const row = inv[out], f = dir[out];
+      for (let k = 0; k < M; k++) row[k] /= f;
+      at[out] = ratio; price[out] = c;
+      for (let r = 0; r < M; r++) if (r !== out && dir[r]) { const g = dir[r]; for (let k = 0; k < M; k++) inv[r][k] -= g * row[k]; at[r] = Math.max(0, at[r] - g * ratio); }
+    }
+    if (pools) return pool;
+    // Rounding or an early stop can't make the result wrong: the limit is worked out afresh for these weights.
+    m = m.map((v, r) => Math.max(base[r], goal === 'short' ? Math.min(miss[r], v) : goal === 'tie' ? Math.min(use[r] + rate * miss[r], v) : v));
+    return { m, rate, limit: cheapest(m).sum - m.reduce((x, v, r) => x + (v - base[r]) * have[r], 0) - (rate ? rate * S : 0) };
+  }
+
+  /* For each type: the least that k more builds can still cost once c 大草 and d 小草 are used, counting that type's own
+     大草 and 小草 limits exactly and pricing the shared herbs at rates ls. Far sharper than plain weights.
+     kind: 'use' = herbs used, 'hard' = only whether it fits, 'short' = herbs missing, 'tie' = herbs used plus rate per missing herb. */
+  const potCache = {};
+  function potential(kind, ls, cap, rate = 1) {
+    const id = kind + ls + ',' + rate, old = potCache[id];
+    if (old && old.cap.every((v, i) => v >= cap[i])) return old;
+    const pot = potCache[id] = { ls, cap, parts: [] };
+    parts.forEach((p, i) => {
+      const ci = 3 + 2 * i, di = ci + 1, top = p.steps.length, tops = h => p.steps.map(set => set['max' + h] ??= Math.max(...set.map(b => b[h])));
+      const upTo = h => { const o = [0]; tops(h).forEach((v, s) => o.push(o[s] + v)); return o; }, uc = upTo('c'), ud = upTo('d');
+      const C1 = Math.min(cap[ci], uc[top]), D1 = Math.min(cap[di], ud[top]);
+      let g = 1;                                                          // grid step: big tables are rounded in the safe direction
+      while ((C1 / g + 1) * (D1 / g + 1) * top > 6e5) g++;
+      const C = Math.floor(C1 / g), D = Math.floor(D1 / g), DD = D + 1, counts = kind === 'use' || kind === 'tie', pc = counts ? use[ci] : 0, pd = counts ? use[di] : 0, per = kind === 'short' ? 1 : kind === 'tie' ? rate : 0;
+      const f = per ? (c, d) => per * (miss[ci] * Math.max(0, c - have[ci]) + miss[di] * Math.max(0, d - have[di])) : () => 0;
+      let prev = new Float64Array((C + 1) * DD);
+      if (per) for (let c = 0, at = 0; c <= C; c++) for (let d = 0; d <= D; d++, at++) prev[at] = f(c * g, d * g);
+      const A = [prev], lists = new Map();
+      const slim = set => {                                               // builds that matter once shared herbs are a single price
+        if (lists.has(set)) return lists.get(set);
+        const kept = [], by = new Map();
+        for (const o of set) { const z = ls[0] * o.x + ls[1] * o.y + ls[2] * o.w + pc * o.c + pd * o.d, c = Math.floor(o.c / g), d = Math.floor(o.d / g), k = c * 512 + d; if (!(by.get(k)?.z <= z)) by.set(k, { c, d, z }); }
+        for (const o of [...by.values()].sort((a, b) => a.z - b.z || a.c + a.d - b.c - b.d)) if (!kept.some(q => q.c <= o.c && q.d <= o.d)) kept.push(o);
+        // Grouped by 大草, so a whole group can be skipped when even its best case is no improvement.
+        kept.sort((a, b) => a.c - b.c || a.z - b.z);
+        const start = kept.map((o, j) => j).filter(j => !j || kept[j].c !== kept[j - 1].c), G = start.map((from, j) => { const g = kept.slice(from, start[j + 1]); return { from, to: from + g.length, c: g[0].c, z: g[0].z, d: Math.min(...g.map(o => o.d)) }; });
+        const l = { n: kept.length, z: Float64Array.from(kept, o => o.z), d: Int32Array.from(kept, o => o.d), k: Int32Array.from(kept, o => o.c * DD + o.d),
+          m: G.length, from: Int32Array.from(G, g => g.from), to: Int32Array.from(G, g => g.to), gc: Int32Array.from(G, g => g.c), gd: Int32Array.from(G, g => g.d), gz: Float64Array.from(G, g => g.z), gk: Int32Array.from(G, g => g.c * DD + g.d) };
+        lists.set(set, l);
+        return l;
+      };
+      const one = set => { let v = Infinity; for (const o of set) if (o.c <= C1 && o.d <= D1) v = Math.min(v, ls[0] * o.x + ls[1] * o.y + ls[2] * o.w + pc * o.c + pd * o.d + f(o.c, o.d)); return v; };
+      for (let k = 1; k <= top; k++) {
+        if (Date.now() > end) { delete potCache[id]; throw LATE; }
+        const { z, d: bd, k: bk, m, from, to, gc, gd, gz, gk } = slim(p.steps[top - k]), Ck = Math.min(C, Math.floor(uc[top - k] / g)), Dk = Math.min(D, Math.floor(ud[top - k] / g)), a = new Float64Array((C + 1) * DD).fill(Infinity);
+        for (let c = Ck; c >= 0; c--) {
+          let best = Infinity;
+          for (let d = Dk, at = c * DD + Dk; d >= 0; d--, at--) {
+            if (c < Ck && a[at + DD] < best) best = a[at + DD];
+            const base = prev[at], mc = C - c, md = D - d;
+            for (let g = 0; g < m && gc[g] <= mc; g++) {
+              if (gz[g] + base >= best || gd[g] > md || gz[g] + prev[at + gk[g]] >= best) continue;
+              for (let q = from[g], e = to[g]; q < e; q++) {
+                if (bd[q] > md) continue;
+                const v = z[q] + prev[at + bk[q]];
+                if (v < best) best = v;
+              }
+            }
+            a[at] = best;
+          }
+        }
+        A.push(prev = a);
+      }
+      const need = Array((N || job.count.reduce((x, y) => x + y, 0)) + 1).fill(Infinity);
+      if (!N) need[p.n] = A[p.n][0]; else for (let n = p.n; n <= N; n++) need[n] = n === 1 ? one(buildsFor(job.mode, 'one')) : A[n][0];
+      pot.parts.push({ A, DD, C, D, g, need, value: (c, d) => pc * c + pd * d + f(c, d), pc, pd, slim: slim(p.steps[0]).n });
+    });
+    return pot;
+  }
+
+  /* Exact search over every plan that meets all the limits. limits: [{ m: weights, most: largest allowed weighted total }].
+     cap: the most of each herb a plan may use. Returns the cheapest plan or null.
+     With beam set, only that many of the most promising totals are kept after each build: quick, but not proven best. */
+  function search(limits, cap, cost, beam, most, sharp = [], extra = null) {
+    const all = N || parts.reduce((s, p) => s + p.n, 0);
+    // Blending two limits gives a third that rules out more than either alone.
+    const tests = limits.map(l => ({ m: l.m, most: l.most + 1e-6 }));
+    if (tests.length === 2 && tests.every(t => t.most > 0)) tests.push({ m: tests[0].m.map((v, r) => v / tests[0].most + tests[1].m[r] / tests[1].most), most: 2 + 1e-9 });
+
+    // need[i][n]: the least that n builds of type i add to the weighted total. Sharpened once the type has been searched.
+    const lowest = (set, w) => { let v = Infinity; for (const o of set) { const q = w[0] * o.x + w[1] * o.y + w[2] * o.w + w[3] * o.c + w[4] * o.d; if (q < v) v = q; } return v; };
+    const w5 = (t, i) => [t.m[0], t.m[1], t.m[2], t.m[3 + 2 * i], t.m[4 + 2 * i]];
+    const single = N && buildsFor(job.mode, 'one');
+    for (const t of tests) t.need = parts.map((p, i) => {
+      const w = w5(t, i), out = Array(all + 1).fill(Infinity);
+      if (!N) { let v = 0, last, low; for (const set of p.steps) { if (set !== last) low = lowest(last = set, w); v += low; } out[p.n] = v; return out; }
+      const v = lowest(p.steps[0], w);
+      for (let n = p.n; n <= all; n++) out[n] = n === 1 ? lowest(single, w) : n * v;
+      return out;
+    });
+    const join = (a, b) => { const o = Array(all + 1).fill(Infinity); a.forEach((v, i) => { if (v < Infinity) for (let j = 0; i + j <= all; j++) if (v + b[j] < o[i + j]) o[i + j] = v + b[j]; }); return o; };
+    const none = [0, ...Array(all).fill(Infinity)];
+    const pots = sharp.map(({ kind, ls, most, rate }) => { const p = potential(kind, ls, cap, rate); return { ls, most: most + 1e-6, parts: p.parts, need: p.parts.map(q => [...q.need]) }; });
+    const others = (t, i) => t.need.reduce((o, v, j) => j === i ? o : join(o, v), none);
+    if ([...tests, ...pots].some(t => t.need.reduce(join, none)[all] > t.most)) return null;
+
+    // Lead with the limit that leaves the fewest builds worth trying.
+    if (tests.length > 1) {
+      for (const t of tests) {
+        t.width = 0;
+        parts.forEach((p, i) => {
+          const w = w5(t, i), rest = others(t, i), set = p.steps[0], low = lowest(set, w);
+          let gap = 0;
+          for (let n = 1; n <= all; n++) if (t.need[i][n] < Infinity) gap = Math.max(gap, t.most - rest[all - n] - t.need[i][n]);
+          for (const o of set) if (w[0] * o.x + w[1] * o.y + w[2] * o.w + w[3] * o.c + w[4] * o.d - low <= gap) t.width++;
+        });
+      }
+      tests.sort((a, b) => a.width - b.width);
+    }
+    const every = [...tests, ...pots];                                    // after sorting: grow() reports in this order
+    let work = 0;                                                         // give up after most steps, if set
+    const max = (steps, f) => { let v = 0; for (const set of steps) v += set['max' + f] ??= Math.max(...set.map(b => b[f])); return v; };
+
+    // Every worthwhile total for type i after each build in steps. final(n) says which build counts can end there.
+    function grow(i, steps, final) {
+      const X = Math.min(cap[0], max(steps, 'x')) + 1, Y = Math.min(cap[1], max(steps, 'y')) + 1, W = Math.min(cap[2], max(steps, 'w')) + 1, C = Math.min(cap[3 + 2 * i], max(steps, 'c')) + 1, D = Math.min(cap[4 + 2 * i], 32000);
+      const sx = W * Y * C, sy = W * C, sw = C, size = X * sx, top = steps.length;
+      const sparse = size > 1.2e8;                  // huge table: use a map instead
+      const same = steps.every(q => q === steps[0]);
+      const T = tests.map(t => {
+        const w = w5(t, i), rest = others(t, i), lows = [];
+        let last, low; for (const set of steps) { if (set !== last) low = lowest(last = set, w); lows.push(low); }
+        const sum = [0]; lows.forEach((v, s) => sum.push(sum[s] + v));
+        const gap = sum.map((v, n) => n && final(n) ? t.most - rest[all - n] - v : -Infinity);   // room to spare if type i ends with n builds
+        // Largest allowed weighted total after s builds, if it ends there / if more follow.
+        return { w, lows, sum, gap, end: gap.map((g, n) => g + sum[n]), more: gap.map((_, s) => Math.max(-Infinity, ...gap.slice(s + 1)) + sum[s]) };
+      });
+      const L = T[0], [a, b, w, c, d] = L.w, low = L.lows[0];
+      // The order of builds doesn't matter, so take them from cheapest to dearest: the first s of n then use at most s/n of the room.
+      if (same) L.more = L.gap.map((_, s) => Math.min(L.more[s], L.sum[s] + Math.max(-Infinity, ...L.gap.map((g, n) => n > s ? g * s / n : -Infinity)) + 1e-9));
+      const PT = pots.map(t => ({ ...t.parts[i], ls: t.ls, most: t.most, rest: others(t, i) }));
+      let keys = Float64Array.of(0), ds = Int16Array.of(0), g = null, m = 0, V, K, BX, BY, BW, BC, BD, last = null;
+      const layers = [{ keys, ds }], run = { i, steps, layers, sx, sy, sw, Y, W, C };
+      for (let s = 0; s < top; s++) {
+        const set = steps[s], done = steps.slice(0, s + 1), Cs = Math.min(C, max(done, 'c') + 1);
+        if (set !== last) {
+          const wide = Math.max(...L.gap) + L.lows[s];
+          const sorted = set.map(o => ({ o, v: a * o.x + b * o.y + w * o.w + c * o.c + d * o.d })).filter(({ o, v }) => v <= wide && o.x < X && o.y < Y && o.w < W && o.c < C && o.d <= D).sort((p, q) => p.v - q.v);
+          m = sorted.length; last = set;
+          V = Float64Array.from(sorted, q => q.v); K = Float64Array.from(sorted, q => q.o.x * sx + q.o.y * sy + q.o.w * sw + q.o.c);
+          [BX, BY, BW, BC, BD] = ['x', 'y', 'w', 'c', 'd'].map(h => Int32Array.from(sorted, q => q.o[h]));
+        }
+        if (!g) g = sparse ? new Map() : new Int16Array(size); else if (sparse) g.clear();   // stores NONE - 小草, so 0 = empty
+        const n = s + 1;
+        // What can still follow from each amount of 大草 and 小草 used by this type.
+        const Q = PT.map(({ A, DD, C, D, g, ls, most, rest, pc, pd }) => {
+          const Cn = Math.min(C, Math.floor((Cs - 1) / g)), stop = new Float64Array((Cn + 1) * DD).fill(-1), more = new Float64Array((Cn + 1) * DD).fill(-1), Dn = Math.min(D, Math.floor(max(done, 'd') / g));   // room left for shared herbs
+          for (let k = 0; n + k <= top; k++) {
+            if (!final(n + k) || rest[all - n - k] === Infinity) continue;
+            const a = A[k], left = most - rest[all - n - k], to = k ? more : stop;
+            for (let c = 0; c <= Cn; c++) for (let d = 0, at = c * DD; d <= Dn; d++, at++) if (left - a[at] > to[at]) to[at] = left - a[at];
+          }
+          const any = more.map((v, j) => Math.max(v, stop[j]));
+          return { stop, more, any, g, DD, pc, pd, a: ls[0], b: ls[1], c: ls[2] };
+        });
+        const ends = [];                                                  // [builds still to add, room] for each count it can end at
+        for (let n = s + 1; n <= top; n++) if (L.gap[n] > -Infinity) ends.push([n - s, L.gap[n]]);
+        const [q0, q1] = Q, price = q => q && Float64Array.from({ length: m }, (_, j) => q.a * BX[j] + q.b * BY[j] + q.c * BW[j] + q.pc * BC[j] + q.pd * BD[j]), Z0 = price(q0), Z1 = price(q1);
+        let x0 = X, x1 = -1, y0 = Y, y1 = -1, w0 = W, w1 = -1, c0 = C, c1 = -1;       // the part of the table in use
+        for (let j = 0; j < keys.length; j++) {
+          if (!(j & 255) && (most && (work += 256) > most || Date.now() > end || sparse && g.size > 3e6)) throw LATE;
+          const key = keys[j], dd = ds[j], x = Math.floor(key / sx), y = Math.floor(key / sy) % Y, ww = Math.floor(key / sw) % W, cc = key % C;
+          const over = a * x + b * y + w * ww + c * cc + d * dd - L.sum[s];
+          let room = -Infinity, q = 0;
+          for (const [n, r] of ends) { const v = same ? (r - over) / n : r - over; if (v > room) room = v; }
+          room += L.lows[s] + 1e-9;
+          if (same && s) {                                                // the next build is at least as dear as the average so far
+            const from = over / s + low - 1e-6;
+            let lo = 0, hi = m;
+            while (lo < hi) { const h = (lo + hi) >> 1; V[h] < from ? lo = h + 1 : hi = h; }
+            q = lo;
+          }
+          const zs = Q.map(q => q.a * x + q.b * y + q.c * ww + q.pc * cc + q.pd * dd), z0 = zs[0], z1 = zs[1];
+          const mx = X - x, my = Y - y, mw = W - ww, mc = C - cc, md = D - dd;
+          for (; q < m && V[q] <= room; q++) {
+            if (BD[q] > md || BX[q] >= mx || BY[q] >= my || BW[q] >= mw || BC[q] >= mc) continue;
+            const v = dd + BD[q], nc = cc + BC[q];
+            if (q0 && z0 + Z0[q] > q0.any[Math.floor(nc / q0.g) * q0.DD + Math.floor(v / q0.g)]) continue;
+            if (q1 && z1 + Z1[q] > q1.any[Math.floor(nc / q1.g) * q1.DD + Math.floor(v / q1.g)]) continue;
+            const at = key + K[q], u = NONE - v;
+            if (sparse) { if (u > (g.get(at) ?? 0)) g.set(at, u); }
+            else if (u > g[at]) {
+              g[at] = u;
+              const nx = x + BX[q], ny = y + BY[q], nw = ww + BW[q];
+              if (nx < x0) x0 = nx; if (nx > x1) x1 = nx; if (ny < y0) y0 = ny; if (ny > y1) y1 = ny; if (nw < w0) w0 = nw; if (nw > w1) w1 = nw; if (nc < c0) c0 = nc; if (nc > c1) c1 = nc;
+            }
+          }
+        }
+        // Keep only totals that no other total beats on every herb, and that still meet every limit.
+        const k3 = T.length, [t0, t1, t2] = T, e0 = t0.end[n], m0 = t0.more[n];
+        let nk = [], nd = [], nf = [];                                    // nf: 1 = can end here, 2 = can continue
+        const check = (at, x, y, ww, cc, v) => {
+          const z = a * x + b * y + w * ww + c * cc + d * v;
+          let f = (z <= e0 ? 1 : 0) | (z <= m0 ? 2 : 0);
+          for (let k = 1; f && k < k3; k++) { const t = T[k], u = t.w, z = u[0] * x + u[1] * y + u[2] * ww + u[3] * cc + u[4] * v; if (z > t.end[n]) f &= 2; if (z > t.more[n]) f &= 1; }
+          if (f && q0) { const z = q0.a * x + q0.b * y + q0.c * ww + q0.pc * cc + q0.pd * v, p = Math.floor(cc / q0.g) * q0.DD + Math.floor(v / q0.g); if (z > q0.stop[p]) f &= 2; if (z > q0.more[p]) f &= 1; }
+          if (f && q1) { const z = q1.a * x + q1.b * y + q1.c * ww + q1.pc * cc + q1.pd * v, p = Math.floor(cc / q1.g) * q1.DD + Math.floor(v / q1.g); if (z > q1.stop[p]) f &= 2; if (z > q1.more[p]) f &= 1; }
+          if (f) { nk.push(at); nd.push(v); nf.push(f); }
+        };
+        if (sparse) for (const at of [...g.keys()].sort((a, b) => a - b)) check(at, Math.floor(at / sx), Math.floor(at / sy) % Y, Math.floor(at / sw) % W, at % C, NONE - g.get(at));
+        else {
+          for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let ww = w0; ww <= w1; ww++) {
+            let at = x * sx + y * sy + ww * sw + c0, left = 0;
+            for (let cc = c0; cc <= c1; cc++, at++) {                     // the table is turned into "least 小草 at or below" as we go
+              let near = left;
+              if (ww > w0 && g[at - sw] > near) near = g[at - sw];
+              if (y > y0 && g[at - sy] > near) near = g[at - sy];
+              if (x > x0 && g[at - sx] > near) near = g[at - sx];
+              const u = g[at];
+              if (u > near) { check(at, x, y, ww, cc, NONE - u); left = u; } else g[at] = left = near;
+            }
+          }
+          for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let ww = w0; ww <= w1; ww++) { const at = x * sx + y * sy + ww * sw; g.fill(0, at + c0, at + c1 + 1); }
+        }
+        if (!nk.length) break;
+        if (beam && nk.length > beam) {
+          const slack = Float64Array.from(nk, (at, j) => {
+            const x = Math.floor(at / sx), y = Math.floor(at / sy) % Y, ww = Math.floor(at / sw) % W, cc = at % C;
+            let v = Infinity;
+            if (Q.length) { Q.forEach((q, h) => { const p = Math.floor(cc / q.g) * q.DD + Math.floor(nd[j] / q.g); v = Math.min(v, (q.any[p] - q.a * x - q.b * y - q.c * ww - q.pc * cc - q.pd * nd[j]) / PT[h].most); }); return v; }
+            for (const t of T) { const lim = Math.max(t.end[n], t.more[n]), u = t.w; v = Math.min(v, (lim - u[0] * x - u[1] * y - u[2] * ww - u[3] * cc - u[4] * nd[j]) / (Math.abs(lim) + 1e-9)); }
+            return v;
+          });
+          const line = Float64Array.from(slack).sort()[nk.length - beam], tied = nk.map((_, j) => j).filter(j => slack[j] >= line);
+          let stay = tied;
+          if (tied.length > beam * 1.5) {                                 // many are equally promising: keep the ones that take the least of what is scarce
+            const k = w5({ m: tieBy ||= fit.map((v, r) => v + use[r] * 2e-3 * Math.max(...fit.map((v, r) => v / use[r]))) }, i), uses = j => { const at = nk[j]; return k[0] * Math.floor(at / sx) + k[1] * (Math.floor(at / sy) % Y) + k[2] * (Math.floor(at / sw) % W) + k[3] * (at % C) + k[4] * nd[j]; }, u = nk.map((_, j) => slack[j] > line ? -1 : slack[j] === line ? uses(j) : Infinity), cut = Float64Array.from(u).sort()[beam - 1];
+            stay = tied.filter(j => u[j] <= cut);
+          }
+          nk = stay.map(j => nk[j]); nd = stay.map(j => nd[j]); nf = stay.map(j => nf[j]);
+        }
+        // Everything is kept for rebuilding the plan, but only totals that can continue are built on.
+        layers.push({ keys: Float64Array.from(nk), ds: Int16Array.from(nd), nf });
+        if (final(n)) PT.forEach(({ value, ls }, k) => {
+          let v = Infinity;
+          for (let j = 0; j < nk.length; j++) if (nf[j] & 1) { const at = nk[j], z = ls[0] * Math.floor(at / sx) + ls[1] * (Math.floor(at / sy) % Y) + ls[2] * (Math.floor(at / sw) % W) + value(at % C, nd[j]); if (z < v) v = z; }
+          run.need ||= []; (run.need[k + tests.length] ||= [])[n] = v;
+        });
+        if (final(n)) tests.forEach((t, k) => {
+          const u = T[k].w;
+          let v = Infinity;
+          for (let j = 0; j < nk.length; j++) if (nf[j] & 1) { const at = nk[j], z = u[0] * Math.floor(at / sx) + u[1] * (Math.floor(at / sy) % Y) + u[2] * (Math.floor(at / sw) % W) + u[3] * (at % C) + u[4] * nd[j]; if (z < v) v = z; }
+          run.need ||= []; (run.need[k] ||= [])[n] = v;
+        });
+        const go = nf.map((f, j) => f & 2 ? j : -1).filter(j => j >= 0);
+        if (!go.length) break;
+        keys = Float64Array.from(go, j => nk[j]); ds = Int16Array.from(go, j => nd[j]);
+      }
+      return run;
+    }
+
+    // Types with the least herbs first: they are quick to search and narrow down the rest.
+    const order = parts.map((_, i) => i).sort((p, q) => cap[3 + 2 * p] + cap[4 + 2 * p] - cap[3 + 2 * q] - cap[4 + 2 * q]);
+    const runs = parts.map(() => []);
+    for (const i of order) {
+      const p = parts[i];
+      if (N) {
+        if (p.n < 2) runs[i].push([grow(i, [single], n => n === 1), 1, 1]);   // a single build of a type can't use the second page
+        if (N > 1) runs[i].push([grow(i, p.steps, n => n > 1 && n >= p.n), 2, N]);
+      } else runs[i].push([grow(i, p.steps, n => n === p.n), p.n, p.n]);
+      every.forEach((t, k) => {
+        for (const [run, from, to] of runs[i]) for (let n = from; n <= to; n++) if (n >= p.n) t.need[i][n] = run.need?.[k]?.[n] ?? Infinity;
+      });
+      if (every.some(t => t.need.reduce(join, none)[all] > t.most)) { return null; }
+      if (every.some(t => t.need.reduce(join, none)[all] > t.most)) return null;
+    }
+    // Collapse 大草 and 小草 into one cost for each amount of shared herbs.
+    const fronts = parts.map((p, i) => {
+      const groups = [], U = tests.map(t => ({ u: w5(t, i), rest: others(t, i), most: t.most }));
+      const PU = pots.map(t => ({ ls: t.ls, f: t.parts[i].value, rest: others(t, i), most: t.most }));
+      if (N && !p.n && [...U, ...PU].every(t => t.rest[all] <= t.most)) groups[0] = [{ n: 0, x: 0, y: 0, w: 0, c: 0, d: 0, C: 0, D: 0, cost: 0 }];
+      for (const [run, from, to] of runs[i]) for (let n = from; n <= to; n++) {
+        const l = run.layers[n];
+        if (n < p.n || !l) continue;
+        const cells = new Map(), { sx, sy, sw, Y, W, C } = run;
+        let mx = 0, my = 0, mw = 0;
+        for (let j = 0; j < l.keys.length; j++) {
+          if (!(l.nf[j] & 1)) continue;
+          const at = l.keys[j], dd = l.ds[j], cc = at % C, cell = (at - cc) / C, x = Math.floor(at / sx), y = Math.floor(at / sy) % Y, w = cell % W;
+          let ok = true;
+          for (const { u, rest, most } of U) if (u[0] * x + u[1] * y + u[2] * w + u[3] * cc + u[4] * dd > most - rest[all - n]) { ok = false; break; }
+          if (ok) for (const { ls, f, rest, most } of PU) if (ls[0] * x + ls[1] * y + ls[2] * w + f(cc, dd) > most - rest[all - n]) { ok = false; break; }
+          if (!ok) continue;
+          const v = cost(3 + 2 * i, cc) + cost(4 + 2 * i, dd), old = cells.get(cell);
+          if (extra) {                                                    // shared 自选: what each type is short of has to be added up later
+            const e = { n, x, y, w, c: cc, d: dd, cost: v, run, C: Math.max(0, cc - have[3 + 2 * i]), D: Math.max(0, dd - have[4 + 2 * i]), used: use[3] * cc + use[4] * dd };
+            if (!old) cells.set(cell, [e]);
+            else if (!old.some(o => o.C <= e.C && o.D <= e.D && o.used <= e.used)) cells.set(cell, [...old.filter(o => !(e.C <= o.C && e.D <= o.D && e.used <= o.used)), e]);
+            continue;
+          }
+          if (!old) { cells.set(cell, { n, x, y, w, c: cc, d: dd, cost: v, run }); if (x > mx) mx = x; if (y > my) my = y; if (w > mw) mw = w; }
+          else if (v < old.cost) { old.c = cc; old.d = dd; old.cost = v; }
+        }
+        if (!cells.size) continue;
+        if (extra) { groups[n] = [...cells.values()].flat().sort((p, q) => p.cost - q.cost); continue; }
+        const A = my + 1, B = mw + 1, least = new Float64Array((mx + 1) * A * B).fill(Infinity), mine = [];
+        for (const e of cells.values()) least[(e.x * A + e.y) * B + e.w] = e.cost;
+        for (let x = 0, at = 0; x <= mx; x++) for (let y = 0; y <= my; y++) for (let w = 0; w <= mw; w++, at++) {
+          const near = Math.min(x ? least[at - A * B] : Infinity, y ? least[at - B] : Infinity, w ? least[at - 1] : Infinity);
+          if (least[at] < near) mine.push(cells.get((x * Y + y) * W + w)); else least[at] = near;
+        }
+        groups[n] = mine.sort((p, q) => p.cost - q.cost);
+      }
+      return { i, t: p.t, groups };
+    });
+    if (fronts.some(f => !f.groups.some(Boolean))) return null;
+
+    // Combine the types, biggest last: the last one only has to complete the best plan.
+    fronts.sort((p, q) => p.groups.reduce((s, g) => s + g.length, 0) - q.groups.reduce((s, g) => s + g.length, 0));
+    const least = fronts.map(f => Array.from({ length: all + 1 }, (_, n) => f.groups[n]?.[0].cost ?? Infinity)), after = [none];
+    for (let i = fronts.length - 1; i > 0; i--) after.unshift(join(least[i], after[0]));   // after[i][m]: least cost of m builds from the types after i
+    let total = [{ n: 0, x: 0, y: 0, w: 0, cost: 0, back: null }], limit = found ? found.cost : Infinity, best = null;
+    if (extra) fronts.forEach((f, fi) => {
+      const end3 = fi === fronts.length - 1, next = new Map();
+      total.forEach((a, ai) => {
+        if (!(ai & 63) && Date.now() > end || next.size > 1e6) throw LATE;
+        f.groups.forEach((g, m) => {
+          const n = a.n + m;
+          if (n > all) return;
+          const room = limit - after[fi][all - n];
+          for (const e of g) {
+            const cheap = a.cost + e.cost;                                // 大草 and 小草 only
+            if (cheap >= room) break;
+            const x = a.x + e.x, y = a.y + e.y, w = a.w + e.w;
+            if (x > cap[0] || y > cap[1] || w > cap[2]) continue;
+            const v = cheap + cost(0, x) + cost(1, y) + cost(2, w), C = (a.C || 0) + e.C, D = (a.D || 0) + e.D;
+            if (v + (C > box.c || D > box.d ? extra(Math.max(C, box.c), Math.max(D, box.d)) : 0) >= room) continue;
+            if (end3) { const real = v + extra(C, D); if (real < limit) { limit = real; best = { x, y, w, cost: real, back: a, pick: e }; } continue; }
+            const id = ((((n * 256 + x) * 512 + y) * 256 + w) * 1024 + C) * 2048 + D, old = next.get(id);
+            if (!old || cheap < old.cost) next.set(id, { n, x, y, w, C, D, cost: cheap, back: a, pick: e });
+          }
+        });
+      });
+      total = [...next.values()];
+      if (beam && total.length > beam) { const rate = e => e.cost + cost(0, e.x) + cost(1, e.y) + cost(2, e.w) + extra(Math.max(e.C, box.c), Math.max(e.D, box.d)) + after[fi][all - e.n]; total = total.map(e => [rate(e), e]).sort((p, q) => p[0] - q[0]).slice(0, beam).map(p => p[1]); }
+    });
+    else fronts.forEach((f, fi) => {
+      const end3 = fi === fronts.length - 1, ns = f.groups.flatMap((g, n) => g ? [n] : []), size = q => f.groups.reduce((m, g) => g ? g.reduce((m, e) => Math.max(m, e[q]), m) : m, 0);
+      const G = ns.map(n => { const g = f.groups[n]; return { n, g, v: Float64Array.from(g, e => e.cost), x: Int32Array.from(g, e => e.x), y: Int32Array.from(g, e => e.y), w: Int32Array.from(g, e => e.w) }; });
+      if (end3) {
+        // Most promising first: once even the cheapest finish can't beat the best plan so far, nothing after it can.
+        const low = Float64Array.from(total, a => a.cost + cost(0, a.x) + cost(1, a.y) + cost(2, a.w) + (f.groups[all - a.n]?.[0].cost ?? Infinity)), line = Array.from(total.keys()).sort((p, q) => low[p] - low[q]);
+        for (let li = 0; li < line.length; li++) {
+          if (!(li & 255) && Date.now() > end) throw LATE;
+          const a = total[line[li]];
+          if (low[line[li]] >= limit) break;
+          for (const g of G) {
+            if (a.n + g.n !== all) continue;
+            for (let q = 0; q < g.v.length; q++) {
+              const c = a.cost + g.v[q];
+              if (c >= limit) break;
+              const x = a.x + g.x[q], y = a.y + g.y[q], w = a.w + g.w[q];
+              if (x > cap[0] || y > cap[1] || w > cap[2]) continue;
+              const v = c + cost(0, x) + cost(1, y) + cost(2, w);
+              if (v < limit) { limit = v; best = { x, y, w, cost: v, back: a, pick: g.g[q] }; }
+            }
+          }
+        }
+        return;
+      }
+      const top = q => total.reduce((m, e) => Math.max(m, e[q]), 0) + size(q);
+      let X = Math.min(cap[0], top('x')) + 1, Y = Math.min(cap[1], top('y')) + 1, W = Math.min(cap[2], top('w')) + 1;
+      const counts = [...new Set(total.flatMap(a => ns.map(n => a.n + n)))].filter(n => n <= all && after[fi][all - n] < Infinity).sort((a, b) => a - b), slot = [];
+      counts.forEach((n, k) => slot[n] = k);
+      if (!beam && X * Y * W * counts.length > 3e7) throw LATE;
+      while (X * Y * W * counts.length > 6e6 && beam) { X = Math.ceil(X * .9); Y = Math.ceil(Y * .9); W = Math.ceil(W * .9); }   // the quick pass may ignore plans that use very many shared herbs
+      const sn = X * Y * W, v = new Float64Array(counts.length * sn).fill(Infinity), from = new Int32Array(v.length), pick = new Int32Array(v.length), next = [];
+      for (let ai = 0; ai < total.length; ai++) {
+        if (!(ai & 255) && Date.now() > end) throw LATE;
+        const a = total[ai], base = a.cost + use[0] * a.x + use[1] * a.y + use[2] * a.w;
+        for (const g of G) {
+          const n = a.n + g.n, k = slot[n];
+          if (k === undefined) continue;
+          const room = limit - after[fi][all - n] - base;
+          for (let q = 0; q < g.v.length && g.v[q] < room; q++) {
+            const x = a.x + g.x[q], y = a.y + g.y[q], w = a.w + g.w[q];
+            if (x >= X || y >= Y || w >= W) continue;
+            const at = k * sn + (x * Y + y) * W + w, c = a.cost + g.v[q];
+            if (c < v[at]) { v[at] = c; from[at] = ai; pick[at] = q; }
+          }
+        }
+      }
+      const low = new Float64Array(sn);
+      counts.forEach((n, k) => {
+        for (let x = 0, z = 0, at = k * sn; x < X; x++) for (let y = 0; y < Y; y++) for (let w = 0; w < W; w++, at++, z++) {
+          const near = Math.min(x ? low[z - Y * W] : Infinity, y ? low[z - W] : Infinity, w ? low[z - 1] : Infinity);
+          if (v[at] < near) { const a = total[from[at]]; next.push({ n, x, y, w, cost: v[at], back: a, pick: f.groups[n - a.n][pick[at]] }); low[z] = v[at]; } else low[z] = near;
+        }
+      });
+      total = next;
+    });
+    if (!best) return null;
+    const plan = [[], [], [], []], used = { x: best.x, y: best.y, w: best.w, types: TYPES.map(() => ({ c: 0, d: 0 })) }, bestCost = best.cost;
+    for (const f of [...fronts].reverse()) {
+      const e = best.pick, out = plan[f.t], left = { x: e.x, y: e.y, w: e.w, c: e.c, d: e.d };
+      used.types[f.t] = { c: e.c, d: e.d };
+      for (let s = e.n; s > 0; s--) {
+        const { steps, layers, sx, sy, sw } = e.run, { keys, ds } = layers[s - 1], key = left.x * sx + left.y * sy + left.w * sw + left.c;
+        const b = steps[s - 1].find(b => {
+          if (b.x > left.x || b.y > left.y || b.w > left.w || b.c > left.c || b.d > left.d) return false;
+          const want = key - (b.x * sx + b.y * sy + b.w * sw + b.c);
+          let lo = 0, hi = keys.length - 1;
+          while (lo < hi) { const m = (lo + hi) >> 1; keys[m] < want ? lo = m + 1 : hi = m; }
+          return keys[lo] === want && ds[lo] === left.d - b.d;
+        });
+        out.push(b); for (const h in left) left[h] -= b[h];
+      }
+      out.sort((a, b) => a.level - b.level || b.c - a.c || b.x - a.x || b.y - a.y);
+      best = best.back;
+    }
+    return { plan, used, cost: bestCost };
+  }
+
+  const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), fit = weights('fit').m, BEAM = 300;
+  let found = null, none = false, tieBy = null;                                         // none: proven that no plan fits the stock
+  const attempt = f => { try { return f(); } catch (e) { if (e !== LATE) throw e; return LATE; } };
+  const keep = r => { if (r && r !== LATE && (!found || r.cost < found.cost)) { found = r; onBetter?.({ ...r, short: Math.floor(r.cost / 1e6), exact: false, none, early: true }); } return r; };
+
+  // 0. Plenty of everything: if the cheapest build can simply be repeated, nothing can beat that.
+  const easy = () => {
+    const share = parts.map(p => p.n);
+    if (N) for (let left = N - share.reduce((a, b) => a + b, 0); left > 0; left--) {
+      const one = share.indexOf(1);                                       // avoid leaving a type with a single build
+      share[one >= 0 ? one : left > 1 ? share.indexOf(Math.min(...share)) : share.indexOf(Math.max(...share))]++;
+    }
+    const plan = [[], [], [], []], u = have.map(() => 0);
+    parts.forEach((p, i) => {
+      const steps = N ? Array(share[i]).fill(share[i] === 1 ? buildsFor(job.mode, 'one') : p.steps[0]) : p.steps, cost = o => use[0] * o.x + use[1] * o.y + use[2] * o.w + use[3 + 2 * i] * o.c + use[4 + 2 * i] * o.d;
+      for (const set of steps) { const o = set.reduce((a, b) => cost(b) < cost(a) ? b : a); plan[p.t].push(o); u[0] += o.x; u[1] += o.y; u[2] += o.w; u[3 + 2 * i] += o.c; u[4 + 2 * i] += o.d; }
+      plan[p.t].sort((a, b) => a.level - b.level);
+    });
+    const total = u.reduce((s, v, i) => s + v * use[i], 0);
+    if (u.some((v, i) => v > have[i]) || total > cheapest(use).sum) return null;
+    const types = TYPES.map(() => ({ c: 0, d: 0 }));
+    parts.forEach((p, i) => types[p.t] = { c: u[3 + 2 * i], d: u[4 + 2 * i] });
+    return { plan, used: { x: u[0], y: u[1], w: u[2], types }, cost: total, short: 0, exact: true, none: false };
+  };
+  const quick = easy();
+  if (quick) return quick;
+  const alone = (p, box) => {
+    const id = JSON.stringify([job.mode, own.x, own.y, own.w, p.t, p.n, p.own, job.second[p.t], job.rank, job.less, job.bar, box]);
+    return aloneCache[id] ||= solveHerbs({ ...job, count: job.count.map((n, t) => t === p.t ? n : 0), box, part: true, thin: undefined, start: undefined, plain: false, lacks: false, least: 0, most: undefined }, 2);
+  };
+  const floorFor = box => parts.length < 2 ? 0 : parts.reduce((v, p) => { const r = alone(p, box); return v + (r.exact ? r.owe || r.short || 0 : 0); }, 0);
+  const miss0 = [...miss];
+  let prices = null;                                                      // what each herb is worth under this stock
+  const priced = () => prices ||= (() => {
+    const now = [...miss]; miss0.forEach((v, i) => miss[i] = v);
+    const S = Math.max((job.low || 0) * FINE * FAR, Math.ceil(weights('short').limit)), l = [weights('fit').m, weights('short').m, weights('tie', S).m, weights('tie', S * 1.5).m].map(m => { const k = 2e-3 * Math.max(...m.map((v, r) => v / use[r])); return m.map((v, r) => v + k * use[r]); });
+    now.forEach((v, i) => miss[i] = v);
+    return l;
+  })();
+  // The exact search on a short list of promising builds: quickly finds a plan that is as good as the best, or nearly.
+  const real = ({ used: u }) => { let v = 0, C = 0, D = 0; [u.x, u.y, u.w].forEach((n, i) => v += gone['xyw'[i]] * Math.max(0, n - have[i])); parts.forEach((p, i) => { const c = Math.max(0, u.types[p.t].c - p.own.c), d = Math.max(0, u.types[p.t].d - p.own.d); C += c; D += d; v += c * tilt[3 + 2 * i] + d * tilt[4 + 2 * i]; }); return v + open.c * Math.min(C, box.c) + gone.c * Math.max(0, C - box.c) + open.d * Math.min(D, box.d) + gone.d * Math.max(0, D - box.d); };
+  let quickened = false;
+  const canQuicken = () => !N && !!job.start && !job.thin && !job.bar && !quickened;
+  const shortSets = near => { const thin = {}; parts.forEach((p, i) => thin[p.t] = new Map([...new Set(p.steps)].map(set => [set, shortList(set, 1, priced().map(m => [m[0], m[1], m[2], m[3 + 2 * i], m[4 + 2 * i]]), THIN, [...(alone(p, box).plan?.[p.t] || []), ...near.plan[p.t]])]))); return thin; };
+  const quicker = near => {
+    if (!canQuicken()) return null;
+    quickened = true;
+    const thin = shortSets(near);
+    const { owe, short, ...r } = solveHerbs({ ...job, start: near, thin, lacks: true, plain: false, most: undefined }, Math.min(6, seconds / 2));
+    return r.plan && real(r) < real(near) - 1e-6 ? r : null;
+  };
+  // For a fixed split: what each type lacks when it has all the shared herbs to itself (together they can't lack less), and a plan close to the best to start from.
+  if (!N && !job.part && !job.start && parts.every(p => job.mode !== 'mix' || job.second[p.t] === (p.n > 1 ? null : 0))) {
+    const all = floorFor(box), low = FAR > 1 && all ? floorFor({ c: 0, d: 0 }) : all;
+    if (low > 0) { if (FAR === 1 && job.most !== undefined && low > job.most) return { plan: null, short: Infinity, exact: true, none: true }; job = { ...job, lacks: true, least: Math.max(job.least || 0, low), low }; }
+    if (job.most === undefined) {                                         // with a limit the answer is mostly no, and finding that out needs no start
+    const cheap = [[], [], [], []], good = o => 15 * o.x + 4 * o.y + 8 * o.w + 2 * o.c + o.d, each = h => [0, 1, 2, 3].map(t => { const i = parts.findIndex(p => p.t === t); return open[h] + (i < 0 ? 0 : (barred(3 + 2 * i) ? 200 * gone[h] : 0) + tilt[3 + 2 * i + (h === 'd')]); }), starts = [cheap];
+    parts.forEach(p => cheap[p.t] = p.steps.map(set => set.reduce((a, b) => good(b) < good(a) ? b : a)));
+    if (parts.length > 1) { const own = [[], [], [], []]; if (parts.every(p => { const r = alone(p, box); return r.plan && (own[p.t] = r.plan[p.t]); })) starts.unshift(own); }
+    const fit1 = (own, thin, seconds) => solveHerbs({ ...job, own, thin, box: { c: 0, d: 0 }, less: undefined, bar: undefined, start: undefined, plain: false, lacks: false, least: 0, low: 0, most: 0, part: true }, seconds);
+    let near = null, roomy = null;
+    for (const start of starts) { const r = nearby(job, start, { c: each('c'), d: each('d'), over: { c: gone.c - open.c, d: gone.d - open.d }, miss: gone }, 120); if (!near || r.score < near.score) near = r; }
+    { const { owe, score, ...r } = near; near = r; }
+    job = { ...job, start: near };
+    onBetter?.({ ...near, exact: false, none: !!job.lacks, early: true });
+    const reach = all && real(near) > all + 1e-6 && weights('short').limit <= low * FINE * FAR + 1e-6;   // or else the shared herbs alone already make them lack more
+    if (reach) {
+      // If all types fit together once each gets just what it lacks on its own, nothing can beat that.
+      const o = roomy = { x: own.x, y: own.y, w: own.w, types: own.types.map(v => ({ ...v })) };
+      const ready = parts.every(p => { const u = alone(p, box).used; if (!u) return false; for (const h of 'xyw') o[h] += Math.max(0, u[h] - own[h]); for (const h of 'cd') o.types[p.t][h] = Math.max(o.types[p.t][h], u.types[p.t][h]); return true; });
+      if (!ready) roomy = null;
+      const r = ready && fit1(o, undefined, 4);
+      if (r && r.plan && real(r) < real(near) - 1e-6) { near = { plan: r.plan, used: r.used, cost: r.cost }; job = { ...job, start: near }; onBetter?.({ ...near, exact: false, none: true, early: true }); }
+    }
+    if (reach && !job.bar && real(near) > all + 1e-6) {
+      // The same when one type lacks both 大草 and 小草 and could lack more of one and less of the other for the same price.
+      const [p, more] = parts.filter(p => roomy && (roomy.types[p.t].c > p.own.c || roomy.types[p.t].d > p.own.d));
+      if (p && !more && !job.less && 'xyw'.split('').every(h => roomy[h] === own[h])) {
+        const c = roomy.types[p.t].c, d = roomy.types[p.t].d, thin = shortSets(near), late = Date.now() + 1500;
+        for (let k = 1; k < 25 && Date.now() < late && real(near) > all + 1e-6; k++) for (const n of [k, -k]) {
+          const types = own.types.map((v, t) => t === p.t ? { c: c + n, d: d - n } : v), used = { x: 0, y: 0, w: 0, types };
+          if (types[p.t].c < p.own.c || types[p.t].d < p.own.d || real({ used: { ...used, types: types.map((v, t) => t === p.t ? v : { c: 0, d: 0 }) } }) > all + 1e-6) continue;
+          const r = fit1({ x: own.x, y: own.y, w: own.w, types }, thin, 1);
+          if (r.plan && real(r) < real(near) - 1e-6) { near = { plan: r.plan, used: r.used, cost: r.cost }; job = { ...job, start: near }; onBetter?.({ ...near, exact: false, none: true, early: true }); break; }
+        }
+      }
+    }
+    }
+  }
+  // That plan, with its cost counted the way the search does it.
+  const begun = f => { const u = [job.start.used.x, job.start.used.y, job.start.used.w, ...parts.flatMap(p => [job.start.used.types[p.t].c, job.start.used.types[p.t].d])]; return { ...job.start, u, cost: u.reduce((v, n, i) => v + f(i, n), 0) }; };
+
+  // 1. A plan within the stock that uses the least. Start at the theoretical limit and widen.
+  const shared = m => [m[0], m[1], m[2]], bill = m => m[0] * have[0] + m[1] * have[1] + m[2] * have[2], sum3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const count = N || job.count.reduce((a, b) => a + b, 0);
+  const floorOf = pot => { let o = [0, ...Array(count).fill(Infinity)]; for (const p of pot.parts) { const q = Array(count + 1).fill(Infinity); o.forEach((v, i) => { if (v < Infinity) for (let j = 0; i + j <= count; j++) q[i + j] = Math.min(q[i + j], v + p.need[j]); }); o = q; } return o[count]; };
+  if (!job.lacks && cheapest(fit).sum <= dot(fit, have) + 1e-9) {
+    const t = weights('use'), spare = t.m.reduce((s, v, i) => s + (v - use[i]) * have[i], 0), cost = (i, u) => use[i] * u;
+    const room = Math.max(0, dot(t.m, have) - spare - t.limit);            // widest gap that can matter
+    const ls = shared(t.m), extra = bill(t.m) - sum3(use, have), lf = shared(fit);
+    let fits = [];
+    if (job.start) { const { u, ...r } = begun(cost); if (u.every((v, i) => v <= have[i])) found = r; }                     // it fits: how little it uses hardly matters
+    const go = (gap, beam, most) => { if (found) end = Math.min(end, Date.now() + SPARE); return keep(attempt(() => search([{ m: t.m, most: t.limit + gap + spare }, { m: fit, most: dot(fit, have) }], have, cost, beam, most, [{ kind: 'use', ls, most: t.limit + gap + extra }, ...fits]))); };
+    const low = attempt(() => floorOf(potential('use', ls, have)) - extra);
+    if (low === Infinity || low !== LATE && low - t.limit > room + 1e-6) none = true;
+    else {
+      const from = low === LATE ? 0 : Math.max(0, low - t.limit);          // no plan can use less than this
+      const settled = gap => found && found.cost <= t.limit + gap + 1e-6;
+      // Widen step by step. The first tries are cheap and usually settle it.
+      let gap = Math.min(room, from + 8);
+      while (go(gap, 0, 2e4) !== LATE) {
+        if (settled(gap)) return { ...found, short: 0, exact: true };
+        if (gap >= room) { none = true; break; }
+        gap = Math.min(from + (gap - from) * 4, found ? found.cost - t.limit : Infinity, room);
+      }
+      if (!found && !none) {
+        fits = [{ kind: 'hard', ls: lf, most: bill(fit) }];
+        if (attempt(() => floorOf(potential('hard', lf, have))) > bill(fit) + 1e-6) none = true; else go(room, BEAM);
+      }
+      if (!none) for (; ; gap = Math.min(from + (gap - from) * 4, room)) {
+        if (found) gap = Math.min(gap, found.cost - t.limit);
+        if (go(gap) === LATE) { if (found) return { ...found, short: 0, exact: true }; break; }
+        if (settled(gap)) return { ...found, short: 0, exact: true };
+        if (gap >= room) { none = !found; break; }
+      }
+    }
+  } else none = true;
+  const over = exact => ({ plan: null, short: Infinity, exact, none });   // no plan within job.most
+  if (job.most === 0) return over(none);
+  if (FAR > 1 && job.plain) {
+    const r = solveHerbs({ ...job, box: { c: 0, d: 0 }, plain: false, lacks: true, unsure: !none, least: job.low || 0, most: job.most && Math.floor(job.most / FINE) }, seconds * .8);
+    if (!r.plan) { if (r.exact && job.most) return over(true); }   // opening one costs at least FINE times what a missing herb counts there
+    else {
+      const at = h => parts.reduce((v, p) => v + Math.max(0, r.used.types[p.t][h] - p.own[h]), 0), C = at('c'), D = at('d');
+      if (r.used.x <= own.x && r.used.y <= own.y && r.used.w <= own.w && C <= box.c && D <= box.d) return { ...r, owe: open.c * C + open.d * D, none };
+    }
+  }
+  // 2. Not enough, as far as is known: find the smallest shortage, then the least used. This would also find a plan with no shortage.
+  end = begin + seconds * 1000;
+  const cost = (i, u) => use[i] * u + Math.max(0, u - have[i]) * 1e6 * miss[i], pooled = FAR > 1;
+  const wide = gap => have.map((v, i) => v + Math.floor(gap / miss[i])), short = () => found ? Math.floor(found.cost / 1e6) : Infinity;
+  let t, f2, rates, first;
+  const prepare = () => {
+    for (const k in potCache) if (k.startsWith('short')) delete potCache[k];
+    t = weights('short');
+    const scale = Math.min(...fit.map((v, i) => v ? miss[i] / v : Infinity));
+    f2 = fit.map(v => v * scale);
+    rates = t.limit > 0 ? shared(t.m) : shared(f2);
+    // The smallest shortage that is still possible. The tables only cover plans short by at most gap, so they can't rule out more than that.
+    first = Math.max(none && !job.unsure ? 1 : 0, pooled ? 0 : job.least || 0, Math.ceil(t.limit - 1e-6));
+    for (let gap = first * 2 + 20; gap < 1e13; gap *= 4) {
+      const low = attempt(() => floorOf(potential('short', rates, wide(gap))) - bill(rates));
+      if (low === LATE) break;
+      first = Math.max(first, Math.ceil(Math.min(low, gap + 1) - 1e-6));
+      if (low <= gap) break;
+    }
+  };
+  const near = (gap, beam, cap = wide(gap), extra = null) => attempt(() => search([{ m: f2, most: dot(f2, have) + gap }, { m: t.m, most: dot(t.m, have) + gap }], cap, cost, beam, 0, [{ kind: 'short', ls: rates, most: bill(rates) + gap }], extra));
+
+  // Shared 自选: opening one is cheap until they run out, and then a missing herb is dear. Search with one fixed price in between:
+  // that price less a constant is never more than the real one, so a plan where both agree is the best there is.
+  const price = { c: gone.c, d: gone.d };
+  const away = (h, n) => open[h] * Math.min(n, box[h]) + gone[h] * Math.max(0, n - box[h]) - price[h] * n + (price[h] - open[h]) * box[h];
+  const extra = (C, D) => (away('c', C) + away('d', D)) * 1e6;
+  const lack = r => { let C = 0, D = 0; parts.forEach((p, i) => { const u = r.used.types[p.t]; C += Math.max(0, u.c - have[3 + 2 * i]); D += Math.max(0, u.d - have[4 + 2 * i]); }); return [C, D]; };
+  const offset = () => (price.c - open.c) * box.c + (price.d - open.d) * box.d;
+  const total5 = r => [r.used.x, r.used.y, r.used.w, ...parts.flatMap(p => [r.used.types[p.t].c, r.used.types[p.t].d])].reduce((v, u, i) => v + cost(i, u), 0);
+  let best = null;                                                        // best by the real price: { r, real }
+  const rate = r => { const real = total5(r) + extra(...lack(r)) - offset() * 1e6; if (!best || real < best.real - 1e-3) { best = { r, real }; onBetter?.({ ...r, exact: false, none, early: true }); } };
+  const note = r => { if (!pooled) return keep(r); if (r && r !== LATE) { if (!found || r.cost < found.cost) found = r; rate(r); } return r; };
+  if (pooled) {
+    const cuts = [], set = p => { Object.assign(price, p); have.forEach((_, i) => { if (i > 2 && !barred(i)) miss[i] = price[herb(i)] + tilt[i]; }); };
+    const steps = h => box[h] ? Array.from({ length: 61 }, (_, k) => Math.round(open[h] * (gone[h] / open[h]) ** (k / 60))).filter((v, k, a) => v !== a[k - 1]) : [gone[h]];
+    let pick = weights('pool');
+    // Each round finds a plan for the current price, and the plans so far show which price to try next.
+    for (let round = 0; round < 8; round++) {
+      set(pick); prepare();
+      if (!round && job.start) rate(begun(cost));
+      if (job.most && first > job.most + offset() + 1e-6) return over(true);
+      let r = null;
+      const b = job.start && begun(cost), at = b ? Math.floor(b.cost / 1e6) : Infinity;
+      if (at <= first) r = b;                                             // the plan to start from is already as good as it can get
+      else for (let gap = first, tries = 0; !r; gap = Math.ceil(gap * 1.25) + FINE) r = near(gap, 400) || (at <= gap || b && ++tries > 7 ? b : null);
+      if (b && r !== LATE && b.cost < r.cost) r = b;
+      if (r === LATE) break;
+      rate(r);
+      const [C, D] = lack(r);
+      cuts.push({ C, D, v: Math.max(0, r.used.x - have[0]) * miss[0] + Math.max(0, r.used.y - have[1]) * miss[1] + Math.max(0, r.used.w - have[2]) * miss[2]
+        + parts.reduce((v, p, i) => v + Math.max(0, r.used.types[p.t].c - have[3 + 2 * i]) * tilt[3 + 2 * i] + Math.max(0, r.used.types[p.t].d - have[4 + 2 * i]) * tilt[4 + 2 * i], 0) });
+      if (extra(C, D) < 1) break;
+      let top = -Infinity, next = pick;
+      for (const c of steps('c')) for (const d of steps('d')) {
+        let v = Infinity;
+        for (const q of cuts) v = Math.min(v, q.v + c * (q.C - box.c) + d * (q.D - box.d));
+        v += open.c * box.c + open.d * box.d;
+        if (v > top + 1e-6) { top = v; next = { c, d }; }
+      }
+      if (next.c === pick.c && next.d === pick.d) break;
+      pick = next;
+    }
+  }
+  prepare();
+  const last = exact => {
+    if (pooled) return best ? { ...best.r, owe: Math.floor(best.real / 1e6 + 1e-6), exact, none } : { plan: null, exact, none };
+    return found ? { ...found, short: short(), owe: short(), exact, none: exact ? short() > 0 : none } : { plan: null, short: Infinity, exact, none };
+  };
+  // When no single price settles it: look at everything that could still beat the best plan so far.
+  const sweep = () => {
+    end = begin + seconds * 400;
+    const real = () => Math.floor(best.real / 1e6) + offset();
+    if (!N && !job.thin && !job.part && floorFor(box) >= Math.floor(best.real / 1e6)) {
+      // Each type alone already needs this much, so nothing opens or misses less. What is left: the plan that uses the least.
+      const gap = real(), most = wide(gap).map((v, i) => i < 3 ? v : Math.min(v, have[i] + box[herb(i)] + Math.floor(Math.max(0, best.real / 1e6) / gone[herb(i)])));
+      found = { cost: best.real + offset() * 1e6 };
+      end = Math.min(end, Date.now() + SPARE);
+      const r = attempt(() => search([{ m: use, most: best.real - Math.floor(best.real / 1e6) * 1e6 }, { m: t.m, most: dot(t.m, have) + gap }], most, cost, 0, 0, [{ kind: 'short', ls: rates, most: bill(rates) + gap }], extra));
+      if (r && r !== LATE) rate(r);
+      return last(true);
+    }
+    for (let gap = first, step = FINE, t0 = Date.now(); ; step *= 2, t0 = Date.now()) {
+      gap = Math.min(gap, real() - 1);                                    // only plans that open or miss less than the best so far
+      const most = wide(gap).map((v, i) => i < 3 ? v : Math.min(v, have[i] + box[herb(i)] + Math.floor(Math.max(0, best.real / 1e6) / gone[herb(i)])));   // no type can lack more than all 自选 and what the best plan so far lacks
+      found = { cost: real() * 1e6 };
+      const e = end, lead = canQuicken();
+      if (lead) end = Math.min(end, Date.now() + LEAD);
+      const r = near(gap, 0, most, extra);
+      end = e;
+      if (r === LATE && lead) {                                           // not settled at once: a better plan first, it leaves less to search
+        const t = Date.now(), q = quicker(best.r); if (q) rate(q);
+        begin += Date.now() - t; return sweep();
+      }
+      if (r === LATE) return last(false);
+      if (r) rate(r);
+      if (real() - 1 <= gap) return last(true);
+      gap = !N && Date.now() - t0 > 400 ? real() : gap + step;                  // a slow round is worth doing only once more
+    }
+  };
+  if (pooled && best && extra(...lack(best.r)) > 1) return sweep();
+  found = null;
+  if (job.start) { const { u, ...r } = begun(cost); note(r); }
+  const done = exact => !exact || !pooled || extra(...lack(found)) < 1 ? last(exact) : sweep();
+  if (job.most && !pooled) {
+    if (first > job.most) return over(true);
+    if (note(near(job.most, BEAM)) === LATE) return over(false);
+    if (!found) { const r = note(near(job.most)); if (!r || r === LATE) return over(!r); }
+  }
+  for (let gap = first, tries = 0; short() > gap && (!found || tries++ < 3) && note(near(gap, BEAM)) !== LATE; gap = Math.ceil(gap * 1.4) + 1);
+  // Prove that nothing gets by with a smaller shortage...
+  for (let gap = first - 1, step = Math.max(1, Math.ceil(first * .004)), t0 = 0, took = 0; gap < short() - 1; step = Math.min(step * 2, Math.max(1, Math.ceil(gap * .04))), took = Date.now() - t0) {
+    gap = Math.min(gap === first - 1 ? first : took > 250 ? gap + Math.max(step, open.c, open.d) : gap + step, short() - 1);   // slow rounds go up by a whole 自选 at a time
+    t0 = Date.now();
+    const e = end, lead = canQuicken() && !pooled;
+    if (lead) end = Math.min(end, Date.now() + LEAD);
+    let r = note(near(gap));
+    end = e;
+    if (r === LATE && lead) {                                             // the same here
+      const t = Date.now(), q = quicker(found);
+      if (q) { job = { ...job, start: q }; const { u, ...o } = begun(cost); note(o); }
+      end += Date.now() - t; gap = Math.min(gap, short() - 1);
+      r = gap < first ? null : note(near(gap));
+    }
+    if (r === LATE) return done(false);
+    if (short() <= gap) return done(true);                                // everything up to gap has been searched
+  }
+  if (!found) return last(false);
+  // ...then look for a plan with this shortage that uses less, widening as in step 1.
+  end = Math.min(end, Date.now() + SPARE);
+  const S = short(), used = () => found.cost - S * 1e6, l = weights('tie', S), above = l.m.map((v, r) => (v - use[r]) * have[r]), ls = shared(l.m);
+  const plus = l.rate * S + above[0] + above[1] + above[2], plusAll = l.rate * S + above.reduce((a, b) => a + b, 0);
+  const from = attempt(() => Math.max(l.limit, floorOf(potential('tie', ls, wide(S), l.rate)) - plus));
+  for (let gap = 8; from !== LATE; gap *= 4) {
+    const most = Math.min(from + gap, used());
+    if (used() > from + 1e-6 && note(attempt(() => search([{ m: l.m, most: most + plusAll }, { m: t.m, most: dot(t.m, have) + S }], wide(S), cost, 0, 0,
+      [{ kind: 'tie', ls, most: most + plus, rate: l.rate }, { kind: 'short', ls: rates, most: bill(rates) + S }]))) === LATE) break;
+    if (used() <= most + 1e-6) break;
+  }
+  return done(true);
+}
+
+/* From a plan that is known, find another one for the same number of each type that comes closest to a wish.
+   It changes one or two builds at a time, then shakes the plan a little and tries again. Quick, but not proven best.
+   start: [4 lists of builds]. aim: { c: [4], d: [4]: what one 自选 for each type counts, over: {c, d}: what one more than those owned counts on top,
+   use: {x, y, w, c, d}: what using one of each herb counts, once the 自选 are settled,
+      own: {x, y, w}, box: {c, d}: to be used in place of what is owned, miss: {x, y, w}: what one missing herb counts (optional) } */
+function nearby(job, start, aim, ms = 500) {
+  const own = { ...job.own, ...aim.own }, until = Date.now() + ms, use = { ...USE, ...aim.use }, box = aim.box || job.box || { c: 0, d: 0 }, MISS = 1e9, OPEN = 1e5, max = Math.max, [gx, gy, gw] = [...'xyw'].map(h => aim.miss ? OPEN * aim.miss[h] : MISS * WORTH[h] * 3 ** Math.min(job.rank[h], 5) / 12);
+  const sets = start.map(p => !p.length ? null : buildsFor(job.mode, job.mode === 'mix' && p.length > 1 ? 'any' : 'one'));
+  // Of a long list, the builds that are among the best for some price of each herb.
+  const cols = set => set.cols ||= (() => {
+    let l = set;
+    if (set.length > 600) {
+      const keep = new Set();
+      for (const x of [4, 15, 45]) for (const y of [1, 4, 11]) for (const w of [3, 8, 22]) for (const c of [.6, 1, 3.3]) {
+        const v = set.map((o, i) => [x * o.x + y * o.y + w * o.w + c * o.c + o.d, i]).sort((a, b) => a[0] - b[0]);
+        for (let i = 0; i < 14; i++) keep.add(v[i][1]);
+      }
+      l = [...keep].map(i => set[i]);
+    }
+    return { l, n: l.length, ...Object.fromEntries([...'xywcd'].map(h => [h, Int32Array.from(l, o => o[h])])) };
+  })();
+  const list = start.flatMap((p, t) => p.map(b => ({ t, b: sets[t].find(o => o.x === b.x && o.y === b.y && o.w === b.w && o.c === b.c && o.d === b.d) || b })));
+  const sum = l => { const u = { x: 0, y: 0, w: 0, c: [0, 0, 0, 0], d: [0, 0, 0, 0] }; for (const { t, b } of l) { u.x += b.x; u.y += b.y; u.w += b.w; u.c[t] += b.c; u.d[t] += b.d; } return u; };
+  const score = u => { let C = 0, D = 0, q = 0, l = use.x * u.x + use.y * u.y + use.w * u.w; for (let t = 0; t < 4; t++) { const c = max(0, u.c[t] - own.types[t].c), d = max(0, u.d[t] - own.types[t].d); C += c; D += d; q += aim.c[t] * c + aim.d[t] * d; l += use.c * u.c[t] + use.d * u.d[t]; }
+    return gx * max(0, u.x - own.x) + gy * max(0, u.y - own.y) + gw * max(0, u.w - own.w) + OPEN * (q + aim.over.c * max(0, C - box.c) + aim.over.d * max(0, D - box.d)) + l; };
+  // The best pair of builds for places i and j when all the others stay (j < 0: only place i).
+  function pair(l, i, j, now) {
+    const one = j < 0, p = l[i].t, q = one ? p : l[j].t, u = sum(l.filter((_, k) => k !== i && k !== j)), A = cols(sets[p]), B = one ? { n: 1, l: [null], x: [0], y: [0], w: [0], c: [0], d: [0] } : cols(sets[q]), same = p === q;
+    let C0 = 0, D0 = 0, q0 = 0, l0 = use.x * u.x + use.y * u.y + use.w * u.w, best = now - 1e-6, at = null;
+    for (let t = 0; t < 4; t++) { l0 += use.c * u.c[t] + use.d * u.d[t]; if (t === p || t === q) continue; const c = max(0, u.c[t] - own.types[t].c), d = max(0, u.d[t] - own.types[t].d); C0 += c; D0 += d; q0 += aim.c[t] * c + aim.d[t] * d; }
+    const rx = own.x - u.x, ry = own.y - u.y, rw = own.w - u.w, pc = own.types[p].c - u.c[p], pd = own.types[p].d - u.d[p], qc = own.types[q].c - u.c[q], qd = own.types[q].d - u.d[q];
+    const kc = aim.c[p], kd = aim.d[p], hc = aim.c[q], hd = aim.d[q], oc = aim.over.c, od = aim.over.d, bc = box.c - C0, bd = box.d - D0;
+    // What each second build costs on its own, cheapest first, so the rest can be skipped once they can't win.
+    const own2 = new Float64Array(B.n), order = Array.from({ length: B.n }, (_, k) => k);
+    for (let k = 0; k < B.n; k++) own2[k] = use.x * B.x[k] + use.y * B.y[k] + use.w * B.w[k] + use.c * B.c[k] + use.d * B.d[k] + gx * max(0, B.x[k] - rx) + gy * max(0, B.y[k] - ry) + gw * max(0, B.w[k] - rw) + OPEN * (hc * max(0, B.c[k] - qc) + hd * max(0, B.d[k] - qd));
+    order.sort((a, b) => own2[a] - own2[b]);
+    for (let a = 0; a < A.n; a++) {
+      const ax = A.x[a] - rx, ay = A.y[a] - ry, aw = A.w[a] - rw, ac = A.c[a] - pc, ad = A.d[a] - pd, la = l0 + use.x * A.x[a] + use.y * A.y[a] + use.w * A.w[a] + use.c * A.c[a] + use.d * A.d[a], ca = max(0, ac), da = max(0, ad), qa = q0 + (same ? 0 : kc * ca + kd * da), low = la + OPEN * qa;
+      for (let o = 0; o < B.n; o++) {
+        const k = order[o]; if (low + own2[k] >= best) break;
+        const m = gx * max(0, ax + B.x[k]) + gy * max(0, ay + B.y[k]) + gw * max(0, aw + B.w[k]); let c, d, v;
+        if (same) { c = max(0, ac + B.c[k]); d = max(0, ad + B.d[k]); v = kc * c + kd * d; } else { const e = max(0, B.c[k] - qc), f = max(0, B.d[k] - qd); c = ca + e; d = da + f; v = hc * e + hd * f; }
+        v = m + OPEN * (qa + v + oc * max(0, c - bc) + od * max(0, d - bd)) + la + use.x * B.x[k] + use.y * B.y[k] + use.w * B.w[k] + use.c * B.c[k] + use.d * B.d[k];
+        if (v < best) { best = v; at = [A.l[a], B.l[k]]; }
+      }
+    }
+    return at && { v: best, at };
+  }
+  function settle(l) {
+    let now = score(sum(l));
+    for (let more = true; more && Date.now() < until;) {
+      more = false; const done = new Set();
+      for (let i = 0; i < l.length; i++) for (let j = i - 1; j >= -1; j--) {
+        const id = l[i].t + ',' + cols(sets[l[i].t]).l.indexOf(l[i].b) + (j < 0 ? '' : '|' + l[j].t + ',' + cols(sets[l[j].t]).l.indexOf(l[j].b)); if (done.has(id)) continue; done.add(id);
+        const r = pair(l, i, j, now); if (r) { l[i] = { t: l[i].t, b: r.at[0] }; if (j >= 0) l[j] = { t: l[j].t, b: r.at[1] }; now = r.v; more = true; }
+        if (Date.now() > until) return now;
+      }
+    }
+    return now;
+  }
+  let best = [...list], v = settle(best), seed = 7;
+  const dice = n => (seed = seed * 16807 % 2147483647) % n;
+  while (Date.now() < until && list.length > 1) {
+    const l = [...best]; for (let k = 0; k < 3; k++) { const i = dice(l.length), { n, l: b } = cols(sets[l[i].t]); l[i] = { t: l[i].t, b: b[dice(n)] }; }
+    const s = settle(l); if (s < v - 1e-6) { v = s; best = l; }
+  }
+  const u = sum(best), plan = start.map((_, t) => best.filter(e => e.t === t).map(e => e.b).sort((a, b) => (a.level || 0) - (b.level || 0) || b.c - a.c || b.d - a.d));
+  return { plan, used: { x: u.x, y: u.y, w: u.w, types: u.c.map((c, t) => ({ c, d: u.d[t] })) }, cost: USE.x * u.x + USE.y * u.y + USE.w * u.w + u.c.reduce((s, c, t) => s + USE.c * c + USE.d * u.d[t], 0), owe: Infinity, score: v, exact: false, none: false };
+}
+
+// All builds that can have the lowest levels under some stock: none here has another one that takes no more of anything and has levels as low.
+function lowBuilds(kind) {
+  if (buildCache['low' + kind]) return buildCache['low' + kind];
+  let list = [...buildsFor('mix', 'one')];
+  if (kind !== 'one') for (const [target, level] of [[140, 1], [108, 2]]) {
+    const pages = {};
+    for (const p of firstPage(target)) for (const s of pages[[p.x === 2, p.c === 36]] ||= secondPage(level, p.x === 2, p.c === 36).map(s => ({ s, v: strain(s) })).filter((a, i, l) => a.v < 1e9 && !l.some((b, j) => b !== a && b.v <= a.v && 'xywcd'.split('').every(h => b.s[h] <= a.s[h]) && (j < i || b.v < a.v || 'xywcd'.split('').some(h => b.s[h] < a.s[h]))))) list.push({ x: p.x + s.s.x, y: p.y + s.s.y, w: s.s.w, c: p.c + s.s.c, d: p.d + s.s.d, level, one: p, two: s.s, strain: s.v });
+  }
+  return buildCache['low' + kind] = list;
+}
+/* The same plan with the lowest levels on the second pages that the stock allows, because a high level needs a 武魂 of a high level.
+   Herbs that are there may all be used for it (but not those in save), and it never opens or lacks more of anything. It changes two builds at a time. */
+function gentle(job, r, save = {}, ms = 250, tries = 12) {
+  if (!r?.plan || job.mode !== 'mix') return r;
+  const until = Date.now() + ms, use = o => USE.x * o.x + USE.y * o.y + USE.w * o.w + USE.c * o.c + USE.d * o.d, price = o => o.price ??= (o.strain ?? strain(o.two)) + 1e-4 * use(o);
+  // A short list for a first go: for each height of levels the best build for many different prices of the herbs. Then all builds, lowest first.
+  const some = (set, few) => set[few ? 'few' : 'low'] ||= (() => {
+    const keep = new Set(few ? [] : set), group = {};
+    for (const o of set) (group[Math.min(o.strain ?? 0, 9)] ||= []).push(o);
+    if (few) for (const g in group) for (const x of [0, 4, 12, 40]) for (const y of [0, 2, 6, 20]) for (const w of [0, 3, 10, 30]) for (const [c, d] of [[1, 1], [4, 1], [1, 4]]) {
+      let a = null, pa = Infinity;
+      for (const o of group[g]) { const p = price(o) + x * o.x + y * o.y + w * o.w + c * o.c + d * o.d; if (p < pa) { a = o; pa = p; } }
+      keep.add(a);
+    }
+    return [...keep].sort((a, b) => price(a) - price(b));
+  })();
+  const pick = few => r.plan.map(p => p.length ? some(lowBuilds(p.length > 1 ? 'any' : 'one'), few) : []); const short = pick(true); let sets = short;
+  const l = r.plan.flatMap((p, t) => p.map(b => ({ t, b }))), u = { ...r.used, types: r.used.types.map(v => ({ ...v })) }, l0 = l.map(e => e.b);
+  const most = (h, v, own) => h in save ? v : Math.max(v, own), top = { x: most('x', u.x, job.own.x), y: most('y', u.y, job.own.y), w: most('w', u.w, job.own.w), types: u.types.map((v, t) => ({ c: Math.max(v.c, job.own.types[t].c), d: Math.max(v.d, job.own.types[t].d) })) };
+  const move = (o, t, k) => { for (const h of 'xyw') u[h] += k * o[h]; for (const h of 'cd') u.types[t][h] += k * o[h]; };
+  const settle = () => { for (let more = true; more && Date.now() < until;) {
+    more = false;
+    for (let i = 0; i < l.length; i++) for (let j = 0; j < Math.max(i, 1); j++) {
+      const p = l[i], q = i === j ? null : l[j], a = p.b, b = q?.b, was = price(a) + (q ? price(b) : 0); if (was < .1 || Date.now() > until) continue;
+      move(a, p.t, -1); if (q) move(b, q.t, -1);
+      const X = top.x - u.x, Y = top.y - u.y, W = top.w - u.w, P = top.types[p.t], pc = P.c - u.types[p.t].c, pd = P.d - u.types[p.t].d, same = q?.t === p.t, Q = q && top.types[q.t], qc = q && Q.c - u.types[q.t].c, qd = q && Q.d - u.types[q.t].d;
+      let low = was - 1e-6, at = [a, b];
+      const B = q && sets[q.t].filter(e => e.x <= X && e.y <= Y && e.w <= W && e.c <= qc && e.d <= qd), least = B && ['x', 'y', 'w', 'c', 'd'].map(h => B.reduce((v, e) => Math.min(v, e[h]), b[h]));
+      for (const o of sets[p.t]) {
+        const x = X - o.x, y = Y - o.y, w = W - o.w, v = price(o); if (v >= low) break; if (x < 0 || y < 0 || w < 0 || o.c > pc || o.d > pd) continue;
+        if (!q) { low = v; at = [o]; break; }
+        const c = same ? pc - o.c : qc, d = same ? pd - o.d : qd;
+        if (v + price(b) < low && b.x <= x && b.y <= y && b.w <= w && b.c <= c && b.d <= d) { low = v + price(b); at = [o, b]; }
+        if (x < least[0] || y < least[1] || w < least[2] || c < least[3] || d < least[4]) continue;
+        for (const e of B) { if (v + price(e) >= low) break; if (e.x <= x && e.y <= y && e.w <= w && e.c <= c && e.d <= d) { low = v + price(e); at = [o, e]; break; } }
+      }
+      if (at[0] !== a || at[1] !== b) more = true;
+      p.b = at[0]; move(p.b, p.t, 1); if (q) { q.b = at[1]; move(q.b, q.t, 1); }
+    }
+  } return l.reduce((s, e) => s + price(e.b), 0); };
+  let best = l.map(e => e.b), high = best.reduce((s, b) => s + price(b), 0), seed = 7;
+  const dice = n => (seed = seed * 16807 % 2147483647) % n;
+  const put = (e, b) => { move(e.b, e.t, -1); e.b = b; move(b, e.t, 1); }, fits = () => 'xyw'.split('').every(h => u[h] <= top[h]) && u.types.every((v, t) => v.c <= top.types[t].c && v.d <= top.types[t].d);
+  for (let k = 0; k <= tries && high >= .1 * l.length && Date.now() < until; k++) {
+    if (k === 1) sets = pick(false);
+    // Then with all of them, and then shake the plan a little and try again.
+    if (k > 1) for (let n = 0; n < 3; n++) { const e = l[dice(l.length)], b = e.b; for (let m = 0; m < 6; m++) { put(e, short[e.t][dice(short[e.t].length)]); if (fits()) break; put(e, b); } }
+    const v = settle(); if (v < high - 1e-6) { high = v; best = l.map(e => e.b); }
+    l.forEach((e, i) => put(e, best[i]));
+  }
+  high = +high.toFixed(4);
+  if (best.every((b, i) => b === l0[i])) return { ...r, high };
+  const plan = r.plan.map((_, t) => l.filter(e => e.t === t).map(e => e.b).sort((a, b) => a.level - b.level || b.c - a.c || b.d - a.d));
+  return { ...r, plan, high, used: u, cost: r.cost + plan.flat().reduce((s, o) => s + use(o), 0) - r.plan.flat().reduce((s, o) => s + use(o), 0) };
+}
+
+</script>
+<script>{
+const $ = id => document.getElementById(id), form = $('form'), KEY = 'herb-planner-v2';
+const HERB = { x: '相思', y: '幽香', c: '大草', d: '小草', w: '望穿' };
+// 12 builds at 10阶 with as few herbs as possible: 2 相思, 6 幽香, 6 望穿, 18 大草 and 5 小草 each, 37 in all. One herb less and they no longer fit.
+const START = [[140, 130, 3], [30, 23, 3], [121, 109, 3], [108, 101, 3]], RANK = { d: 1, c: 1, y: 3, w: 4, x: 5 };
+
+// ---------- The game's herbs. 大草 wakes a 武魂's 潜在能力, 小草 its 潜在属性, and each type has its own pair.
+const FULL = { x: '相思断肠红', y: '幽香绮罗仙品', w: '望穿秋水露', c0: '地龙灵芝', d0: '水晶血参', c1: '奇绒金菊', d1: '烈火杏娇疏', c2: '八角冰草', d2: '水仙玉骨', c3: '金黄芬芳', d3: '八瓣仙脂兰' };
+// Each picture comes in the exact size shown, so ordinary screens stay as crisp as phones.
+const art = (k, s, cls = '', lazy = 1) => `<img src="herbs/v5/${k}-${s * 1.5}.webp" srcset="herbs/v5/${k}-${s}.webp 1x, herbs/v5/${k}-${s * 1.5}.webp 1.5x, herbs/v5/${k}-${s === 80 ? 200 : s * 3}.webp 2.5x" width="${s}" height="${s}" alt="" class="${cls}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+// Petal colours of each flower in the game, sampled from its picture and softened a little towards the silk: from beside the number (where it covers the petal) to the tip.
+const HUE = { x: ['#d97c7f', '#f6939b', '#fbc5c9', '#fdf1eb'], y: ['#fde2f0', '#f3ace5', '#cd8fc8', '#a383ad'], w: ['#e0ddc4', '#f4f1e2', '#fbf9f0', '#fdf9f2'],
+  c0: ['#cd9f6f', '#f3c57b', '#fbdd86', '#fdf1be'], c1: ['#fbd3af', '#e197d1', '#b683b6', '#f6cc95'], c2: ['#d9f3f2', '#92b9ef', '#7f9add', '#b9e7f2'], c3: ['#91b98d', '#c9cf82', '#fbe986', '#fbf5c5'] };
+$('defs').innerHTML += Object.entries(HUE).map(([k, c]) => `<linearGradient id="p-${k}" x1="0" y1="1" x2="0" y2="0">${c.map((v, i) => `<stop offset="${[.36, .54, .72, .93][i]}" stop-color="${v}"/>`).join('')}</linearGradient>`).join('');
+
+// ---------- Drawing. Petals and slot rings light up one by one to show the level.
+const INK = '#33385a', PALE = '#fffaf0', OFF = '#8b8069', LINE = { x: '#86273a', y: '#44264f', w: '#857655', c0: '#6d4d1f', c1: '#45224e', c2: '#22395f', c3: '#5d5320' };
+const petal = (l, w, k = 0) => `M0 0C${w * .85} ${-l * .2} ${w} ${-l * .6} ${k} ${-l}C${-w} ${-l * .6} ${-w * .85} ${-l * .2} 0 0Z`;
+const V = h => `var(--${h})`, SOFT = 'color-mix(in srgb,var(--d) 76%,#fff3e2)';
+let beat = 0, spots = [];
+// Plays the drawing-in once. The timer makes sure a board always ends up complete.
+const play = e => { e.classList.add('go'); setTimeout(() => e.classList.remove('go'), 2800); };
+const at = (r, a) => [r * Math.sin(a), -r * Math.cos(a)].map(v => v.toFixed(2)).join(' ');
+function flower(x, y, r, max, on, h, each) {                              // a main herb: lit petals = level
+  const n = max * each, w = Math.min(r * .36, r * 2.1 / n);
+  let s = `<g transform="translate(${x} ${y})">`;
+  for (let i = 0; i < n; i++) { const lit = i < on * each; s += `<g transform="rotate(${i * 360 / n})">${lit ? `<g class="pt" style="--i:${beat++}">${h === 'w' ? `<path transform="rotate(${180 / n})" d="${petal(r * 1.12, w * .8)}" fill="#93b184" stroke="#5f7f5a" stroke-width=".8"/>` : ''}<path d="${petal(r, w)}" fill="url(#p-${h})" stroke="${LINE[h]}" stroke-opacity=".55" stroke-width="1"/><path d="${petal(r * .8, w * .42)}" fill="#fff" opacity=".12"/><path d="M0 ${-r * .4}V${-r * .92}M${w * .14} ${-r * .44}Q${w * .34} ${-r * .66} ${w * .1} ${-r * .88}M${-w * .14} ${-r * .44}Q${-w * .34} ${-r * .66} ${-w * .1} ${-r * .88}" fill="none" stroke="${LINE[h]}" stroke-opacity=".3" stroke-width=".6"/></g>` : `<path d="${petal(r * .92, w * .9)}" fill="none" stroke="${OFF}" stroke-opacity=".75" stroke-width="1"/>`}</g>`; }
+  return s + (on ? `<g class="nu"><circle r="${r * .4}" fill="${PALE}" stroke="${LINE[h]}" stroke-width="1.3"/><text font-size="${r * .46}" fill="${INK}" y=".5">${on}</text></g>` : `<circle r="${r * .14}" fill="${PALE}" stroke="${OFF}" stroke-opacity=".8"/>`) + '</g>';
+}
+function slot(x, y, max, on) {                                             // a 小草 slot: a ring in as many parts as it has levels
+  const r = 20, gap = .16, step = Math.PI * 2 / max;
+  let s = `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${on ? 'color-mix(in srgb,var(--d) 16%,#fffaf0)' : '#f3e9d2'}"/>`;
+  for (let i = 0; i < max; i++) s += `<path ${i < on ? `class="nu"` : ''} d="M${at(r, i * step + gap)}A${r} ${r} 0 ${step - 2 * gap > Math.PI ? 1 : 0} 1 ${at(r, (i + 1) * step - gap)}" fill="none" stroke="${i < on ? SOFT : OFF}" stroke-opacity="${i < on ? 1 : .8}" stroke-width="${i < on ? 4 : 1.3}"/>`;
+  return s + (on ? `<text class="nu" font-size="20" fill="${INK}" y=".5">${on}</text>` : '') + '</g>';
+}
+const wire = (d, on) => `<path ${on ? 'class="ln" pathLength="1"' : ''} d="${d}" fill="none" stroke="${on ? SOFT : OFF}" stroke-opacity="${on ? .9 : .45}" stroke-width="${on ? 1.6 : 1}"/>`;
+const name = (x, y, t, on) => `<text class="nm" x="${x}" y="${y}" font-size="24" fill="${INK}" fill-opacity="${on ? 1 : .72}">${t}</text>`;
+const dial = (u, v) => '<circle r="248" fill="#fff" fill-opacity=".42"/><circle r="247" fill="none" stroke="#fff" stroke-width="3.5"/><circle r="233" fill="url(#disc)"/><image href="herbs/silk.webp" x="-233" y="-233" width="466" height="466" preserveAspectRatio="xMidYMid slice" clip-path="url(#round)"/><circle r="233" fill="none" stroke="#dcbc82" stroke-width="6"/><g class="turn"><circle r="240.5" fill="none" stroke="#7d83a8" stroke-opacity=".7" stroke-width="5" stroke-dasharray="1 11.592"/></g><g fill="none" stroke="#a8946a" stroke-opacity=".22"><circle r="112"/><circle r="168"/><path d="M0-229V229M-229 0H229"/>' + `<circle cx="${-u}" cy="${v}" r="64"/><circle cx="${u}" cy="${v}" r="64"/></g>`;
+// The first page as it sits in the game: 相思 on top with three 小草 slots above it, 大草 on both sides with two slots leading out,
+// 幽香 below with three slots each, and two separate pairs of 小草 slots at the bottom.
+const SPOT = { x: [0, -160], top: [0, -262], side: [138, -224], c: [140, -92], near: [206, -172], far: [256, -98], y: [122, 56], gold: [226, 84], up: [266, 8], down: [206, 170], pair5: [50, 150], pair2: [100, 234] };
+const stem = (a, b, on) => wire(`M${a.join(' ')}L${b.join(' ')}`, on);
+const big = (p, k, s) => `<g transform="translate(${p.join(' ')}) scale(${k})">${s}</g>`;
+// The three slots beside 相思 have 3 levels each and those beside 幽香 have 5, one 小草 per level. How far they can go depends on the
+// flower: 2 then 3 beside 相思, 2, 4 then 5 beside 幽香 (6 and 9, 6, 12 and 15 in all). Filled from the slot next to the flower outward.
+// What stays empty is drawn a little smaller, so the slots and herbs to fill stand out.
+const ring = (p, max, on) => (spots.push([p, on, 'd']), on) ? big(p, 1.15, slot(0, 0, max, on)) : big(p, .84, slot(0, 0, max, 0).replaceAll('stroke-width="1.3"', 'stroke-width="1.8"'));
+const bloom = (p, r, max, on, h, each, label) => { const k = on ? r : r * .8; spots.push([p, on, h]); return flower(...p, k, max, on, h, each) + name(p[0], p[1] + k + (on ? 17 : 15), label, on); };
+const fill = (n, cap) => [0, 1, 2].map(i => Math.max(0, Math.min(cap, n - i * cap)));
+const disc = (t, u, v) => `<g class="ds"><g transform="scale(1.305)">${dial(u, v)}</g><path d="${ICON[t]}" transform="translate(0 10) scale(8)" fill="#8a6a34" fill-opacity=".085" fill-rule="evenodd"/></g>`;
+function board(b, label, t = 0) {
+  const w = place(b), y = [Math.ceil(b.y / 2), b.y >> 1], c = b.sides.map(s => SIDE.indexOf(s)), S = SPOT, top = fill(w.near[0], [0, 2, 3][b.x]); beat = 0;
+  let back = stem(S.x, S.top, top[0]);
+  let front = ring(S.top, 3, top[0]) + bloom(S.x, 60, 2, b.x, 'x', 5, '相思');
+  [1, -1].forEach((m, i) => {
+    const near = w.c[i].slice(2), far = w.d[i].slice(2), own = fill(w.near[i + 1], [0, 2, 4, 5][y[i]]), q = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, [m * v[0], v[1]]]));
+    back += stem(S.top, q.side, top[i + 1]) + stem(q.c, q.near, near[0]) + stem(q.near, q.far, near[1]) + stem(q.pair5, q.pair2, far[1]) + stem(q.y, q.gold, own[0]) + stem(q.gold, q.up, own[1]) + stem(q.gold, q.down, own[2]);
+    front += ring(q.side, 3, top[i + 1]) + ring(q.gold, 5, own[0]) + ring(q.up, 5, own[1]) + ring(q.down, 5, own[2]) + ring(q.near, 3, near[0]) + ring(q.far, 3, near[1]) + ring(q.pair5, 5, far[0]) + ring(q.pair2, 2, far[1])
+      + bloom(q.c, 54, 10, c[i], 'c' + t, 1, '大草') + bloom(q.y, 50, 3, y[i], 'y', 3, '幽香');
+  });
+  return `<svg class="plate t${t}" viewBox="-326 -326 652 652" role="img" aria-label="${label}">${disc(t, 107, -70)}<g class="fl">${back}${front}</g></svg>`;
+}
+// The second page as it sits in the user's own game screenshot, with the highest level of each slot read from it: 相思 in the middle with 望穿 above it, 大草 on both sides, 幽香 at the ends of their branches,
+// two separate pairs of 小草 slots, and 望穿 at the bottom between two more. Where only the totals are known, the herbs are coloured in without a level.
+const SPOT2 = { x: [0, -84], top: [0, -248], arm: [80, -140], up: [168, -186], c: [142, -48], hand: [240, -30], low: [230, 64], inner: [70, 46], outer: [126, 100], w: [0, 196], side: [114, 176] };
+// The herb totals of a second page, slot by slot. Costs per level there: 相思 1, 幽香 1 2 2, 望穿 1 1 2 2, 大草 2 2 2 2 2 2 2 4 4 5,
+// 小草 2 3 5 in the slot beside 大草 and 2 2 2 3 5 in every other slot. The slots beside 望穿 go up to its own level, and to 5 once it is on 4.
+// 幽香 behind 相思: 1 in the slot before it for level 1; 3 for level 2, the most that slot can take at 2 a level. 幽香 behind 大草: 大草 on 4 and 2 in the slot between them for level 2.
+// Pairs are [right, left]. Returns null if a total can't be placed.
+// A small picture of the board drawn last: a dot for every slot, coloured where something goes in.
+const mini = t => `<svg class="t${t}" viewBox="-332 -332 664 664" aria-hidden="true"><circle r="316" fill="#f5edd8" stroke="#dcbc82" stroke-width="26"/>${spots.map(([[x, y], on, h]) => `<circle cx="${x}" cy="${y}" r="${on ? h === 'd' ? 36 : 54 : 17}" fill="${!on ? '#b3a585' : h === 'd' ? V('d') : h === 'w' ? '#64876a' : HUE[h][1]}"/>`).join('')}</svg>`;
+function words2(a) {
+  const pair = (n, [r, l]) => [r && `右${n} ${r}级`, l && `左${n} ${l}级`];
+  return [a.x && `相思 ${a.x}级`, a.top && `上方望穿 ${a.top}级`, ...pair('相思旁小草', a.arm), ...pair('上幽香', a.up), a.w && `下方望穿 ${a.w}级`, ...pair('望穿旁小草', a.side), ...pair('独立小草', a.inner), ...pair('外侧小草', a.outer), ...pair('大草', a.c), ...pair('大草旁小草', a.hand), ...pair('下幽香', a.low)].filter(Boolean).join('，');
+}
+function second(t, p, a) {
+  beat = 0;
+  const S = SPOT2, main = (q, r, max, h, each, label, on, n) => { const s = bloom(q, r, max, on ? n || max : 0, h, each, label); return on && !n ? s.replace(/<text font-size[^>]*>\d+<\/text>/, '') : s; };
+  const v = a || { x: 0, w: 0, top: 0, up: [0, 0], arm: [0, 0], side: [0, 0], inner: [0, 0], outer: [0, 0], c: [0, 0], hand: [0, 0], low: [0, 0] };
+  let back = stem(S.x, [0, -196], v.top), front = main(S.top, 46, 4, 'w', 2, '望穿', v.top, v.top) + main(S.x, 58, 3, 'x', 3, '相思', p.x, v.x) + main(S.w, 46, 4, 'w', 2, '望穿', p.w, v.w);
+  [1, -1].forEach((m, i) => {
+    const q = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, [m * v[0], v[1]]]));
+    back += stem(q.x, q.arm, v.arm[i]) + stem(q.arm, q.up, v.up[i]) + stem(q.c, q.hand, v.hand[i]) + stem(q.hand, q.low, v.low[i]) + stem(q.inner, q.outer, v.outer[i]) + stem(q.w, q.side, v.side[i]);
+    front += ring(q.arm, 5, v.arm[i]) + ring(q.hand, 3, v.hand[i]) + ring(q.inner, 5, v.inner[i]) + ring(q.outer, 5, v.outer[i]) + ring(q.side, 5, v.side[i])
+      + main(q.c, 50, 10, 'c' + t, 1, '大草', a ? v.c[i] : p.c, v.c[i]) + main(q.up, 44, 3, 'y', 3, '幽香', a ? v.up[i] : p.y, v.up[i]) + main(q.low, 44, 3, 'y', 3, '幽香', v.low[i], v.low[i]);
+  });
+  return `<svg class="plate t${t}" viewBox="-326 -326 652 652" role="img" aria-label="第二页：${a ? words2(a) : '只知道总数'}">${disc(t, 109, -37)}<g class="fl">${back}${front}</g></svg>`;
+}
+const ICON = ['M-0.3 -17.4L-0.9 -16.7L-2.2 -12.9L-1.9 -12.1L-0.9 -11.1L-0.3 -10.8L0.3 -11.0L1.2 -11.9L1.5 -12.3L1.7 -12.9L0.3 -16.9ZM14.5 -13.7L11.9 -13.3L11.3 -13.1L9.4 -11.3L9.0 -10.5L9.0 2.9L9.3 3.7L11.1 5.5L11.9 5.8L15.1 6.4L15.5 6.3L15.8 5.9L15.8 -12.1L15.2 -13.1ZM-14.5 -13.5L-15.8 -12.1L-16.3 -11.3L-16.3 5.7L-15.9 6.3L-15.5 6.4L-12.0 5.7L-11.5 5.4L-10.0 3.9L-9.6 3.1L-9.6 -10.5L-9.9 -11.2L-11.7 -13.0L-12.5 -13.3ZM-8.3 -10.2L-8.6 -9.9L-8.7 -9.3L-8.7 1.9L-8.5 2.4L-8.1 2.6L-6.5 2.7L-5.9 2.5L-5.6 1.9L-5.6 -9.5L-5.8 -9.9L-6.1 -10.2ZM-3.5 -10.1L-3.9 -9.9L-4.1 -9.3L-4.1 -0.1L-3.9 0.6L-3.3 0.9L-1.0 -0.1L-0.3 -0.2L0.5 -0.1L2.7 0.8L3.3 0.5L3.5 -0.9L3.5 -8.9L3.3 -9.8L2.9 -10.0L2.5 -9.9L0.5 -8.4L-0.3 -8.2L-0.9 -8.3ZM5.7 -10.1L5.4 -9.9L5.2 -9.3L5.2 1.9L5.3 2.3L5.7 2.6L7.4 2.7L7.9 2.3L8.1 1.7L8.0 -9.5L7.9 -9.9L7.5 -10.2ZM-0.5 2.1L-1.8 3.5L-2.0 4.3L-1.8 4.9L-1.3 5.4L-0.7 5.7L0.1 5.7L1.1 5.1L1.5 4.5L1.5 4.1L1.2 3.5L0.3 2.3L-0.1 2.0ZM-0.7 7.0L-1.5 7.5L-2.4 8.9L-2.5 13.5L-2.7 14.7L-2.5 15.3L-0.8 17.3L-0.5 17.5L-0.0 17.5L0.3 17.3L2.2 14.9L1.9 13.3L1.9 9.3L1.4 8.1L0.9 7.4L0.1 7.0Z', 'M12.3 -15.0L10.2 -12.1L7.0 -8.9L3.9 -6.5L0.1 -4.3L-1.9 -3.4L-5.5 -2.4L-6.3 -1.9L-7.5 -1.5L-7.6 -1.9L-7.2 -3.1L-7.2 -4.3L-7.5 -4.9L-7.9 -4.8L-11.1 -1.2L-12.5 0.8L-13.6 2.7L-15.2 7.3L-15.4 8.5L-15.3 10.1L-14.5 12.5L-14.1 12.6L-13.7 12.3L-13.3 11.0L-12.5 9.3L-10.9 7.1L-10.3 6.4L-9.9 6.3L-9.7 7.1L-9.9 9.7L-9.6 11.5L-8.7 13.3L-7.8 14.3L-5.9 15.6L-5.1 15.8L-3.7 15.6L-2.4 15.1L-1.9 14.7L-2.0 14.1L-3.6 13.3L-4.4 12.7L-4.4 12.3L-3.9 12.1L-0.9 12.7L1.9 12.6L5.3 12.0L7.2 11.1L8.1 10.3L8.2 10.1L8.1 9.8L4.8 9.3L3.9 9.1L3.8 8.9L4.4 8.5L6.9 7.9L8.3 7.1L9.3 6.2L10.9 4.5L12.7 1.7L13.6 -0.5L13.6 -1.1L13.3 -1.3L12.9 -1.1L9.5 2.0L7.9 3.0L6.7 3.6L3.5 4.4L2.5 4.5L2.1 4.3L2.1 4.1L2.5 3.5L4.7 1.7L6.3 -0.1L7.9 -2.3L9.5 -5.1L11.2 -8.9L12.3 -12.5L12.7 -13.5L12.8 -14.7L12.7 -15.0Z', 'M-9.3 -16.1L-11.1 -15.4L-12.3 -14.6L-13.0 -13.9L-13.3 -13.1L-13.3 -11.9L-13.2 -11.1L-12.7 -10.3L-11.0 -9.1L-10.5 -9.1L-10.4 -9.3L-11.1 -9.8L-12.0 -11.1L-12.0 -11.9L-11.6 -12.7L-10.9 -13.2L-9.7 -13.5L-8.7 -13.5L-7.1 -13.2L-4.5 -11.7L-2.5 -10.0L-1.1 -7.5L-0.4 -5.7L-0.4 -4.9L-0.7 -4.7L-2.9 -5.5L-5.3 -5.6L-8.9 -4.7L-11.7 -3.4L-13.7 -2.8L-15.5 -2.7L-17.7 -3.3L-17.9 -3.2L-18.0 -2.9L-17.6 -2.3L-16.5 -1.2L-15.1 -0.0L-13.7 0.9L-11.7 1.8L-9.3 2.4L-5.9 2.6L-1.9 1.9L1.3 0.9L1.9 0.9L2.3 1.3L2.6 2.1L2.6 2.7L1.7 4.7L0.3 6.2L-2.8 8.5L-3.4 9.5L-3.5 10.5L-3.2 11.3L-2.3 12.5L-1.6 13.1L-1.4 13.7L-1.8 14.1L-4.1 15.3L-4.4 15.7L-4.3 16.1L-4.1 16.3L-2.5 16.6L3.1 16.6L4.3 16.3L4.7 16.0L4.8 15.3L4.5 14.7L1.0 13.3L-0.5 12.5L-1.6 11.5L-1.8 10.7L-1.7 10.1L-1.4 9.7L1.6 7.7L2.4 6.9L3.4 5.5L3.9 4.1L4.1 2.9L4.0 1.7L3.5 0.1L3.7 -0.9L4.8 -2.1L6.5 -2.9L8.1 -3.2L11.5 -3.3L13.5 -4.1L14.9 -5.2L16.3 -6.7L17.3 -8.2L17.7 -9.3L17.4 -10.1L16.9 -10.7L15.9 -10.4L13.5 -10.3L7.9 -11.3L5.9 -11.2L4.9 -10.7L4.1 -9.9L3.0 -7.9L2.5 -6.1L2.1 -5.6L1.7 -5.6L1.3 -6.1L0.6 -8.1L-0.0 -11.1L0.1 -12.1L0.4 -12.7L0.9 -13.0L2.0 -13.3L2.0 -13.7L1.7 -14.3L1.1 -14.6L0.5 -14.5L-0.5 -13.7L-1.3 -12.8L-1.9 -12.6L-2.3 -12.8L-3.9 -14.3L-5.1 -15.2L-6.5 -15.9L-7.9 -16.2Z', 'M-0.3 -16.9L-1.2 -15.5L-2.4 -14.7L-2.7 -14.3L-2.4 -13.9L-1.2 -13.3L-1.2 -12.7L-1.7 -12.1L-3.1 -11.6L-4.3 -10.4L-5.5 -9.6L-7.3 -9.5L-9.1 -10.2L-9.5 -10.1L-9.6 -9.9L-9.3 -9.1L-8.3 -8.3L-6.3 -7.7L-5.2 -7.1L-4.9 -6.7L-5.0 -6.3L-5.5 -5.2L-5.8 -3.5L-6.7 -2.0L-7.8 -1.1L-9.1 -0.9L-10.3 -1.1L-12.7 -2.3L-13.3 -2.4L-13.5 -2.1L-13.3 -1.4L-12.5 -0.6L-10.3 0.2L-7.9 0.6L-6.9 1.3L-6.6 1.9L-6.5 2.7L-7.1 4.7L-7.5 5.2L-7.9 5.4L-10.5 5.9L-11.5 5.9L-12.9 5.4L-13.6 5.5L-13.3 6.1L-12.2 7.1L-10.5 8.6L-9.7 8.9L-3.7 8.8L-3.1 8.6L-0.7 6.3L-0.1 6.1L0.5 6.4L2.5 8.4L3.3 8.8L8.9 8.9L9.9 8.6L12.6 6.3L13.1 5.5L12.7 5.3L10.3 5.9L7.1 5.3L6.6 4.9L6.3 4.3L5.9 2.9L5.9 1.9L6.3 1.3L7.3 0.7L9.5 0.3L12.1 -0.7L12.7 -1.3L13.0 -2.3L12.7 -2.6L12.1 -2.4L9.7 -1.1L8.7 -0.9L7.3 -1.1L6.1 -2.0L5.3 -3.5L4.3 -6.7L4.6 -7.1L5.7 -7.7L7.3 -8.1L8.3 -8.7L8.8 -9.3L9.0 -10.1L8.5 -10.2L6.5 -9.5L5.1 -9.6L3.9 -10.3L2.7 -11.5L1.1 -12.2L0.7 -12.7L0.7 -13.2L1.0 -13.5L1.9 -13.9L2.1 -14.5L0.7 -15.5L0.1 -16.6ZM-0.7 -7.9L0.5 -7.9L1.5 -7.6L2.2 -7.3L2.5 -6.9L2.4 -6.5L0.3 -4.5L-0.1 -4.3L-0.7 -4.5L-3.0 -6.7L-3.0 -7.1L-2.7 -7.4ZM-2.0 -0.9L-0.5 -1.1L0.9 -1.0L3.7 -0.6L4.3 -0.2L4.5 0.1L4.3 0.5L1.0 2.9L-0.1 3.5L-0.7 3.4L-4.8 0.5L-4.9 -0.1L-4.5 -0.5ZM-0.7 10.1L-3.1 11.4L-3.4 12.1L-1.9 14.3L-0.7 17.1L-0.3 17.4L-0.1 17.3L0.3 16.8L1.2 14.5L1.9 13.4L2.7 12.5L2.9 11.9L2.5 11.4L1.1 10.5L0.1 10.1Z'];   // the game's own type marks, traced
+const emblem = g => `<svg viewBox="-23 -23 46 46" aria-hidden="true"><circle r="22" fill="none" stroke="#a4a7bb" stroke-width="1.6"/><g fill="#494f6d">${g}</g></svg>`;
+const badge = i => emblem(`<path d="${ICON[i]}" fill-rule="evenodd" transform="scale(.86)"/>`);
+
+// ---------- The form
+const field = (id, label, v, extra = '') => `<input type="number" inputmode="numeric" autocomplete="off" min="0" id="${id}" name="${id}" value="${v}" ${label ? `aria-label="${label}"` : ''} ${extra}>`;
+const usage = id => `<span class="use" id="use-${id}"><i><u style="--h:var(--${id[0]});transform:scaleX(0)"></u></i><span>&nbsp;</span></span>`;
+$('modes').innerHTML = [['48', '4阶'], ['73', '6阶'], ['108', '8阶'], ['175', '10阶', '只点第一页'], ['mix', '10阶', '点两页，最省']].map(([v, t, s]) => `<label><input type="radio" name="mode" id="mode-${v}" value="${v}"${v === 'mix' ? ' checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('');
+$('types').innerHTML = TYPES.map((t, i) => `<div class="count set"><div>${badge(i)}<h3 translate="no">${t}${i === 2 ? '<small>含防御</small>' : ''}</h3></div>${[['n', '武魂个数', START[i][2], 8]].map(([f, l, v, max]) =>
+  `<div class="step"><button type="button" data-for="t${i}-${f}" data-by="-1" aria-label="减少${t}武魂">−</button>${field(`t${i}-${f}`, `${t} ${l}`, v, `max="${max}"`)}<button type="button" data-for="t${i}-${f}" data-by="1" aria-label="增加${t}武魂">+</button></div>`).join('')}</div>`).join('');
+const card = (cls, pic, name, cells, id = '') => `<div class="type ${cls}"${id && ` id="${id}"`} role="group" aria-label="${name}"><header>${pic}<h3 translate="no">${name}</h3></header>${cells}</div>`;
+const cell = (id, h, k, v, cls = '') => `<div${cls && ` class="${cls}"`}><label class="fld" for="${id}" translate="no" style="--g:var(--${h})">${art('p-' + k, 60)}<span><b>${HERB[h]}</b><span class="full">${FULL[k]}</span></span></label>${field(id, '', v)}${usage(k)}</div>`;
+$('herbs').innerHTML = card('all', emblem([0, 60, 120, 180, 240, 300].map(a => `<path d="M0-3.4C4.6-7 4.6-12 0-16.4C-4.6-12-4.6-7 0-3.4Z" transform="rotate(${a})"/>`).join('')), '通用草', [['x', 8], ['y', 69], ['w', 23]].map(([h, v]) => cell('own-' + h, h, h, v, h === 'w' ? 'only' : '')).join(''))
+  + TYPES.map((t, i) => card('t' + i, badge(i), t, ['c', 'd'].map((h, k) => cell(`t${i}-${h}`, h, h + i, START[i][k])).join(''), 'type-' + i)).join('')
+  + card('own', emblem('<path d="M-12.5-1H-1.8V12.5H-12.5ZM1.8-1H12.5V12.5H1.8ZM-14.5-8H-1.8V-3.4H-14.5ZM1.8-8H14.5V-3.4H1.8ZM0-9.4C-3-17-12-16.6-9.6-11.6C-8.4-9.4-3-9.4 0-9.4C3-9.4 8.4-9.4 9.6-11.6C12-16.6 3-17 0-9.4Z"/>'), '自选', ['c', 'd'].map(h => `<div><label class="fld" for="box-${h}" translate="no" style="--g:transparent"><span class="four">${TYPES.map((_, i) => art(`p-${h}${i}`, 40)).join('')}</span><b>${HERB[h]}自选</b></label>${field('box-' + h, '', { c: 15, d: 9 }[h])}</div>`).join(''));
+const RANKS = ['', '1，最先缺', '2', '3', '4', '5，尽量保住', '完全不能缺'];
+$('pri').innerHTML = Object.keys(RANK).map(h => `<div class="rank"><label for="rank-${h}">${HERB[h]}</label><input type="range" min="1" max="6" step="1" id="rank-${h}" name="rank-${h}" value="${RANK[h]}"><output for="rank-${h}" id="say-${h}"></output></div>`).join('');
+const fields = [...form.querySelectorAll('input')], key = e => e.type === 'radio' ? e.name : e.id;
+const get = () => Object.fromEntries(fields.filter(e => e.type !== 'radio' || e.checked).map(e => [key(e), e.value]));
+const set = s => fields.forEach(e => { if (key(e) in s) if (e.type === 'radio') e.checked = e.value === s[e.name]; else e.value = s[e.id]; });
+const val = n => form.elements[n].value;
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY)); if (!saved) { saved = JSON.parse(localStorage.getItem('herb-planner-v1')) || {}; for (const k in saved) if (/^(own|box)-|^t\d-[cd]$/.test(k)) delete saved[k]; } set(saved); } catch {}
+const num = (id, lo = 0, hi = 99999) => Math.min(hi, Math.max(lo, Math.floor(+$(id).value) || 0));
+
+function readJob() {
+  const mode = val('mode'), auto = val('who') === 'auto', by = f => Object.fromEntries(Object.keys(HERB).map(h => [h, f(h)]));
+  const count = TYPES.map((_, i) => auto ? 0 : num(`t${i}-n`, 0, 8)), total = auto ? num('total', 0, 20) : 0;
+  return { mode, count, total,
+    own: { x: num('own-x'), y: num('own-y'), w: num('own-w'), types: TYPES.map((_, i) => ({ c: num(`t${i}-c`), d: num(`t${i}-d`) })) },
+    second: count.map(n => mode !== 'mix' || n === 1 ? 0 : null),
+    box: { c: num('box-c', 0, 9999), d: num('box-d', 0, 9999) }, rank: by(h => num('rank-' + h, 1, 6)) };
+}
+const level = n => SIDE.indexOf(n) + '级';                                   // 大草 used on one side to its level: 18 is 10级
+// Where the 小草 go on the first page. Beside 大草: two slots in a row, 1级 2级 3级 cost 1, 3, 5 in total, and 2级 gives an extra point.
+// The two 小草 branches: a 5/5 slot (1 each), then a 2/2 slot (2, then 3), and 2/2 gives an extra point. As [小草, points, level of each slot].
+const NEXT = [[0, 0], [1, 1, 1], [2, 2, 1, 1], [3, 4, 2], [4, 5, 2, 1], [6, 8, 2, 2], [5, 6, 3], [8, 10, 3, 2], [10, 12, 3, 3]];
+const BRANCH = [[0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 4, 1], [7, 7, 5, 1], [10, 11, 5, 2]];
+const beside = c => NEXT.slice(0, c >= 18 ? 9 : c >= 8 ? 6 : c >= 4 ? 3 : 1);
+function place(b) {
+  const ys = [Math.ceil(b.y / 2), b.y >> 1], room = [[0, 6, 9][b.x], ...ys.map(y => [0, 6, 12, 15][y])], base = b.x * 15 + b.y * 4 + SIDE_POINTS[b.sides[0]] + SIDE_POINTS[b.sides[1]];
+  let best = null;
+  for (const r of beside(b.sides[0])) for (const l of beside(b.sides[1])) for (const R of BRANCH) for (const L of BRANCH) {
+    let rest = b.d - r[0] - l[0] - R[0] - L[0];
+    if (rest < 0 || rest > room[0] + room[1] + room[2] || base + r[1] + l[1] + R[1] + L[1] + rest < b.score) continue;
+    const near = room.map(n => { const v = Math.min(n, rest); rest -= v; return v; });
+    const places = [r[0], l[0], R[0], L[0], ...near].filter(v => v).length * 100 - r[0] * 3 - l[0] * 2.9 - R[0] * 2 - L[0] * 1.9;   // few places, 大草 first
+    if (!best || places < best.places) best = { places, near, c: [r, l], d: [R, L] };
+  }
+  return best;
+}
+
+
+// ---------- The answer
+let copyText = '';
+function use(id, used, own, bad, off) {
+  const e = $('use-' + id), over = used - own;
+  e.className = 'use' + (over > 0 ? bad ? ' lack' : ' box' : '');
+  e.querySelector('u').style.transform = `scaleX(${used ? Math.min(1, used / Math.max(own, 1)) : 0})`;
+  e.lastChild.textContent = off ? '用不到' : over > 0 ? `需要 ${used}，缺 ${over}` : `用 ${used}，剩 ${-over}`;
+}
+function clear() { show.last = ''; $('plans').hidden = true; $('which').textContent = ''; $('open').innerHTML = $('plan').innerHTML = ''; $('after').hidden = true; $('boards').hidden = true; TYPES.forEach((_, i) => $('type-' + i).classList.remove('off')); document.querySelectorAll('.use').forEach(e => { e.className = 'use'; e.querySelector('u').style.transform = 'scaleX(0)'; e.lastChild.textContent = '\u00a0'; }); }
+function say(cls, v, w, to) { $('out').className = cls; $('verdict').replaceChildren(...v.split('\n').flatMap((t, i) => i ? ['\n', Object.assign(document.createElement('small'), { textContent: t })] : [t])); $('why').textContent = w; bell(cls, v, false, to); }
+// The bar at the bottom: the first line in large type, the second (or what follows the comma) below it. It lights up once when the result changes.
+const MARK = { ok: 'M12 20.8l5.6 5.6L28.4 14.6', warn: 'M12 20.8l5.6 5.6L28.4 14.6', bad: 'M20 10.8v11.4M20 28.6v.1', busy: '', none: 'M15 16.2a5 5 0 1 1 7.3 4.5c-1.6.9-2.3 1.8-2.3 3.4M20 29.4v.1' };
+function bell(cls, v, none, to) {
+  const e = $('peek'), [a, b = ''] = v.split(v.includes('\n') ? '\n' : '，'), flip = a.endsWith('的话'), news = e.dataset.v !== v;   // “…完全不能缺的话，做不到”: the outcome goes first
+  e.dataset.v = v; e.classList.remove('ok', 'warn', 'bad', 'busy', 'none'); if (none) e.classList.add('none'); else if (cls) e.classList.add(cls);
+  e.querySelector('b').textContent = flip ? b : a; e.querySelector('small').textContent = flip ? a : b; e.querySelector('.mk path').setAttribute('d', MARK[none ? 'none' : cls || 'none']);
+  e.querySelector('em span').textContent = none ? '去填写' : '查看' + (to || '方案'); e.href = none ? none === true ? '#who' : none : to || job?.total ? '#out' : '#boards';
+  if (news && cls !== 'busy') { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
+}
+function show(job, r, alt) {
+  if (!r.plan) return fail();
+  if (job.total) job = { ...job, count: r.plan.map(p => p.length) };
+  const mix = job.mode === 'mix', rows = [['相思', r.used.x, job.own.x], ['幽香', r.used.y, job.own.y]];
+  if (mix) rows.push(['望穿', r.used.w, job.own.w]);
+  TYPES.forEach((t, i) => { if (job.count[i]) rows.push([t + '大草', r.used.types[i].c, job.own.types[i].c], [t + '小草', r.used.types[i].d, job.own.types[i].d]); });
+  const lack = rows.filter(a => a[1] > a[2]), miss = lack.filter(a => /相思|幽香|望穿/.test(a[0])).map(a => `${a[1] - a[2]} 株${a[0]}`);
+  // 大草 and 小草 can come from 自选, shared by all types.
+  const short = TYPES.map((t, i) => ({ t, c: Math.max(0, r.used.types[i].c - job.own.types[i].c), d: Math.max(0, r.used.types[i].d - job.own.types[i].d) })), sum = h => short.reduce((s, e) => s + e[h], 0);
+  const need = { c: sum('c'), d: sum('d') }, more = { c: Math.max(0, need.c - job.box.c), d: Math.max(0, need.d - job.box.d) };
+  const opens = need.c + need.d, lacks = more.c + more.d, and = l => l.length > 1 ? l.slice(0, -1).join('、') + (/^\d/.test(l[l.length - 1]) ? '和 ' : '和') + l[l.length - 1] : l.join(''), bad = miss.length || lacks;
+  const blocked = Object.keys(RANK).filter(h => job.rank[h] > 5 && (h in more ? more[h] : r.used[h] > job.own[h])).length, kept = Object.keys(RANK).filter(h => job.rank[h] > 5 && (mix || h !== 'w')).map(h => HERB[h]);
+  const n = job.count.reduce((a, b) => a + b, 0), split = job.total ? `搭配：${TYPES.map((t, i) => job.count[i] && `${t} ${job.count[i]} 个`).filter(Boolean).join('、')}。` : ''; show.split = split;
+  const goal = `\n${n}\u00a0个武魂 ${{ 48: 4, 73: 6, 108: 8 }[job.mode] || 10}阶`, gone = ['x', 'y', 'w'].reduce((t, h) => t + Math.max(0, r.used[h] - job.own[h]), 0);
+  const over = alt ? due(r) - (show.base = due(best1)) : 0, best = alt && show.tip ? `${over > 0 ? `比推荐多 ${over} 个，` : opens ? '自选和推荐一样多，' : '比推荐'}${show.tip}。` : alt ? (!lack.length || miss.length || over < 0 ? '' : over ? `比推荐多 ${over} 个。` : '和推荐一样多。') : evens.length ? '还在找更均衡的搭配…' : r.early ? '还在找更省的方案…' : !r.exact ? '时间有限，还没能确认是不是最省。' : !lack.length ? '' : !miss.length && job.rank.c === job.rank.d && !(lacks && job.box.c + job.box.d) ? '最少也要这么多。' : '按你的缺额顺序，这是最好的方案。';
+  say(bad ? 'bad' : opens ? 'warn' : 'ok', !lack.length ? '仙草充足' + goal : r.early && (!r.none || blocked) ? '还没找到合适的方案' : blocked ? (r.exact ? `${and(kept)}完全不能缺的话，做不到` : `${and(kept)}完全不能缺的话，没找到方案`) : miss.length ? `仙草不足，差 ${miss.length > 1 ? gone + ' 株' : miss[0]}${goal}` : lacks ? `自选不足，差 ${lacks} 个${goal}` : `需开自选 ${opens} 个${goal}`,
+    (job.total > 1 ? '' : split) + (!lack.length ? (alt || evens.length ? '' : r.early || !r.exact ? '这个方案可行。' : '不用开自选。')
+    : miss.length ? (miss.length > 1 ? `最接近的方案还缺 ${and(miss)}，这些没有自选可换。` : `这是最接近的方案，${miss[0].split(' 株')[1]}没有自选可换。`) : '') + best, !lack.length ? '' : opens ? '自选' : '缺额');
+  const ask = h => { const own = job.box[h], left = own - need[h]; return `<section class="ask ${h}"><h3>${HERB[h]}自选</h3><p class="${more[h] ? 'gap' : ''}">${more[h] ? '还差' : '开'} <b>${more[h] || need[h]}</b></p>
+    <ul>${short.map((e, i) => e[h] ? `<li>${art('p-' + h + i, 40)}<span><b>${e.t} ${e[h]}</b>${FULL[h + i]}</span></li>` : '').join('')}</ul>${!own ? '' : more[h] ? `<div class="bar" style="--w:${(100 * own / need[h]).toFixed(1)}%"></div><div class="ends"><span>你有 ${own}</span><span>一共要 ${need[h]}</span></div>` : `<div class="ends"><span>你有 ${own}，${left ? `开完剩 ${left}` : '刚好用完'}</span></div>`}</section>`; };
+  $('open').innerHTML = opens ? ['c', 'd'].filter(h => need[h]).map(ask).join('') : '';
+  for (const h of 'xyw') use(h, r.used[h], job.own[h], true);
+  TYPES.forEach((_, i) => { $('type-' + i).classList.toggle('off', !job.count[i]); for (const h of 'cd') use(h + i, r.used.types[i][h], job.own.types[i][h], more[h], !job.count[i]); });
+  // One board per different build.
+  const totals = p => ['x', 'y', 'w', 'c', 'd'].filter(h => p[h]), list = p => totals(p).map(h => `${HERB[h]} ${p[h]}`).join('、'), mats = (p, i) => `<ul class="mats t${i}" translate="no">${totals(p).map(h => { const k = 'cd'.includes(h) ? h + i : h; return `<li style="--h:var(--${h})"><i>${art(k, 80)}</i><span><b>${HERB[h]} ${p[h]}</b><span class="full">${FULL[k]}</span></span></li>`; }).join('')}</ul>`;
+  const stage = b => mix ? ['10阶', '9+1阶', '8+2阶'][b.level] : { 48: '4阶', 73: '6阶', 108: '8阶', 175: '10阶' }[job.mode]; let nth = 0;
+  const html = r.plan.flatMap((p, i) => [...new Set(p)].map(b => { const k = p.filter(o => o === b).length, title = `${TYPES[i]}${k > 1 ? ` × ${k}` : ''}`, o = words(b.one);
+    const mark = () => { const m = mini(i); spots = []; return m; }; spots = [];
+    const one = board(b.one, `${title}，第一页：${o}`, i), pic = mark(), sure = b.two && place2(b.two), two = b.two && second(i, b.two, sure), id = `build-${++nth}`, step = 10 - b.level + '阶';
+    const tab = (n, pic, step) => `<button type="button" role="tab" id="${id}-tab${n}" aria-controls="${id}-page${n}" aria-selected="${!n}" tabindex="${-n}">${n ? mark() : pic}<span>${n ? '第二页' : '第一页'}<small>${step}</small></span></button>`;
+    const page = (n, svg, herbs) => `<section class="pg" role="tabpanel" id="${id}-page${n}" aria-labelledby="${id}-tab${n}"${n ? ' aria-hidden="true"' : ''}>${svg}${herbs}</section>`;
+    return `<article class="build"><header>${badge(i)}<h3 translate="no">${title}</h3><b>${stage(b)}</b></header>${!mix ? `<div class="pg">${one}${mats(b.one, i)}</div>` : !b.two ? `<p class="lone">${pic}<span>只点第一页<small>${step}</small></span></p><div class="pg">${one}${mats(b.one, i)}</div>`
+      : `<div class="tabs" role="tablist" aria-label="这个武魂的两页">${tab(0, pic, step)}${tab(1, '', `+${b.level}阶`)}</div><div class="pages" tabindex="-1"><div class="stay">${page(0, one, mats(b.one, i))}${page(1, two, mats(b.two, i) + (sure ? '' : '<p>这一页只知道总数。有颜色的花表示会用到哪种仙草，不代表具体等级。</p>'))}</div><i></i><i></i></div>`}</article>`; })).join('');
+  const ask1 = h => { const l = short.filter(e => e[h]); return need[h] ? `${more[h] && !job.box[h] ? '还差' : '要开'}${HERB[h]}自选：${need[h]}（${l.map(e => l.length > 1 ? `${e.t} ${e[h]}` : e.t).join('，')}）${more[h] && job.box[h] ? `，还差 ${more[h]}` : ''}` : ''; };
+  copyText = sheet(r.plan, stage, [miss.length ? `还缺：${miss.join('，')}` : '', ...(opens ? [ask1('c'), ask1('d')] : miss.length ? [] : ['自选：不用开'])].filter(Boolean));
+  $('after').hidden = $('boards').hidden = false;
+  if (html !== show.last) { $('plan').innerHTML = show.last = html; $('plan').querySelectorAll('.pg:not([aria-hidden]) .plate').forEach(e => see.observe(e)); }
+}
+// Page tabs: a tap, an arrow key or a swipe scrolls .pages. The pages themselves stay put (sticky) and fade into each other with --p.
+const turn = (tabs, n) => { const e = tabs.nextElementSibling; e.scrollTo({ left: n * (e.scrollWidth - e.clientWidth), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+$('plan').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) turn(t.parentNode, +t.id.slice(-1)); });
+$('plan').addEventListener('keydown', e => { const t = e.target.closest('[role=tab]'), n = { ArrowLeft: 0, Home: 0, ArrowRight: 1, End: 1 }[e.key]; if (t && n !== undefined) { e.preventDefault(); t.parentNode.children[n].focus(); turn(t.parentNode, n); } });
+$('plan').addEventListener('scroll', e => {
+  const b = e.target; if (!b.classList?.contains('pages')) return;
+  const p = Math.max(0, Math.min(1, b.scrollLeft / (b.scrollWidth - b.clientWidth || 1))), n = Math.round(p), tabs = b.previousElementSibling, pages = b.firstChild.children;
+  b.parentNode.style.setProperty('--p', p);
+  if (tabs.children[n].ariaSelected !== 'true') [0, 1].forEach(k => { tabs.children[k].ariaSelected = String(k === n); tabs.children[k].tabIndex = k === n ? 0 : -1; pages[k].ariaHidden = String(k !== n); });
+}, { capture: true, passive: true });
+const see = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { play(e.target); see.unobserve(e.target); } }));
+// A board in words, for screen readers and the copy button.
+function words(b) {
+  const w = place(b), y = [Math.ceil(b.y / 2), b.y >> 1], out = [];
+  if (b.x) out.push(`相思 ${b.x}级` + (w.near[0] ? ` + 小草 ${w.near[0]}` : ''));
+  ['右', '左'].forEach((s, i) => {
+    if (b.sides[i]) out.push(`${s}大草 ${level(b.sides[i])}` + (w.c[i][0] ? ` + 小草 ${w.c[i].slice(2).map(v => v + '级').join(' → ')}` : ''));
+    if (y[i]) out.push(`${s}幽香 ${y[i]}级` + (w.near[i + 1] ? ` + 小草 ${w.near[i + 1]}` : ''));
+    if (w.d[i][0]) out.push(`${s}小草 ${w.d[i].slice(2).map(v => v + '级').join(' → ')}`);
+  });
+  return out.join('，');
+}
+// The same board as short lines for the copy button: numbers are levels, └ hangs on the line above, → goes outward.
+const both = (l, r) => { const [a, b] = [l, r].map(v => [v].flat().filter(Boolean).join('→')); return a && a === b ? `左右各 ${a}` : [a && `左 ${a}`, b && `右 ${b}`].filter(Boolean).join('，'); };
+const lines = l => l.filter(([, v]) => v).map(([k, v]) => `　${k}：${v}`).join('\n');
+function sheet1(b) {
+  const w = place(b), y = [Math.ceil(b.y / 2), b.y >> 1], c = b.sides.map(v => SIDE.indexOf(v)), top = fill(w.near[0], [0, 2, 3][b.x]), own = y.map((v, i) => fill(w.near[i + 1], [0, 2, 4, 5][v]));
+  return lines([['相思', b.x], ['└ 小草', [top[0] && `上 ${top[0]}`, both(top[2], top[1])].filter(Boolean).join('，')], ['大草', both(c[1], c[0])], ['└ 小草', both(w.c[1].slice(2), w.c[0].slice(2))],
+    ['幽香', both(y[1], y[0])], ['└ 小草', both(own[1], own[0])], ['独立小草', both(w.d[1].slice(2), w.d[0].slice(2))]]);
+}
+function sheet2(p) {
+  const a = place2(p), at = ([r, l]) => both(l, r);
+  return a ? lines([['上方望穿', a.top], ['相思', a.x], ['└ 小草', at(a.arm)], ['└ 幽香', at(a.up)], ['大草', at(a.c)], ['└ 小草', at(a.hand)], ['└ 幽香', at(a.low)], ['独立小草', at([0, 1].map(i => [a.inner[i], a.outer[i]]))], ['下方望穿', a.w], ['└ 小草', at(a.side)]])
+    : lines(['x', 'y', 'w', 'c', 'd'].map(h => [HERB[h], p[h] && `共 ${p[h]} 株`]));
+}
+function sheet(plan, stage, note) {
+  const mix = job.mode === 'mix', seen = new Map(), types = plan.map((p, i) => {
+    const kinds = [...new Set(p)], sign = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+    return p.length && [`【${TYPES[i]}】${p.length} 个`, ...kinds.map((b, k) => {
+      const n = p.filter(o => o === b).length, no = kinds.length > 1 ? sign[k] : '', head = [no, mix && stage(b), no && n > 1 && `× ${n}`].filter(Boolean).join(' ') + (mix && !b.two ? '，只点第一页' : '');
+      const body = [b.two && '第一页', sheet1(b.one), b.two && '第二页', b.two && sheet2(b.two)].filter(Boolean).join('\n'), was = seen.get(body);
+      if (was) return `${head && head + (head === no ? ' ' : '，')}和${was}一样`;
+      seen.set(body, TYPES[i] + no); return (head && head + '\n') + body; })].reduce((t, v, k, l) => t + (k < 2 || !v.includes('\n') && !l[k - 1].includes('\n') ? '\n' : '\n\n') + v);
+  }).filter(Boolean);
+  return [[`目标：${mix ? '10阶，点两页' : job.mode === '175' ? '10阶，只点第一页' : stage()}`, `武魂：${plan.map((p, i) => p.length && `${TYPES[i]} ${p.length}`).filter(Boolean).join('，')}`, ...note].join('\n'), '数字是要点到的级数\n└ 连在上一行，→ 由近到远', ...types].join('\n\n');
+}
+$('copy').addEventListener('click', async () => {
+  let ok = true; const all = `仙草共鸣${$('which').textContent ? '　' + $('which').textContent : '方案'}\n${copyText}`;
+  try { await navigator.clipboard.writeText(all); } catch { const t = document.createElement('textarea'); t.value = all; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
+  $('copy').textContent = ok ? '已复制' : '复制失败'; setTimeout(() => $('copy').textContent = '复制方案', 1800);
+});
+
+// ---------- The opening card's clock ring and type marks
+{
+const SPIKE = 'M0-533C-14-500-25-460-28-424L-14-428C-10-405-18-385-50-352C-44-328-16-326 0-312C16-326 44-328 50-352C18-385 10-405 14-428L28-424C25-460 14-500 0-533Z', DROP = 'M0-398C-3-378-17-368-17-353C-14-340-4-336 0-331C4-336 14-340 17-353C17-368 3-378 0-398Z';
+const ra = (r, d) => [r * Math.cos(d * Math.PI / 180), r * Math.sin(d * Math.PI / 180)].map(v => v.toFixed(1)).join(' '), arc = (r, a, b) => `M${ra(r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${ra(r, b)}`;
+const RING = `<svg viewBox="-414 -414 828 828" fill="none" stroke="#fff" aria-hidden="true"><circle r="327" stroke-width="20" stroke-opacity=".42"/><circle r="348" stroke-width="5"/>${[0, 90, 180, 270].map(a => `<path d="${arc(374, a + 10, a + 80)}" stroke-width="4" stroke-opacity=".75"/>`).join('')}
+  <g class="spin"><path id="numerals" d="${arc(386, -90, 269.9)}" stroke="none"/><text font-family="Noto Serif SC,serif" font-size="27" fill="#fff" stroke="none" fill-opacity=".85" letter-spacing="15"><textPath href="#numerals" textLength="2400">XII I II III IIII V VI VII VIII IX X XI XII I II III IIII V VI VII VIII IX X XI</textPath></text></g>
+  ${[-45, 135].map(a => `<path transform="rotate(${a}) translate(362)" d="M-22 0L0-15L22 0L0 15Z" fill="#fff" stroke="none"/>`).join('')}${[0, 90, 180, 270].map(a => `<g transform="rotate(${a}) translate(0 -316) scale(.44) translate(0 312)"><path d="${SPIKE}" fill="#d6d7df" stroke-width="5"/><path d="${DROP}" fill="#fff" stroke="none"/></g>`).join('')}</svg>`;
+$('ring').insertAdjacentHTML('afterbegin', RING);
+$('marks').innerHTML = ICON.map(d => `<svg viewBox="-22 -22 44 44"><path d="${d}" fill="currentColor" fill-rule="evenodd"/></svg>`).join('');
+$('to-boards').addEventListener('click', e => { if ($('boards').hidden) { e.preventDefault(); $('out').scrollIntoView(); } });
+$('still').addEventListener('click', () => { const on = document.documentElement.classList.toggle('still'); $('still').textContent = on ? '播放动画' : '暂停动画'; });
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) $('still').hidden = true;
+}
+$('out').insertAdjacentHTML('beforeend', `<svg viewBox="-115 -115 230 230" aria-hidden="true" fill="none" stroke="#c9a35c"><circle r="112"/><circle r="104" stroke-width="7" stroke-dasharray="1 9.89"/><circle r="96" stroke-opacity=".4"/><circle r="70" stroke-opacity=".4"/></svg>`);
+$('key').innerHTML = [[flower(0, 0, 40, 10, 8, 'c0', 1), '数字是要点到的级数'], [`<g transform="scale(1.7)">${slot(0, 0, 3, 2)}</g>`, '圆环是小草'], [flower(0, 0, 40, 10, 0, 'c0', 1), '空心的不用点']].map(([s, t]) => `<li><svg class="plate" viewBox="-44 -44 88 88" aria-hidden="true">${s}</svg>${t}</li>`).join('');
+// On a phone the answer sits below the form, so a small bar keeps it in view.
+const seen = new Set(), bar = new IntersectionObserver(l => { l.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)); $('peek').classList.toggle('on', seen.has('form') && !seen.has('out')); });
+bar.observe(form); bar.observe($('out'));
+
+// ---------- Other plans to choose from. Helpers solve the splits next to the best one, and the best split with 自选 for one type counted three times.
+// From all of those, choose() lists the cheapest plan for each wish: fewer 自选 for a type, more of a type, all types even.
+let best1 = null, want = [], list = [], lean = null, evens = [], looks = [], chosen = '', open1 = false, ready = false, helpers = [], wait = 0;
+const got = new Map(), again = new Set(), dry = new Set(), spot = new Map(), sum = a => a.reduce((s, v) => s + v, 0), splitOf = r => r.plan.map(p => p.length);
+const lackOf = r => r.used.types.map((u, i) => ['c', 'd'].map(h => Math.max(0, u[h] - job.own.types[i][h]))), missOf = r => sum([...'xyw'].map(h => Math.max(0, r.used[h] - job.own[h]) * WORTH[h] * 3 ** Math.min(job.rank[h], 5)));   // herbs without 自选 that are missing, the protected ones counting more
+const byKind = r => [0, 1].map(k => sum(lackOf(r).map(l => l[k])));           // how many 大草自选 and 小草自选 a plan needs
+const boxes = r => { const [c, d] = byKind(r); return { opens: c + d, lacks: Math.max(0, c - job.box.c) + Math.max(0, d - job.box.d) }; };
+const due = r => boxes(r)[tight() ? 'lacks' : 'opens'];                  // the 自选 a row is about: still missing, or to be opened when there are enough
+const tight = () => boxes(best1).lacks > 0;                                // even the best plan needs more 自选 than there are
+const worth = h => 3 ** (Math.min(job.rank[h], 5) - Math.min(job.rank.c, job.rank.d, 5));
+const pull = (r, t) => sum(lackOf(r)[t].map((n, k) => n * worth('cd'[k])));   // what the 自选 for one type cost
+const price = r => sum(['c', 'd'].map((h, k) => { const n = sum(lackOf(r).map(l => l[k])), over = Math.max(0, n - job.box[h]); return worth(h) * (tight() ? over : n + 20 * over); }));
+const sign = r => `${splitOf(r)}|${lackOf(r).map(sum)}`;                   // what a row shows
+const calmer = (a, b) => (a.high || 0) - (b.high || 0) || a.cost - b.cost;   // lower levels on the second page first; herbs that are there don't have to be saved
+const spare1 = () => Math.max(8, price(best1) * .2);                       // a plan that costs more than this on top is listed behind 再看
+// Of 强攻 and 敏攻, players are usually short of one. There is always a plan with one and with two 武魂 of the one with fewer herbs.
+const weak = () => { const h = t => job.own.types[t].c + job.own.types[t].d; return h(0) < h(1) ? 0 : 1; };
+const cheapest1 = (plans, test) => plans.filter(test).sort((a, b) => price(a) - price(b))[0];
+// 推荐 opens the fewest 自选, and among the splits that open that few it has the most even one. The first answer (lean) settles how few; then the splits more even than it are tried.
+const spread = n => sum(n.map(v => v * v)), owe = r => r.owe ?? r.short ?? 0;
+// A job for exactly these numbers of 武魂.
+const pin = count => ({ count, total: 0, second: count.map(n => job.mode !== 'mix' || n === 1 ? 0 : null), plain: !!(job.box.c + job.box.d) });
+function moreEven() {
+  const n = splitOf(lean), all = job.total, h = job.own.types.map(o => o.c + o.d), out = [];
+  for (let a = 0; a <= all; a++) for (let b = 0; a + b <= all; b++) for (let c = 0; a + b + c <= all; c++) { const s = [a, b, c, all - a - b - c]; if (spread(s) < spread(n)) out.push(s); }
+  const fit = s => sum(s.map((v, i) => v * h[i]));
+  return out.sort((a, b) => spread(a) - spread(b) || fit(b) - fit(a)).slice(0, useWorker ? 400 : 3).map(count => ({ id: 'even' + count + ',' + owe(lean), lap: 0, k: spread(count), job: { ...job, ...pin(count), plain: false, lacks: lean.none, least: lean.exact ? lean.short : 0, most: owe(lean) } }));
+}
+// Goes through the splits from the most even on, and stops at the first evenness where a plan opens as few. True once that is settled.
+// A quick look first: when even 2 武魂 of one type alone open more than that, no split with 2 or more of it can do it. The same for 1, which can't use the second page.
+function probes() {
+  const h = job.own.types.map(o => o.c + o.d), two = [0, 1, 2, 3].sort((a, b) => h[a] - h[b]).slice(0, 2);
+  return useWorker ? two.flatMap(t => [1, 2, 3].map(k => ({ id: 'even?' + t + k + ',' + owe(lean), lap: 0, t, n: k, job: { ...job, ...pin([0, 1, 2, 3].map(i => i === t ? k : 0)), plain: false, lacks: lean.none, least: 0, most: owe(lean) } }))) : [];
+}
+const ruled = (s, l = looks) => l.some(p => { const r = got.get(p.id); return r && !r.plan && r.exact && (p.n < 2 ? s[p.t] === 1 : s[p.t] >= p.n); });
+function settled() {
+  if (looks.some(p => !got.has(p.id))) return false;
+  if (looks.length && !evens.cut) { const l = evens.filter(t => !ruled(t.job.count)); l.until = evens.until; l.cut = true; evens = l; }
+  for (let i = 0; i < evens.length;) {
+    let j = i; while (evens[j]?.k === evens[i].k) j++;
+    const same = evens.slice(i, j), late = performance.now() > evens.until;
+    if (!late && same.some(t => !got.has(t.id))) return false;
+    const r = same.map(t => got.get(t.id)).filter(r => r?.plan && missOf(r) <= missOf(lean) && price(r) <= price(lean)).sort(calmer)[0];
+    if (r) { best1 = { ...r, exact: lean.exact, early: lean.early, none: lean.none }; break; }
+    i = j;
+  }
+  evens = []; if (owe(lean)) looks = []; return true;
+}
+const start = r => { best1 = lean = r; evens = r.early || job.total < 2 ? [] : moreEven(); looks = evens.length > 4 ? probes() : []; evens.until = performance.now() + 6000; };
+// Other ways to make the same 武魂 as plan b. Each is a wish that nearby() starts from b for: ok says whether a plan is one, and the lowest f is the best one.
+const SAVE = { x: 300, y: 60, w: 100, c: 60, d: 40 }, spent = r => ({ x: r.used.x, y: r.used.y, w: r.used.w, c: sum(r.used.types.map(u => u.c)), d: sum(r.used.types.map(u => u.d)) });
+const step = h => h === 'x' ? 1 : Math.max(h === 'c' || h === 'd' ? 2 : 1, Math.round(.03 * spent(best1)[h]));   // a smaller difference than this isn't worth a row
+const alike = (a, b) => String(splitOf(a)) === String(splitOf(b)) && sum(lackOf(a).flat().map((v, i) => Math.abs(v - lackOf(b).flat()[i]))) < Math.max(3, .05 * boxes(b).opens);   // the same split, and nearly the same 自选
+function ways(b, what, main = b === best1) {
+  const l0 = lackOf(b), kind = byKind(b), short = tight(), same = r => String(splitOf(r)) === String(splitOf(b)), most = (main ? 2.5 : 1.5) * sum(kind) + 20, strict = r => ['c', 'd'].every((h, k) => job.rank[h] < 6 || byKind(r)[k] <= Math.max(job.box[h], kind[k]));
+  const cost = (f = () => 1, low = short ? .01 : 1) => Object.fromEntries(['c', 'd'].map((h, k) => [h, TYPES.map((_, t) => worth(h) * (low + f(k, t) - 1))])), over = n => ({ c: n * worth('c'), d: n * worth('d') }), plain = over(short ? 1 : 20), out = [];
+  if (what === 'type') TYPES.forEach((_, t) => { if (pull(b, t)) out.push({ id: 'less' + t, aim: { ...cost((k, u) => u === t ? 3 : 1), over: plain } }, { id: 'bar' + t, aim: { ...cost((k, u) => u === t ? 1000 : 1), over: plain } }); });
+  // The other kind of 自选, however many are owned: first a fair exchange, for all types and for each, then as few of this kind as can be.
+  if (what === 'swap') kind.forEach((v, k) => {
+    const ts = [0, 1, 2, 3].filter(t => l0[t][k]);
+    if (v) for (const [by, t] of [[4], ...(main || ts.length < 2 ? [[40]] : []), ...(main && ts.length > 1 ? ts.map(t => [4, t]) : [])]) {
+      const w = cost((j, u) => j === k && (t ?? u) === u ? by : 1, 1), f = r => sum(lackOf(r).map((l, u) => l[0] * w.c[u] + l[1] * w.d[u]));
+      out.push({ id: `swap${k}${by}${t === undefined ? '' : 't' + t}`, aim: { ...w, over: over(0) }, f, ok: r => same(r) && strict(r) && (t === undefined ? byKind(r)[k] < v : lackOf(r)[t][k] < l0[t][k]) && sum(byKind(r)) <= most && f(r) < f(b) });
+    }
+  });
+  // Halfway to those: some of the other kind of 自选.
+  if (what === 'part') {
+    kind.forEach((v, k) => { for (const q of [.5, .25, .75]) { const n = Math.floor(v * q), h = 'cd'[k]; if (v) out.push({ id: `part${k}${q}`, aim: { ...cost(() => 1, 1), over: { c: 0, d: 0, [h]: 1000 }, box: { c: 9999, d: 9999, [h]: n } }, f: r => sum(byKind(r).map((m, j) => m * worth('cd'[j]))), ok: r => same(r) && strict(r) && byKind(r)[k] <= n && sum(byKind(r)) <= most }); } });
+  }
+  // A few more 自选 than b, to save a herb that has no 自选.
+  if (what === 'extra') Object.entries({ x: 20, y: 5, w: 12 }).forEach(([h, n]) => {
+    const use = { [h]: n * 1e5 }, f = r => price(r) + n * spent(r)[h]; if (h !== 'w' || job.mode === 'mix') out.push({ id: 'save' + h + '+', lead: h, aim: { ...cost(), over: over(short ? 1 : 2), use }, f, ok: r => same(r) && strict(r) && sum(byKind(r)) <= most && spent(r)[h] <= spent(b)[h] - step(h) });
+  });
+  return out.map(p => ({ ...p, task: { id: `near ${p.id}${p.at ?? ''} ${JSON.stringify([splitOf(b), b.used])}`, lap: job.total ? 3 : 1, near: { start: b.plan, aim: p.aim, ms: useWorker ? 700 : 120 } } }));
+}
+const tipOf = (r, l = '') => {
+  const a = spent(best1), b = spent(r), by = h => b[h] - a[h], sort = [...l, ...'xywcd'].filter((h, i, o) => o.indexOf(h) === i), say = l => l.map(h => `${HERB[h]} ${Math.abs(by(h))}`).join('、');
+  const less = sort.filter(h => by(h) <= -step(h)).slice(0, 2), more = 'cdxyw'.split('').filter(h => by(h) >= step(h)).slice(0, 2); return [less.length && `少用${say(less)}`, more.length && `多用${say(more)}`].filter(Boolean).join('，');
+};
+function ideas() {
+  if (evens.length) return evens.cut || !looks.length ? evens : looks;
+  const n = splitOf(best1), all = job.total, out = new Map(), plans = pool(), few = weak();
+  const wishes = [...[1, 2].filter(k => n[few] !== k).map(k => s => s[few] === k), ...TYPES.map((_, t) => s => s[t] > n[t]), ...(Math.min(...n) < all >> 2 ? [s => Math.min(...s) >= all >> 2] : []), ...(best1.exact ? [] : [() => true])];
+  const beat = s => Math.max(-1, ...wishes.filter(w => w(s)).map(w => Math.min(...plans.filter(r => w(splitOf(r))).map(owe))));   // Infinity: nothing yet for one of its wishes
+  const add = (lap, extra, bar) => {
+    const s = all && !extra.less && extra.count, top = s && !got.has(JSON.stringify([s, undefined, undefined])) ? beat(s) : Infinity; if (top <= 0) return;
+    const j = { ...job, ...extra, ...(s ? { plain: !tight() && !!(job.box.c + job.box.d) } : {}), lacks: best1.none || !!s && (dry.has(String(s)) || ruled(s)), least: best1.exact ? best1.short : 0, ...(top < Infinity ? { most: top - 1 } : {}) }, id = JSON.stringify([j.count, j.less, j.bar]); if (!out.has(id)) out.set(id, { id, job: j, bar, lap }); };
+  const at = (lap, t, k, from) => { const c = [...n]; c[t] += k; from.forEach(u => c[u]--); if (Math.min(...c) >= 0) add(lap, { count: c }); };
+  if (all) {
+    const t0 = weak(), rest0 = [0, 1, 2, 3].filter(u => u !== t0);
+    for (const k of [1, 2]) if (k <= all && n[t0] !== k) {
+      const first = [...n], by = Math.sign(n[t0] - k); first[t0] = k;
+      for (let i = Math.abs(n[t0] - k); i--;) first[rest0.reduce((a, u) => by * (first[u] - first[a]) < 0 ? u : a)] += by;   // more go to the smallest, fewer to the biggest
+      add(1, { count: first });
+      const got1 = cheapest1(pool(), r => splitOf(r)[t0] === k), from = got1 ? splitOf(got1) : first;                        // then the splits next to the best one so far
+      for (const u of rest0) for (const v of rest0) if (u !== v && from[u]) { const c = [...from]; c[u]--; c[v]++; add(2, { count: c }); }
+    }
+    TYPES.forEach((_, t) => {
+      const [a, b, c] = [0, 1, 2, 3].filter(u => u !== t).sort((p, q) => n[q] - n[p]), two = !n[t] && job.mode === 'mix';
+      if (two) [[a, b], [a, c], [b, c]].forEach((from, k) => at(k ? 2 : 1, t, 2, from));   // a single 武魂 of a type can't use the second page, so two come first
+      [a, b, c].forEach((u, k) => at(k || two ? 2 : 1, t, 1, [u]));
+    });
+    if (all > 3) add(1, { count: TYPES.map(() => all >> 2) });
+  }
+  const main = [...out.values()].sort((a, b) => a.lap - b.lap).slice(0, useWorker ? 99 : 6);
+  return main.every(t => got.has(t.id) || again.has(t.id)) ? [...main, ...choose(true)] : main;   // then other ways to make the same 武魂
+}
+const pool = () => [best1, lean, ...got.values()].filter(r => r.plan && missOf(r) <= missOf(best1));
+const left = () => {
+  if (evens.length) { if (looks.length && !evens.cut) return looks.filter(t => !got.has(t.id)); const t = evens.filter(t => !got.has(t.id)); return t.filter(e => e.k === t[0].k || t.length < 40); }
+  const todo = want.filter(t => !got.has(t.id)); return [...todo.filter(t => !again.has(t.id)), ...todo.filter(t => again.has(t.id))];
+};
+// The switch 隐藏自选不足方案: leaves out plans that need more 自选 than there are, and choose() looks for others in their place. Off while even the best plan needs more.
+const HIDE = 'herb-planner-hide-2', beyond = r => boxes(r).lacks > 0; let hideOn = true; try { hideOn = localStorage.getItem(HIDE) !== '0'; } catch {}   // on until it is switched off
+const hiding = () => hideOn && !tight();
+const NAME = i => `方案${i + 1}${i ? '' : '（推荐）'}`, FIRST = 5;               // rows are named by their place; FIRST: how many show at once
+// The rows to show, or (ask) what still has to be looked for to fill them.
+function choose(ask) {
+  const n = splitOf(best1), all = job.total, plans = pool().filter(r => !hiding() || !beyond(r)), rows = [], seen = new Set([sign(best1)]), even = all >> 2;
+  const order = (a, b, f) => f(a) - f(b) || sum(splitOf(a).map(v => v * v)) - sum(splitOf(b).map(v => v * v)) || calmer(a, b);
+  const pick = (id, test, f = price, deep, tip) => { const shown = [best1, ...rows.map(p => p.r)], r = plans.filter(test).sort((a, b) => order(a, b, f)).find((r, i) => deep ? !seen.has(sign(r)) : !i); if (r && (!seen.has(sign(r)) && !(/^(swap|part)/.test(id) && shown.some(q => alike(q, r))))) { seen.add(sign(r)); rows.push({ id, r, tip: tip?.(r) }); } };
+  const tasks = [], known = () => tasks.every(t => got.has(t.id)), go = (b, what, at = '') => ways(b, what).forEach(p => { tasks.push(p.task); if (p.ok) pick(p.id + at, p.ok, p.f, !!p.lead, p.lead && (r => tipOf(r, p.lead))); });
+  const has = test => rows.some(({ r }) => test(r)), t0 = weak();
+  if (all) [1, 2].forEach(k => { if (n[t0] !== k) pick('few' + k, r => splitOf(r)[t0] === k); });                      // 1 and 2 of the short type
+  TYPES.forEach((_, t) => { const f = r => price(r) + 2 * pull(r, t); if (pull(best1, t)) pick('less' + t, r => pull(r, t) < pull(best1, t) && f(r) < f(best1), f); });   // opens fewer 自选 for this type
+  if (all) TYPES.forEach((_, t) => { const c = Math.min(...plans.filter(r => splitOf(r)[t] > n[t]).map(price)); if (!has(r => splitOf(r)[t] > n[t] && price(r) <= c)) pick('more' + t, r => splitOf(r)[t] > n[t]); });   // more of this type
+  if (all > 3 && Math.min(...n) < even && !has(r => Math.min(...splitOf(r)) >= even)) pick('even', r => Math.min(...splitOf(r)) >= even);
+  TYPES.forEach((_, t) => { if (pull(best1, t) && !has(r => !pull(r, t))) pick('bar' + t, r => !pull(r, t) && sum(byKind(r)) <= 2 * sum(byKind(best1)) + 20); });   // opens none for this type
+  tasks.push(...ways(best1, 'type').map(p => p.task));
+  const bases = rows.filter(p => /^(few|even|more)/.test(p.id) && boxes(p.r).opens).slice(0, FIRST - 1);
+  go(best1, 'swap'); bases.forEach(({ r }) => go(r, 'swap', '@' + splitOf(r)));                                         // the other kind of 自选
+  // Still too few: other splits, one 武魂 moved from one type to another.
+  if (all && known() && rows.length < FIRST - 1) {
+    for (let u = 0; u < 4; u++) for (let v = 0; v < 4; v++) if (u !== v && n[u]) { const c = [...n]; c[u]--; c[v]++; const id = JSON.stringify([c, null, 'next']); if (!(hiding() ? plans : [...got.values()]).some(r => r.plan && String(splitOf(r)) === String(c)) && !got.has(id)) tasks.push({ id, lap: 3, job: { ...job, count: c, plain: !tight() && !!(job.box.c + job.box.d), lacks: best1.none, least: 0 } }); else if (got.has(id)) tasks.push({ id }); }
+    for (let k = rows.length; k < FIRST - 1; k++) { const r = plans.filter(r => !seen.has(sign(r)) && !splitOf(best1).every((v, t) => v === splitOf(r)[t])).sort((a, b) => order(a, b, price))[0]; if (!r) break; seen.add(sign(r)); rows.push({ id: 'next' + splitOf(r), r }); }
+  }
+  for (const what of ['part', 'extra']) if (boxes(best1).opens && known() && rows.length < FIRST - 1) go(best1, what);
+  if (ask) return tasks;
+  // Shown: the plans with 1 and 2 of the short type and the even one, then the cheapest others. The rest are behind 更多方案.
+  const must = p => (all ? /^(few|even)/ : /^swap\d4$/).test(p.id); let room = FIRST - 1 - rows.filter(must).length;
+  rows.sort((a, b) => price(a.r) - price(b.r)).forEach(p => p.more = !must(p) && room-- <= 0);
+  // Cheapest first. A row keeps its place, and so its number, when better plans turn up later.
+  rows.sort((a, b) => a.more - b.more).forEach(p => { if (!spot.has(p.id)) spot.set(p.id, spot.size); });
+  rows.sort((a, b) => a.more - b.more || spot.get(a.id) - spot.get(b.id));
+  return [{ id: '', r: best1 }, ...rows].map((p, i) => ({ ...p, label: NAME(i) }));
+}
+function offer() {
+  if (evens.length) return;                                               // 推荐 isn't settled yet
+  const e = $('plans'), todo = left(), now = () => list.findIndex(p => p.id === chosen), was = chosen, old = list[now()];
+  ready ||= !todo.some(t => t.lap === 1 && !again.has(t.id));             // rows appear once there is one plan for each wish, and are improved from there
+  if (!todo.length && !chosen) spot.clear();                             // all done and nothing picked: sort by the final prices
+  list = ready ? choose() : [{ id: '', label: NAME(0), r: best1 }];
+  if (chosen && now() < 0) chosen = list.find(p => sign(p.r) === sign(old.r))?.id ?? '';
+  if (was && old && (list[now()].r !== old.r || chosen && show.base !== due(best1))) { show.tip = list[now()].tip; show(job, list[now()].r, chosen && list[now()].label); }
+  const sw = hiding() || !tight() && list.some(p => beyond(p.r)); e.hidden = list.length < 2 && !todo.length && !(sw && pool().some(beyond)); e.classList.remove('old');
+  if (e.hidden && job.total > 1 && !$('why').textContent.startsWith('搭配')) $('why').prepend(show.split);   // no table to read the split from
+  const short = tight(), any = list.some(p => boxes(p.r).opens);
+  const few = open1 ? list : list.filter((p, k) => !p.more || k === now()), word = short ? '还差' : '共开'; e.classList.toggle('free', !any);   // enough herbs: every plan can be made, so there is no 自选 to count
+  $('which').textContent = list.length > 1 ? list[now()].label : '';
+  const html = `<div class="top"><h3>选择方案</h3>${sw ? `<button type="button" class="sw" role="switch" aria-checked="${hideOn}" data-hide><span>隐藏自选不足方案</span><u></u></button>` : ''}</div><div class="ph" aria-hidden="true"><span></span>${TYPES.map((_, i) => `<i>${badge(i)}</i>`).join('')}${any ? `<span>${word}</span>` : ''}</div>${few.map(p => { const { label, r, tip } = p, k = list.indexOf(p);
+    const lack = lackOf(r), few2 = byKind(r).map((v, j) => v <= job.box['cd'[j]]), n = splitOf(r), m = due(r), miss = boxes(r).lacks, gap = short || !(job.box.c + job.box.d) ? 0 : miss;
+    return `<button type="button" data-plan="${k}" aria-pressed="${k === now()}" aria-label="${label}：${TYPES.map((t, i) => `${t} ${n[i]} 个${lack[i].map((v, j) => v ? `，开 ${v} 个${HERB['cd'[j]]}自选` : '').join('')}`).join('；')}${any ? `；${word} ${m} 个自选${gap ? `，还差 ${gap} 个` : ''}` : ''}${tip ? '；' + tip : ''}"><b>${label.replace('（推荐）', '<span>$&</span>')}${any ? '<small>自选</small>' : ''}</b>${n.map((v, i) => `<i class="${v ? '' : 'z'}">${v}${any ? `<small class="n${lack[i].every((v, j) => !v || few2[j]) ? ' own' : ''}">${sum(lack[i]) || '&nbsp;'}</small>` : ''}</i>`).join('')}${any ? `<em class="${!m ? 'z' : short ? 'gap' : ''}">${m}${gap ? `<small>差 ${gap}</small>` : ''}</em>` : ''}</button>`; }).join('')}${few.length < list.length ? `<button type="button" class="rest" data-rest>更多方案（${list.length - few.length}）</button>` : open1 && list.some((p, k) => p.more && k !== now()) ? '<button type="button" class="rest" data-fold>收起</button>' : ''}${sw && list.length < 2 && !todo.length ? '<p>没有其他够用的方案。</p>' : ''}${todo.length ? `<p class="wait">正在计算其他方案…<span style="--w:${Math.round(100 * (1 - todo.length / want.length))}%"></span></p>` : ''}`;
+  if (html !== offer.last) { const { plan: at, hide } = document.activeElement?.dataset || {}; e.innerHTML = offer.last = html; if (at || hide === '') e.querySelector(at ? `[data-plan="${at}"]` : '[data-hide]')?.focus({ preventScroll: true }); }
+}
+$('plans').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !best1) return;
+  if ('hide' in b.dataset) {
+    const old = list[list.findIndex(p => p.id === chosen)]; hideOn = !hideOn; try { localStorage.setItem(HIDE, hideOn ? '1' : '0'); } catch {}
+    list = choose(); const p = list.find(p => old && sign(p.r) === sign(old.r)) || list[0]; chosen = p.id;   // the plan on show stays, unless it is one of those left out
+    show.tip = p.tip; show(job, p.r, p.id && p.label); want = ideas(); offer(); hunt(); return;
+  }
+  if ('fold' in b.dataset) { open1 = false; offer(); const m = $('plans').querySelector('[data-rest]'); m?.focus({ preventScroll: true }); m?.scrollIntoView({ block: 'nearest' }); return; }   // the plan on show stays in the list
+  if ('rest' in b.dataset) { const n = $('plans').querySelectorAll('[data-plan]').length; open1 = true; offer(); $('plans').querySelectorAll('[data-plan]')[n]?.focus({ preventScroll: true }); return; }
+  const p = list[b.dataset.plan]; if (!p) return;
+  chosen = p.id; show.tip = p.tip; show(job, p.r, p.id && p.label); offer();
+});
+// The finished 推荐 is kept with the numbers it is for, so that it is there at once on the next visit.
+const DONE = 'herb-planner-plan', stamp = () => $('solver').textContent.length + JSON.stringify(job);
+function remember() {
+  if (!best1?.exact || best1.early || evens.length || remember.last === best1) return;
+  remember.last = best1;
+  try { localStorage.setItem(DONE, JSON.stringify([stamp(), best1])); } catch {}
+}
+function recall() {
+  try {
+    const [id, r] = JSON.parse(localStorage.getItem(DONE)) || [];
+    if (id !== stamp()) return null;
+    const same = {};                                                      // equal builds are one object, as they are in a fresh plan
+    r.plan = r.plan.map(p => p.map(b => same[JSON.stringify(b)] ||= b));
+    return remember.last = r;
+  } catch { return null; }
+}
+const finish = r => {
+  clearTimeout(slow); if (!r.plan) return show(job, r);
+  const old = lean; start(r);
+  if (!r.exact && job.total) for (const o of [old, ...got.values()]) if (o?.plan && beats(o)) start({ ...o, exact: false, early: r.early, none: r.none });
+  want = ideas(); if (!chosen) show(job, best1); offer(); remember();
+  clearTimeout(wait); wait = setTimeout(hunt, r.early ? 500 : 0);
+};
+const beats = r => missOf(r) <= missOf(best1) && price(r) < price(best1);
+// A split next to the best one can turn out cheaper while the best isn't proven yet. It then becomes the best, and its neighbours are next.
+function take(id, r) {
+  if (id.startsWith('even?') && r.plan) r = {};                               // a quick look, not a plan for all 武魂
+  const was = best1, even = id.startsWith('even');
+  if (even && !r.plan && r.exact && !owe(lean)) dry.add(id.slice(4, id.lastIndexOf(',')));                                // the herbs alone aren't enough for this split
+  const near = id.startsWith('near');
+  if (near && r.plan && !best1.exact && missOf(r) <= missOf(best1) && price(r) < price(best1) - 1e-9) best1 = { ...r, owe: best1.owe, short: best1.short, early: best1.early, none: best1.none };
+  if (!r.plan && !r.exact && !even && !near && !again.has(id) && want.find(t => t.id === id)?.job.most === undefined) again.add(id); else got.set(id, r);   // no plan in time: once more at the end, with more time
+  if (r.plan && !near && !best1.exact && job.total && beats(r)) start({ ...r, exact: false, early: best1.early, none: best1.none });
+  if (even && evens.length) settled();
+  if (!chosen && (was !== best1 || even && !evens.length)) show(job, best1);
+  want = ideas(); offer(); remember(); hunt();
+}
+function hunt() {
+  const next = () => left().find(t => !helpers.some(h => h.task === t.id)), id = last;
+  if (!useWorker) { const t = next(); if (t) setTimeout(() => { if (id !== last) return; let r = {}; try { r = t.near ? gentle(job, nearby(job, t.near.start, t.near.aim, t.near.ms), t.near.aim.use) : gentle(t.job, solveHerbs(t.job, 1)); } catch {} take(t.id, r); }, 60); return; }
+  while (helpers.length < Math.max(2, Math.min(4, (navigator.hardwareConcurrency >> 1) - 1))) {
+    let w; try { w = new Worker(link); } catch { return; }
+    const done = r => { const t = w.task; w.task = null; if (t && w.id === last) take(t, r); };
+    w.onmessage = e => { if (!e.data.r.early) done(e.data.r); };
+    w.onerror = e => { e.preventDefault(); done({}); };
+    helpers.push(w);
+  }
+  for (const w of helpers) if (!w.task) { const t = next(); if (!t) break; w.task = t.id; w.id = id; w.postMessage({ id: t.id, job: t.job || job, near: t.near, seconds: again.has(t.id) ? 12 : 3 }); }
+}
+// The numbers changed: stop looking, and grey the old plans out until the new answer is there.
+function calm() {
+  clearTimeout(wait); helpers = helpers.filter(w => !w.task || w.terminate()); got.clear(); again.clear(); dry.clear(); spot.clear(); ready = false; want = []; list = []; chosen = ''; best1 = lean = null; evens = looks = []; open1 = false; $('plans').classList.add('old');
+}
+
+let worker = null, spare = null, busy = false, last = 0, timer = 0, slow = 0, soon = 0, job = null;
+const fail = () => { clearTimeout(slow); say('bad', '计算失败', '请减少武魂个数，或刷新页面再试。'); clear(); $('peek').href = '#who'; $('peek').querySelector('em span').textContent = '去修改'; };
+let useWorker = true, link = null;
+// Each worker gets its list of builds ready before it is needed. A spare takes over at once when the numbers change mid-calculation.
+const CODE = `
+for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k));
+onmessage = e => { const { id, job, near, seconds = 25 } = e.data; postMessage({ id, r: near ? gentle(job, nearby(job, near.start, near.aim, near.ms), near.aim.use) : gentle(job, solveHerbs(job, seconds, r => postMessage({ id, r: gentle(job, r, {}, 60) }))) }); };`;
+function makeWorker() {
+  try {
+    link ||= URL.createObjectURL(new Blob([$('solver').textContent + CODE]));
+    const w = new Worker(link);
+    w.onmessage = e => { const { id, r } = e.data; if (w !== worker) return; if (!r.early) busy = false; clearTimeout(soon); if (id === last) if (r.early) soon = setTimeout(() => { if (id === last) finish(r); }, 80); else finish(r); };   // a first answer shows only if the final one isn't about to
+    w.onerror = e => { e.preventDefault(); if (!useWorker) return; useWorker = busy = false; worker = spare = null; run(); };
+    return w;
+  } catch { useWorker = false; return null; }
+}
+function run() {
+  form.classList.toggle('mix', val('mode') === 'mix');
+  const auto = val('who') === 'auto';
+  form.classList.toggle('free', auto);
+  for (const h in RANK) $('say-' + h).textContent = RANKS[$('rank-' + h).value];
+  job = readJob(); const id = ++last; clearTimeout(slow); clearTimeout(soon); calm();
+  if (busy) { worker.terminate(); worker = spare; spare = null; busy = false; }
+  if (!job.total && !job.count.some(Boolean)) { say('', '想做几个武魂？', auto ? '填上武魂总数，就会自动搭配。' : '至少有一系要填 1 个或以上。'); clear(); bell('', '想做几个武魂？', true); show.last = ''; return; }
+  if (![job.own, job.box, ...job.own.types].some(o => Object.values(o).some(v => v > 0))) { say('', '先填上你的仙草', '填好就会自动计算。'); clear(); bell('', '先填上你的仙草', '#herbs'); return; }
+  $('out').classList.add('busy');
+  slow = setTimeout(() => { say('busy', '正在计算…', '武魂较多时需要几秒钟。'); }, 600);
+  if (useWorker) { worker ||= makeWorker(); if (worker && !spare) setTimeout(() => { if (useWorker) spare ||= makeWorker(); }, 1500); }
+  const kept = recall();
+  if (kept) { finish(kept); return; }
+  if (worker) { busy = true; worker.postMessage({ id, job }); } else setTimeout(() => { if (id === last) try { finish(gentle(job, solveHerbs(job))); } catch { fail(); } }, 20);
+}
+
+form.addEventListener('click', e => { const b = e.target.closest('[data-by]'); if (!b) return; const i = $(b.dataset.for); i.value = Math.min(+i.max, Math.max(0, (Math.floor(+i.value) || 0) + +b.dataset.by)); i.dispatchEvent(new Event('input', { bubbles: true })); });
+form.addEventListener('submit', e => e.preventDefault());
+form.addEventListener('input', () => { save(); if (undo) { undo = null; $('reset').lastChild.textContent = '仙草全部清零'; } clearTimeout(timer); timer = setTimeout(run, 120); });
+let undo = null;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(get())); } catch {} };
+$('reset').addEventListener('click', () => { const old = undo; undo = old ? null : get(); if (old) set(old); else fields.forEach(e => { if (/^(own|box)-|^t\d-[cd]$/.test(e.id)) e.value = 0; }); save(); $('reset').lastChild.textContent = undo ? '撤销清零' : '仙草全部清零'; run(); });
+for (const on of ['focusin', 'click']) form.addEventListener(on, e => { if (e.target.type === 'number' && e.target.value === '0') e.target.select(); });
+run();
+}</script>
+</body></html>
