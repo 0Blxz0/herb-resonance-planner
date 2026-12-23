@@ -4,9 +4,9 @@
 
 **在线使用：[0blxz0.github.io/herb-resonance-planner](https://0blxz0.github.io/herb-resonance-planner/)**
 
-*A herb resonance planner for the PC game 斗罗大陆：猎魂世界. The page is in Simplified Chinese.*
+*A herb resonance planner for the PC game 斗罗大陆：猎魂世界. The page is in Chinese: Traditional by default, with a switch to Simplified.*
 
-![The planner: herbs you own on the left, plans to choose from on the right](docs/planner.webp)
+![The planner: herbs you own on the left, plans to choose from on the right](docs/planner-hant.webp)
 
 ## 中文简介
 
@@ -16,6 +16,7 @@
 - 各系数量可以自己定，也可以自动搭配，并给出几个方案供选择。
 - 每个武魂的两页都画成花盘，标出每一格要点到几级。
 - 打开上面的网址就能用，手机和电脑都可以；也可以下载后用浏览器打开 `index.html`。
+- 默认显示繁体，右上角可以切换成简体，下次打开会记住。
 
 使用仙草之前，请先在游戏里核对每一格的消耗。
 
@@ -36,13 +37,14 @@
 - Every 武魂 gets a drawn board for each page, with the level for each slot.
 - One button copies the whole plan as tidy text.
 
-![Boards showing the level for each slot](docs/boards.webp)
+![Boards showing the level for each slot](docs/boards-hant.webp)
 
 **Phone and desktop**
+- Switch between 繁體 and 简体 at the top right. Your choice is remembered.
 - Works on both, down to 320 px wide.
 - Your numbers are saved in your own browser and are there when you come back. They are not sent anywhere.
 
-<img src="docs/phone.webp" alt="The plan list and a board on a phone" width="560">
+<img src="docs/phone-hant.webp" alt="The plan list and a board on a phone" width="560">
 
 ## Run it
 
@@ -58,6 +60,8 @@ The page is plain HTML, CSS and JavaScript with no dependencies. `index.html` is
 | `src/solver.js` | The rules and the search for the best plan |
 | `build.py` | Puts the two together into `index.html` |
 | `herbs/` | Pictures |
+
+The text in `src/` is Traditional Chinese. `ZH` at the top of `src/page.html` turns it into Simplified one character at a time, so a new character that differs needs adding to its two lists.
 
 After an edit, run this with Python 3:
 

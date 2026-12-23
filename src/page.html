@@ -1,36 +1,73 @@
 <!DOCTYPE html>
-<html lang="zh-Hans"><head><meta charset="utf-8">
-<title>仙草共鸣计算器</title>
-<meta name="description" content="一个《斗罗大陆：猎魂世界》仙草共鸣计算器。填入现有的仙草和想做的武魂个数，就能算出最省的方案或最少要开几个自选，并把每个武魂两页的点法画成花盘，标出每一格要点到几级。">
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>仙草共鳴計算器</title>
+<meta name="description" content="一個《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的仙草和想做的武魂個數，就能算出最省的方案或最少要開幾個自選，並把每個武魂兩頁的點法畫成花盤，標出每一格要點到幾級。可切換繁體和简体（仙草共鸣计算器）。">
 <meta name="google-site-verification" content="K1t6kICuACWRs-Hv7mMxWRHciblPr8tFDeDSg-0kKXM">
 <link rel="canonical" href="https://0blxz0.github.io/herb-resonance-planner/">
-<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="仙草共鸣计算器"><meta property="og:description" content="按现有仙草算出要开自选最少的方案，并画出每一格要点到几级。">
-<meta property="og:url" content="https://0blxz0.github.io/herb-resonance-planner/"><meta property="og:image" content="https://0blxz0.github.io/herb-resonance-planner/docs/share.jpg">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="仙草共鳴計算器"><meta property="og:description" content="按現有仙草算出要開自選最少的方案，並畫出每一格要點到幾級。">
+<meta property="og:url" content="https://0blxz0.github.io/herb-resonance-planner/"><meta property="og:image" content="https://0blxz0.github.io/herb-resonance-planner/docs/share-hant.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e1d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Only the characters used on this page. New words need theirs added to text=. -->
-<link id="fonts" rel="stylesheet" media="print" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@500;700;900&amp;display=swap&amp;text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C3%97%E2%80%A6%E2%86%92%E2%88%92%E2%91%A0%E2%91%A1%E2%91%A2%E2%91%A3%E2%91%A4%E2%91%A5%E2%91%A6%E2%91%A7%E2%91%A8%E2%91%A9%E2%91%AA%E2%91%AB%E2%91%AC%E2%91%AD%E2%91%AE%E2%91%AF%E2%91%B0%E2%91%B1%E2%91%B2%E2%91%B3%E2%94%94%E3%80%80%E3%80%81%E3%80%82%E3%80%8A%E3%80%8B%E3%80%90%E3%80%91%E3%81%AE%E4%B8%80%E4%B8%8A%E4%B8%8B%E4%B8%8D%E4%B8%96%E4%B8%A4%E4%B8%AA%E4%B9%88%E4%B9%9F%E4%BA%8C%E4%BA%9B%E4%BB%96%E4%BB%99%E4%BB%A3%E4%BB%A5%E4%BC%9A%E4%BD%8F%E4%BD%93%E4%BD%9C%E4%BD%A0%E4%BE%A7%E4%BF%9D%E4%BF%AE%E5%81%9A%E5%81%9C%E5%83%8F%E5%85%85%E5%85%88%E5%85%A5%E5%85%A8%E5%85%AB%E5%85%B0%E5%85%B1%E5%85%B6%E5%85%B7%E5%86%8D%E5%86%99%E5%86%B0%E5%86%B3%E5%87%8F%E5%87%A0%E5%87%BA%E5%88%9A%E5%88%B0%E5%88%B6%E5%88%B7%E5%89%A9%E5%8A%A0%E5%8A%A8%E5%8A%A9%E5%8E%BB%E5%8F%82%E5%8F%91%E5%8F%AA%E5%8F%AF%E5%8F%B3%E5%90%84%E5%90%88%E5%90%8C%E5%90%AB%E5%92%8C%E5%93%81%E5%93%AA%E5%99%A8%E5%9B%A2%E5%9C%86%E5%9C%A8%E5%9C%B0%E5%9D%87%E5%A1%AB%E5%A2%9E%E5%A4%8D%E5%A4%96%E5%A4%9A%E5%A4%9F%E5%A4%A7%E5%A4%B1%E5%A4%B4%E5%A5%87%E5%A5%BD%E5%A7%8B%E5%A8%87%E5%AD%97%E5%AE%8C%E5%AE%9A%E5%AF%BC%E5%B0%8F%E5%B0%91%E5%B0%B1%E5%B0%BD%E5%B7%A5%E5%B7%A6%E5%B7%AE%E5%B7%B1%E5%B7%B2%E5%B9%B6%E5%B9%BD%E5%BA%8F%E5%BC%80%E5%BC%BA%E5%BE%A1%E5%BF%83%E6%80%8E%E6%80%9D%E6%80%BB%E6%83%B3%E6%88%90%E6%88%91%E6%88%96%E6%89%87%E6%89%BE%E6%8A%8A%E6%8B%A9%E6%8C%89%E6%8D%A2%E6%8E%89%E6%8E%A5%E6%8E%A7%E6%8E%A8%E6%90%AD%E6%92%A4%E6%92%AD%E6%94%B6%E6%94%B9%E6%94%BB%E6%94%BE%E6%95%8F%E6%95%B0%E6%96%97%E6%96%AD%E6%96%B0%E6%96%B9%E6%97%81%E6%97%A7%E6%97%B6%E6%98%AF%E6%99%B6%E6%9A%82%E6%9B%B4%E6%9C%80%E6%9C%89%E6%9C%9B%E6%9C%AC%E6%9D%8F%E6%9E%9C%E6%9E%9D%E6%9F%A5%E6%A0%87%E6%A0%AA%E6%A0%B7%E6%A0%BC%E6%A1%88%E6%AD%A3%E6%AD%A6%E6%AF%8F%E6%AF%94%E6%B0%91%E6%B0%B4%E6%B2%A1%E6%B3%95%E6%B8%85%E7%81%AB%E7%81%B5%E7%82%B9%E7%83%88%E7%8B%AC%E7%8C%8E%E7%8E%89%E7%8E%AF%E7%8E%B0%E7%93%A3%E7%94%9F%E7%94%A8%E7%94%B1%E7%94%BB%E7%95%8C%E7%96%8F%E7%9A%84%E7%9B%98%E7%9B%AE%E7%9B%B8%E7%9C%81%E7%9C%8B%E7%9F%A5%E7%A1%AE%E7%A4%BA%E7%A7%8B%E7%A7%8D%E7%A7%92%E7%A9%BA%E7%A9%BF%E7%AB%8B%E7%AC%AC%E7%AD%89%E7%AE%97%E7%B3%BB%E7%BA%A2%E7%BA%A7%E7%BB%92%E7%BB%93%E7%BB%98%E7%BB%A2%E7%BB%AE%E7%BC%BA%E7%BD%97%E8%82%A0%E8%83%BD%E8%84%82%E8%87%AA%E8%87%B3%E8%88%AA%E8%89%B2%E8%8A%9D%E8%8A%AC%E8%8A%B1%E8%8A%B3%E8%8D%89%E8%8D%90%E8%8F%8A%E8%97%8F%E8%A1%80%E8%A1%8C%E8%A1%A1%E8%A1%A8%E8%A6%81%E8%A7%92%E8%AE%A1%E8%AE%A4%E8%AF%95%E8%AF%9D%E8%AF%B7%E8%B0%81%E8%B4%A5%E8%B5%B7%E8%B6%B3%E8%B7%B3%E8%BE%83%E8%BE%85%E8%BF%91%E8%BF%98%E8%BF%99%E8%BF%9C%E8%BF%9E%E9%80%82%E9%80%89%E9%80%9A%E9%81%93%E9%83%A8%E9%85%8D%E9%87%8F%E9%87%91%E9%92%9F%E9%94%80%E9%97%B4%E9%98%B2%E9%98%B6%E9%99%86%E9%99%90%E9%9A%90%E9%9B%B6%E9%9C%80%E9%9C%B2%E9%9D%A2%E9%A1%B5%E9%A1%BA%E9%A2%9C%E9%A2%9D%E9%A6%99%E9%AA%A8%E9%AD%82%E9%B8%A3%E9%BB%84%E9%BE%99%EF%BC%88%EF%BC%89%EF%BC%8C%EF%BC%9A%EF%BC%9B%EF%BC%9F">
-<script>{const l=document.getElementById("fonts"),on=()=>l.media="all";l.sheet?on():l.addEventListener("load",on)}</script>
+<script>
+// 繁體 is what the page is written in. 简体 swaps characters as text appears, before it is painted.
+const ZH = (() => {
+  const T = '並個側儘兩剛動參圓團夠嬌寫導屬幾強換擇敗數斷時暫會標樣決沒減潛獨獵現環畫盤確禦種紅級結絨絹綺總繪羅腸舊薦蘭製複計試話認誰請較輔這連遠適選還銷鐘開間陸階隱靈頁順頭額顏體髮鳴麼黃點龍', S = '并个侧尽两刚动参圆团够娇写导属几强换择败数断时暂会标样决没减潜独猎现环画盘确御种红级结绒绢绮总绘罗肠旧荐兰制复计试话认谁请较辅这连远适选还销钟开间陆阶隐灵页顺头额颜体发鸣么黄点龙', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
+  // Only the characters used on this page. New words need theirs added.
+  const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一上下不世並也二些他仙代以住体作你保修個做停側像儘充先入全兩八共其具再冰出切到制刷剛剩加助動去參只可右各合同含和品哪器圓團在地均填增外多夠大失奇好始嬌字完定寫導小少就工左差己已幽幾序強心怎思想成我或扇找把按掉接控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正武每比民水決沒法清減火烈獨獵玉現環瓣生用由界畫疏的盤目相省看知確示禦秋秒種空穿立第等简算系紅級結絨絹綺總繁繪缺羅能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡表製複要角計試話認誰請计起足跳較輔近這通連道遠適選還部配量金銷鐘開間防限陸階隱零需露靈面頁順頭額顏香骨體髮魂鳴鸣麼黃點龍（），：；？';
+  const to = new Map([...T].map((c, i) => [c, S[i]])), any = new RegExp(`[${T}]`, 'g'), swap = t => t.replace(any, c => to.get(c));
+  let on = false; try { on = localStorage.getItem(KEY) === 's'; } catch {}
+  const was = new WeakMap();                                             // node -> { what: its 繁體 }
+  const one = (n, k, now, put) => {
+    const old = was.get(n) || {};
+    if (!on) { if (k in old && now === swap(old[k])) put(old[k]); delete old[k]; return; }
+    if (k in old && now === swap(old[k])) return;
+    const s = swap(now); if (s === now) { delete old[k]; return; }
+    old[k] = now; was.set(n, old); put(s);
+  };
+  const text = n => n.parentElement?.closest('script,style,[data-zh]') || one(n, '', n.data, v => n.data = v);
+  const attrs = e => { for (const a of ATTR) if (e.hasAttribute(a)) one(e, a, e.getAttribute(a), v => e.setAttribute(a, v)); };
+  const walk = n => {
+    if (n.nodeType === 3) return text(n);
+    if (n.nodeType !== 1 || n.closest('[data-zh]')) return;
+    attrs(n); for (const w = document.createTreeWalker(n, 5); w.nextNode();) w.currentNode.nodeType === 3 ? text(w.currentNode) : w.currentNode.closest('[data-zh]') || attrs(w.currentNode);
+  };
+  const eye = new MutationObserver(l => { for (const m of l) m.type === 'childList' ? m.addedNodes.forEach(walk) : m.type === 'attributes' ? m.target.closest('[data-zh]') || attrs(m.target) : text(m.target); });
+  const go = () => {
+    root.lang = on ? 'zh-Hans' : 'zh-Hant';
+    const id = on ? 'fonts-s' : 'fonts-t', c = on ? 'SC' : 'TC';
+    if (!document.getElementById(id)) document.head.append(Object.assign(document.createElement('link'), { id, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Noto+Sans+${c}:wght@400;500&family=Noto+Serif+${c}:wght@500;700;900&display=swap&text=${encodeURIComponent((on ? swap(FONT) : FONT) + '繁體简体')}` }));
+    if (on) eye.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR }); else eye.disconnect();
+    walk(root);
+  };
+  go();
+  return { say: t => on ? swap(t) : t, simple: () => on, set(v) { if (v === on) return; on = v; try { localStorage.setItem(KEY, on ? 's' : 't'); } catch {} go(); } };
+})();
+</script>
 <style>
+:lang(zh-Hant){--sans:"Noto Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--cjk:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
+:lang(zh-Hans){--sans:"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--cjk:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+.lang{position:absolute;z-index:2;top:clamp(10px,2vw,26px);right:clamp(10px,2vw,26px);display:flex;border:2px solid #6c74a8;border-radius:14px 0 14px 0;overflow:hidden;background:#f6f8fd}
+.lang button{min-width:58px;min-height:40px;padding:0 13px;border:0;background:none;color:#4a528c;font:500 16px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{background:#e3e6f2}.lang button[aria-pressed=true]{background:#4a528c;color:#fff}.lang button:focus-visible{outline-offset:-5px}.lang button[aria-pressed=true]:focus-visible{outline-color:#fff}
 :root{color-scheme:light;--paper:#d6d7df;--bg:#f6f8fd;--panel:#ebecf4;--raise:#fff;--line:#b4b7c9;--edge:#6c74a8;--deep:#4a528c;--text:#3a4061;--soft:#53587a;--bronze:#7c4900;--bad:#9c2f1f;--amber:#7c4900;--x:#d0405a;--y:#a94eac;--w:#8a9860;--c:#c08419;--d:#cf3f78;--r:clamp(44px,9vw,104px);
 --room:radial-gradient(34% 26% at 86% 4%,#6b6d78 0,transparent),radial-gradient(22% 20% at 4% 12%,#5a2a68,transparent),radial-gradient(16% 14% at 0 36%,#7a5a2c,transparent),radial-gradient(40% 16% at 38% 101%,#6d5a35,transparent),radial-gradient(46% 20% at 74% 101%,#2c5488,transparent),#0a0e1d}
 /* 大草 and 小草 in the colours of each type's real herbs */
 .t0{--c:#c08419;--d:#cf3f78}.t1{--c:#93449c;--d:#cb4a28}.t2{--c:#3a6bcb;--d:#2b8aac}.t3{--c:#a48a0e;--d:#5676cc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgb(108 116 168/.18);background:#0a0e1d}
-body{margin:0;background:#0a0e1d;color:var(--text);font:400 16px/1.6 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:#0a0e1d;color:var(--text);font:400 16px/1.6 var(--sans);overflow-x:clip}
 h1,h2,h3,p,figure,fieldset,ul{margin:0;padding:0}fieldset{border:0}ul{list-style:none}
-h1,h2,h3,.hanzi{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:700;line-height:1.2;text-wrap:balance}
+h1,h2,h3,.hanzi{font-family:var(--serif);font-weight:700;line-height:1.2;text-wrap:balance}
 h2{font-size:clamp(28px,3.2vw,40px)}
 svg{display:block;max-width:100%}a{color:inherit}
 :focus-visible{outline:3px solid #2f55c4;outline-offset:3px;border-radius:3px}
 .band{padding-block:clamp(56px,7vw,104px);padding-inline:max(18px,calc((100vw - 1200px)/2),env(safe-area-inset-left,0px))}
 main{display:block;background:var(--paper);border-radius:var(--r) 0 var(--r) 0;position:relative;z-index:1}
 .skip{position:absolute;left:12px;top:-60px;background:var(--text);color:var(--bg);padding:10px 16px;z-index:9}.skip:focus{top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:3px solid var(--deep);background:var(--deep);color:#fff;font:500 17px/1.2 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:3px solid var(--deep);background:var(--deep);color:#fff;font:500 17px/1.2 var(--sans);text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .2s,border-color .2s}
 .btn:hover{background:#3b4378;border-color:#3b4378}.btn.line{background:var(--bg);color:var(--text);border-color:var(--edge)}.btn.line:hover{background:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 
@@ -51,7 +88,7 @@ main{display:block;background:var(--paper);border-radius:var(--r) 0 var(--r) 0;p
 .rows{display:grid;gap:9px;margin-top:14px}
 .rows a{position:relative;display:flex;align-items:center;gap:20px;min-height:58px;padding:8px 22px;background:var(--bg);border:3px solid var(--edge);font-size:clamp(18px,2.7vw,24px);text-decoration:none;overflow:hidden;transition:background .2s}.rows a::before{content:"";width:9px;height:9px;background:#83869c;rotate:45deg;flex:none}
 .rows svg{position:absolute;right:0;top:0;height:100%;width:96px;transition:translate .25s}.rows a:hover{background:#fff}.rows a:hover svg{translate:4px 0}
-@media(min-aspect-ratio:115/100){.card{grid-template:minmax(0,1fr)/minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:36px;max-height:740px;top:50%;translate:0 -50%}}
+@media(max-aspect-ratio:115/100) and (max-height:780px){.card{padding-top:58px}}@media(min-aspect-ratio:115/100){.card{grid-template:minmax(0,1fr)/minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:36px;max-height:740px;top:50%;translate:0 -50%}}
 @media(max-width:620px){.rows a{min-height:50px}}
 
 .pause{min-height:44px;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;justify-self:start}.pause:hover{color:#fff}
@@ -71,11 +108,11 @@ form{display:grid;gap:clamp(48px,5vw,64px)}
 .pick label:hover span{background:#fff}.pick input:checked+span{background:var(--deep);color:#fff;font-weight:500}.pick input:checked+span small{color:#dfe2f3}
 .pick input:focus-visible+span{outline:3px solid #7f9bff;outline-offset:-5px}
 @media(max-width:380px){#who span{padding-inline:4px;font-size:15px;white-space:nowrap}}
-.acts[hidden]{display:none}.zero{position:relative}#reset{position:absolute;top:-4px;right:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border:2px solid var(--edge);border-radius:14px 0 14px 0;background:var(--bg);color:var(--deep);font:500 16px/1 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s}#reset svg{width:19px;height:19px}#reset:hover{background:var(--deep);color:#fff}#reset:focus-visible{outline:3px solid #8a5a12;outline-offset:2px}
+.acts[hidden]{display:none}.zero{position:relative}#reset{position:absolute;top:-4px;right:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border:2px solid var(--edge);border-radius:14px 0 14px 0;background:var(--bg);color:var(--deep);font:500 16px/1 var(--sans);cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s}#reset svg{width:19px;height:19px}#reset:hover{background:var(--deep);color:#fff}#reset:focus-visible{outline:3px solid #8a5a12;outline-offset:2px}
 .counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}#form>div{container-type:inline-size}
 .fld img{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--g) 42%,transparent))}
-.full{display:block;font:400 13px/1.4 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--soft)}
-input[type=number]{width:100%;min-height:48px;padding:4px 12px;font:500 19px/1 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);border:2px solid #8a90b4;border-radius:0;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield;transition:border-color .2s}
+.full{display:block;font:400 13px/1.4 var(--cjk);color:var(--soft)}
+input[type=number]{width:100%;min-height:48px;padding:4px 12px;font:500 19px/1 var(--sans);color:var(--text);background:var(--bg);border:2px solid #8a90b4;border-radius:0;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield;transition:border-color .2s}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
 input[type=number]:hover{border-color:var(--deep)}input[type=number]:focus-visible{outline-offset:0}
 input::placeholder{color:var(--soft)}
@@ -83,7 +120,7 @@ input::placeholder{color:var(--soft)}
 .use i{display:block;height:4px;background:#cfd2df;margin-bottom:8px;overflow:hidden}.use u{display:block;height:100%;background:var(--h);transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .use.lack{color:var(--bad)}.use.lack u{background:var(--bad)}.use.box{color:var(--amber)}.use.box u{background:var(--amber)}
 .count{background:var(--bg);border-radius:26px 0 26px 0;padding:16px 14px;display:grid;gap:14px;align-content:space-between}.count>div:first-child{display:flex;align-items:center;gap:10px}
-.count svg,.type header svg{width:40px;height:40px;flex:none}.count h3,.type h3{font-size:21px;line-height:1.1;white-space:nowrap}.count h3 small{display:block;margin-top:4px;font:400 12.5px/1 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--soft)}.count .cap{margin-left:auto}
+.count svg,.type header svg{width:40px;height:40px;flex:none}.count h3,.type h3{font-size:21px;line-height:1.1;white-space:nowrap}.count h3 small{display:block;margin-top:4px;font:400 12.5px/1 var(--cjk);color:var(--soft)}.count .cap{margin-left:auto}
 .bag{display:grid;gap:14px}
 .type{--n:2;background:radial-gradient(60% 80% at 0 100%,color-mix(in srgb,var(--c) 10%,transparent),transparent),radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--d) 10%,transparent),transparent),var(--bg);border-radius:34px 0 34px 0;padding:20px 18px 22px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
 .type header{grid-column:1/-1;display:flex;align-items:center;gap:12px}.fld{display:flex;align-items:center;gap:10px;margin-bottom:12px;line-height:1.35}.fld img{display:block;width:60px;height:60px;margin-left:-4px;flex:none}.fld b{display:block;font-weight:500;font-size:17px}.fld .full{white-space:nowrap}
@@ -102,7 +139,7 @@ input::placeholder{color:var(--soft)}
 .total{max-width:200px;margin-top:20px}.total label{display:block;margin-bottom:6px}
 form:not(.mix) .only,form:not(.free) .auto,.free .set{display:none!important}
 details{border-block:2px solid #bcbdc6}details[open]{padding-bottom:24px}
-summary{cursor:pointer;min-height:64px;display:flex;align-items:center;gap:14px;font:700 19px/1.3 "Noto Serif SC",serif;list-style:none}summary::-webkit-details-marker{display:none}
+summary{cursor:pointer;min-height:64px;display:flex;align-items:center;gap:14px;font:700 19px/1.3 var(--serif);list-style:none}summary::-webkit-details-marker{display:none}
 summary:hover{color:var(--deep)}footer a:hover{color:#fff}summary svg{width:18px;height:18px;flex:none;color:var(--bronze);transition:transform .25s}details[open] summary svg{transform:rotate(45deg)}
 .rank{display:grid;grid-template-columns:48px minmax(0,1fr) 9em;gap:0 18px;align-items:center;padding:4px 0}.rank output{font-size:15px;color:var(--soft)}
 input[type=range]{width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer}
@@ -119,18 +156,18 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 #out.bad{background:#fdf3ef;border-color:#b0563f}#out.bad #verdict{color:var(--bad)}#out.ok{background:#eff8f0;border-color:#4b8d60}#out.ok #verdict{color:#22633a}#out.warn{background:#fef7df;border-color:#c99a2e}#out.warn #verdict{color:#6f4a00}.warn .ask{border-color:#e4d3a0}#plans [aria-pressed=false] .own{color:var(--amber)}
 #out>svg{position:absolute;right:-60px;top:-60px;width:120px;height:120px;opacity:.75}
 #out.busy>svg{animation:spin 9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-#verdict{font-size:clamp(26px,2.4vw,30px);position:relative}#verdict small{display:block;margin-top:6px;font:500 18px/1.4 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei","PingFang SC","Microsoft YaHei",sans-serif}
+#verdict{font-size:clamp(26px,2.4vw,30px);position:relative}#verdict small{display:block;margin-top:6px;font:500 18px/1.4 var(--sans)}
 #why{margin-top:16px;color:var(--soft);position:relative}
 #open{margin-top:28px}#open:empty{display:none}.ask{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 10px;padding:14px 0 0;border-top:1px solid #cfd3e3;color:var(--text)}.bad .ask{border-color:#dfc3ba}.ask+.ask{margin-top:16px}.ask h3{font-size:18px}.ask p{font-size:15px;line-height:1;white-space:nowrap}.ask p b{margin-left:2px;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.ask .gap{color:var(--bad);font-weight:600}.ask ul,.ask .bar,.ask .ends{grid-column:1/-1}.ask ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px 8px;margin:0;padding:0;list-style:none}.ask li{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.35;color:var(--soft)}.ask li img{flex:none;width:40px;height:40px}.ask li b{display:block;font-size:17px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}.ask .bar{height:8px;border-radius:8px 0 8px 0;background:linear-gradient(90deg,var(--f) var(--w),#ead2c9 var(--w))}.ask.c{--f:#c08a2e}.ask.d{--f:#6c74a8}.ask .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}.ask .bar+.ends{margin-top:-5px}@media(min-width:1000px){.ask{gap:8px 10px;padding-top:10px}.ask+.ask{margin-top:10px}.ask ul{gap:6px 8px}.ask p b{font-size:25px}.ask .bar+.ends{margin-top:-3px}}#plans b{white-space:nowrap}#plans b span{margin-left:-.35em}@media(max-width:350px){#plans button b{font-size:13px}}@media(max-width:350px){#out{padding-inline:18px}}
 #plans{margin-top:22px;transition:opacity .2s}#plans.old{opacity:.45;pointer-events:none}#plans h3{font-size:20px}#plans .top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}#plans .top .sw{display:flex;align-items:center;gap:8px;width:auto;min-height:44px;margin:0;padding:0;border:0;background:none;font-size:14.5px;white-space:nowrap;color:var(--soft)}@media(max-width:350px){#plans .top h3{font-size:18px}#plans .top .sw{font-size:13px;gap:6px}}#plans .sw u{flex:none;position:relative;width:40px;height:24px;border-radius:12px;background:#a3a8c4;transition:background .2s}#plans .sw u::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}#plans .sw[aria-checked=true]{color:var(--text)}#plans .sw[aria-checked=true] u{background:var(--deep)}#plans .sw[aria-checked=true] u::after{left:19px}#plans p{margin-top:4px;font-size:14.5px;color:var(--soft)}#plans p.wait{margin-top:12px}#plans .wait span{display:block;height:4px;margin-top:8px;background:linear-gradient(90deg,#d9b06a var(--w),#d5d7e4 var(--w))}#plans .ph,#plans [data-plan]{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,clamp(27px,11.6cqw,58px)) minmax(42px,11cqw);align-items:center}#plans:not(.free) [data-plan]{align-items:start}#plans:not(.free) button[data-plan]{padding-block:6px}#plans.free .ph,#plans.free [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,clamp(30px,11cqw,64px))}#plans .ph{margin:12px 0 6px;padding:0 12px;font-size:13.5px;line-height:1.25;color:var(--soft)}#plans .ph span+i~span{text-align:right}#plans .ph svg{width:26px;height:26px;margin:auto}
-#plans button{width:100%;min-height:52px;margin-top:6px;padding:4px 10px;border:2px solid #b9bdd6;background:#fff;color:var(--text);font:400 17px/1.2 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s,border-color .2s}#plans [data-plan]{border-radius:12px 0 12px 0}#plans button:hover{border-color:var(--deep)}#plans button b{font-weight:500;font-size:16px;line-height:20px}#plans b small{display:block;margin-top:3px;font-weight:400;font-size:13px;line-height:1;color:#5f6484}#plans i{font-style:normal;text-align:center}#plans em{font-style:normal;font-weight:700;font-size:18px;text-align:right}#plans em small{display:block;margin-top:2px;font-weight:600;font-size:13px;line-height:1;color:var(--bad)}#plans i small{display:block;margin:3px -4px 0;font-size:13px;line-height:1.05;white-space:nowrap}#plans .n{color:var(--bad);font-weight:600}#plans .z{color:#767a96;font-weight:400}
+#plans button{width:100%;min-height:52px;margin-top:6px;padding:4px 10px;border:2px solid #b9bdd6;background:#fff;color:var(--text);font:400 17px/1.2 var(--sans);font-variant-numeric:tabular-nums;text-align:left;cursor:pointer;touch-action:manipulation;transition:background .2s,color .2s,border-color .2s}#plans [data-plan]{border-radius:12px 0 12px 0}#plans button:hover{border-color:var(--deep)}#plans button b{font-weight:500;font-size:16px;line-height:20px}#plans b small{display:block;margin-top:3px;font-weight:400;font-size:13px;line-height:1;color:#5f6484}#plans i{font-style:normal;text-align:center}#plans em{font-style:normal;font-weight:700;font-size:18px;text-align:right}#plans em small{display:block;margin-top:2px;font-weight:600;font-size:13px;line-height:1;color:var(--bad)}#plans i small{display:block;margin:3px -4px 0;font-size:13px;line-height:1.05;white-space:nowrap}#plans .n{color:var(--bad);font-weight:600}#plans .z{color:#767a96;font-weight:400}
 #plans [aria-pressed=true]{background:var(--deep);border-color:#d9b06a;box-shadow:0 0 0 1px #d9b06a;color:#fff}#plans [aria-pressed=true] .n{color:#ffcfa3}#plans [aria-pressed=true] .n:not(.own),#plans [aria-pressed=true] em small{width:max-content;margin-block:1px -2px;padding:2px 5px;border-radius:5px 0 5px 0;background:#fde9e3;color:var(--bad)}#plans [aria-pressed=true] .n:not(.own){margin-left:50%;translate:-50%}#plans [aria-pressed=true] em{display:grid;justify-items:end}#plans .gap{color:var(--bad)}#plans [aria-pressed=true] .gap{width:max-content;justify-self:end;margin:-1px -5px 0 0;padding:2px 5px;border-radius:5px 0 5px 0;background:#fde9e3}#plans [aria-pressed=true] em small{margin:1px -5px -4px 0}#plans [aria-pressed=true] .z,#plans [aria-pressed=true] b small{color:#d3d6ea}#plans .rest{border-style:dashed;text-align:center;font-size:16px;color:var(--deep)}#which{margin-top:6px;color:var(--soft)}#which:empty{display:none}#out{container-type:inline-size}
 @media(max-width:480px){#out{padding-inline:20px}#plans .ph svg{width:22px;height:22px}#plans button{padding-inline:8px}#plans .ph{padding-inline:10px}#plans button b{font-size:15px}#plans .ph,#plans [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,clamp(27px,11.6cqw,38px)) 42px}#plans i small{font-size:12.5px}#plans.free .ph,#plans.free [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,clamp(28px,10.5cqw,40px))}}@media(max-width:350px){#plans button b{font-size:13.5px}#plans button b span{display:block;margin-left:-5px;font-size:12px;line-height:16px}#plans i small{font-size:12px}#plans:not(.free) .ph,#plans:not(.free) [data-plan]{grid-template-columns:minmax(0,1fr) repeat(4,32px) 36px}}#why:empty{display:none}@media(min-width:1000px){#out{max-height:calc(100vh - 56px);padding-block:22px 20px;overflow:hidden auto;scrollbar-width:thin}#why{margin-top:10px}#plans{margin-top:12px}#plans .ph{margin:8px 0 4px}#plans button{min-height:42px;margin-top:4px;padding-block:2px}#plans .rest{min-height:36px}#plans:not(.free) button[data-plan]{padding-block:3px}#open{margin-top:14px}#out .acts.acts{margin-top:14px}}
 #out .acts{margin-top:26px}
 #peek{--on:var(--deep);position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px)) 20px;border-top:3px solid var(--edge);border-radius:28px 0 0 0;background:var(--bg);color:var(--on);text-decoration:none;box-shadow:0 -12px 30px rgb(40 45 90/.3);transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.3,1),visibility .35s,background .3s,border-color .3s}
-#peek>span{flex:1;min-width:0}#peek b{display:block;font:700 22px/1.3 "Noto Serif SC","Songti SC","STSong","SimSun",serif;text-wrap:balance}#peek small{display:block;margin-top:1px;font:500 14px/1.4 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei","PingFang SC","Microsoft YaHei",sans-serif;color:var(--soft)}#peek small:empty{display:none}
+#peek>span{flex:1;min-width:0}#peek b{display:block;font:700 22px/1.3 var(--serif);text-wrap:balance}#peek small{display:block;margin-top:1px;font:500 14px/1.4 var(--sans);color:var(--soft)}#peek small:empty{display:none}
 #peek .mk{flex:none;width:38px;height:38px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}#peek .mk circle{fill:var(--on);stroke:none}
-#peek em{flex:none;display:flex;align-items:center;gap:7px;min-height:48px;padding:0 16px 0 20px;border-radius:18px 0 18px 0;background:var(--on);color:#fff;font:500 17px/1 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei","PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;transition:filter .2s}#peek em svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#peek:hover em{filter:brightness(1.12)}#peek.none em svg{transform:rotate(180deg)}#peek:focus-visible{outline:4px solid #2f55c4;outline-offset:-6px}
+#peek em{flex:none;display:flex;align-items:center;gap:7px;min-height:48px;padding:0 16px 0 20px;border-radius:18px 0 18px 0;background:var(--on);color:#fff;font:500 17px/1 var(--sans);white-space:nowrap;transition:filter .2s}#peek em svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#peek:hover em{filter:brightness(1.12)}#peek.none em svg{transform:rotate(180deg)}#peek:focus-visible{outline:4px solid #2f55c4;outline-offset:-6px}
 #peek.ok{--on:#22633a;background:#e3f3e6;border-color:#4b8d60}#peek.ok small{color:#41604c}#peek.warn{--on:#6f4a00;background:#fdefc2;border-color:#c99a2e}#peek.warn small{color:#6c5526}#peek.bad{--on:#9c2f1f;background:#fbe6df;border-color:#b0563f}#peek.bad small{color:#7c4a3f}
 #peek.busy .mk circle{fill:none;stroke:var(--edge);stroke-dasharray:70 40;transform-origin:center;animation:spin 1.1s linear infinite}#peek.busy em{display:none}
 #peek.pop .mk{animation:mark .5s cubic-bezier(.2,.9,.3,1.4)}#peek.pop em svg{animation:nudge .55s ease-in-out 2}@keyframes mark{0%{scale:.5}}@keyframes nudge{50%{translate:0 4px}}
@@ -146,7 +183,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .mats b{display:block;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums}.mats .full{white-space:nowrap}
 .tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px;border:3px solid var(--edge);background:var(--bg)}
 .tabs::before{content:"";position:absolute;inset:0 50% 0 0;background:var(--deep);transform:translateX(calc(var(--p,0)*100%))}
-.tabs button,.lone{display:flex;align-items:center;gap:clamp(6px,2.2cqw,12px);min-height:64px;padding:6px 6px 6px 8px;font:500 clamp(13.5px,4.3cqw,17px)/1.25 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);text-align:left}
+.tabs button,.lone{display:flex;align-items:center;gap:clamp(6px,2.2cqw,12px);min-height:64px;padding:6px 6px 6px 8px;font:500 clamp(13.5px,4.3cqw,17px)/1.25 var(--sans);color:var(--text);text-align:left}
 .tabs button{position:relative;border:0;background:none;cursor:pointer;touch-action:manipulation;transition:color .2s}.tabs button+button{border-left:3px solid var(--edge)}
 .tabs button:focus-visible{outline:3px solid #7f9bff;outline-offset:-5px}
 .tabs [aria-selected=true]{color:#fff}.tabs small,.lone small{display:block;font-size:clamp(13.5px,4cqw,15px);color:var(--bronze)}.tabs [aria-selected=true] small{color:#f3dcae}
@@ -156,8 +193,8 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .stay>:first-child>:not(svg){opacity:calc(1 - 1.75*var(--p,0));translate:calc(-10px*var(--p,0))}.stay>:last-child .ds{opacity:var(--p,0)}.stay>:first-child .fl{opacity:calc(1 - 1.75*var(--p,0))}.stay>:last-child .fl{opacity:calc(1.75*var(--p,0) - .75)}.stay>:last-child>:not(svg){opacity:calc(1.75*var(--p,0) - .75);translate:calc(10px - 10px*var(--p,0))}
 .build .plate{display:block;width:100%}.pages,.build>.pg{margin-inline:-11px}.pg .mats,.pg p{margin-inline:11px}
 .build{container-type:inline-size}@container(min-width:640px){.pg{display:grid;grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:1fr auto auto 1fr;column-gap:16px}.pages,.build>.pg{margin-inline:0}.pg .plate{grid-row:1/-1}.pg .mats{grid-area:2/2;grid-template-columns:1fr;gap:10px;margin:0}.pg .mats li{gap:8px}.pg p{grid-area:3/2;margin-inline:0}}.pg p{font-size:14px;color:var(--soft);margin-top:14px}
-.plate text{font-family:"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:500;text-anchor:middle;dominant-baseline:central}
-.plate .nm{font-family:"Noto Serif SC",serif;font-weight:700}
+.plate text{font-family:var(--sans);font-weight:500;text-anchor:middle;dominant-baseline:central}
+.plate .nm{font-family:var(--serif);font-weight:700}
 .turn{animation:spin 240s linear infinite}
 .go .ln{animation:draw .9s ease-out backwards}.go .pt{animation:pop .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(.35s + var(--i)*14ms)}.go .nu{animation:fade .5s backwards;animation-delay:1.1s}
 @keyframes draw{from{stroke-dashoffset:1}}@keyframes pop{from{transform:scale(.2);opacity:0}}@keyframes fade{from{opacity:0}}
@@ -168,60 +205,60 @@ footer b{font-weight:500;color:#e6e8f3}footer .hanzi{font-size:26px;color:#e6e8f
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 #verdict{padding-right:20px}#verdict,#why,.hint,.head p,footer p{word-break:keep-all;overflow-wrap:anywhere}
 /*tabs*/.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;border:0;background:none}.tabs::before{content:"";position:absolute;transform:translateX(calc(var(--p,0)*100%))}
-.tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 8px;border:0;background:none;cursor:pointer;touch-action:manipulation;color:#565b7c;font:700 18px/1.2 "Noto Serif SC",serif;transition:color .25s,opacity .25s}
-.tabs button+button{border-left:0}.tabs button span{display:flex;align-items:baseline;gap:8px}.tabs small{display:inline;font:500 15px/1.2 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--bronze)}.tabs [aria-selected=true],.tabs [aria-selected=true] small{color:#2f3560}.tabs [aria-selected=true] small{color:var(--bronze)}
+.tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 8px;border:0;background:none;cursor:pointer;touch-action:manipulation;color:#565b7c;font:700 18px/1.2 var(--serif);transition:color .25s,opacity .25s}
+.tabs button+button{border-left:0}.tabs button span{display:flex;align-items:baseline;gap:8px}.tabs small{display:inline;font:500 15px/1.2 var(--sans);color:var(--bronze)}.tabs [aria-selected=true],.tabs [aria-selected=true] small{color:#2f3560}.tabs [aria-selected=true] small{color:var(--bronze)}
 .tabs button:focus-visible{outline:3px solid #2f55c4;outline-offset:-3px;border-radius:12px}
 .tabs,.lone{margin:0 0 20px;background:linear-gradient(90deg,transparent,#c2ad7c 14%,#c2ad7c 86%,transparent) bottom/100% 1.5px no-repeat}.tabs svg,.lone svg{display:none}
 .tabs::before{inset:0 50% 0 0;background:linear-gradient(90deg,transparent,#c18f3c 26%,#c18f3c 74%,transparent) bottom/100% 3px no-repeat,radial-gradient(50% 78% at 50% 100%,rgb(255 247 224/.95),rgb(255 247 224/.4) 58%,transparent)}
 .tabs::after{content:"";position:absolute;left:calc(25% + var(--p,0)*50% - 7px);bottom:-6px;width:14px;height:14px;box-sizing:border-box;border:2.5px solid #c18f3c;background:#fffaf0;background:radial-gradient(#c18f3c 0 2px,#fffaf0 2.6px);box-shadow:0 0 0 3px var(--paper);transform:rotate(45deg)}
-.tabs button,.lone{min-height:58px;padding:4px 4px 12px;color:#5c6182;font:700 clamp(18px,5.4cqw,21px)/1.2 "Noto Serif SC",serif}.tabs button span,.lone span{display:flex;align-items:center;gap:clamp(6px,2.2cqw,10px)}.tabs button:hover{color:#2f3560}.tabs button:focus-visible{outline:2px solid #8a5a12;outline-offset:-4px;border-radius:14px}
-.tabs small,.lone small{display:block;padding:3px 9px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #c2ad7c;font:500 14px/1.3 "Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--bronze);transition:background .25s,box-shadow .25s,color .25s}.tabs [aria-selected=true] small{color:#452d04;background:#e2b968;box-shadow:inset 0 0 0 1.5px #c18f3c}
+.tabs button,.lone{min-height:58px;padding:4px 4px 12px;color:#5c6182;font:700 clamp(18px,5.4cqw,21px)/1.2 var(--serif)}.tabs button span,.lone span{display:flex;align-items:center;gap:clamp(6px,2.2cqw,10px)}.tabs button:hover{color:#2f3560}.tabs button:focus-visible{outline:2px solid #8a5a12;outline-offset:-4px;border-radius:14px}
+.tabs small,.lone small{display:block;padding:3px 9px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #c2ad7c;font:500 14px/1.3 var(--sans);color:var(--bronze);transition:background .25s,box-shadow .25s,color .25s}.tabs [aria-selected=true] small{color:#452d04;background:#e2b968;box-shadow:inset 0 0 0 1.5px #c18f3c}
 .tabs button::after{content:"";position:absolute;top:calc(50% - 8px);right:clamp(2px,2.4cqw,18px);width:8px;height:8px;border:solid #a9772a;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);transition:opacity .25s,translate .2s}.tabs button:first-child::after{right:auto;left:clamp(2px,2.4cqw,18px);transform:rotate(-135deg)}.tabs [aria-selected=true]::after{opacity:0}
 @media(hover:hover){.tabs button:hover::after{translate:3px 0}.tabs button:first-child:hover::after{translate:-3px 0}}
 .lone{display:flex;justify-content:center;border:0}@container(min-width:640px){.tabs,.lone{margin-right:192px}}
 @container(max-width:310px){.tabs small,.lone small{padding-inline:6px}.tabs button span{gap:5px}.tabs button::after{right:0}.tabs button:first-child::after{left:0}}
 </style></head><body>
-<a class="skip" href="#planner">跳到计算器</a>
-<header class="room"><div class="card">
-  <div class="hold"><div class="comp" id="ring"><div class="win"><img src="herbs/opening.webp" srcset="herbs/opening-m.webp 760w, herbs/opening.webp 1200w" sizes="(min-aspect-ratio:115/100) min(38vw,530px), 64vw" width="1200" height="1200" fetchpriority="high" alt="相思断肠红、望穿秋水露、幽香绮罗仙品和八瓣仙脂兰同生一枝，绘在绢面上，像一把旧时的团扇"></div></div></div>
-  <div class="txt"><h1><b>仙草共鸣<small>计算器</small></b><span id="marks" aria-hidden="true"></span></h1><div class="rule"></div><p class="de">按<b>你现有的仙草</b>，算出最省点法。</p><div class="rule"></div>
-    <nav class="rows" aria-label="页面导航"><a href="#planner">开始计算<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#e9ebf4"/><path d="M54 16L69 29L54 42Z" fill="#6c74a8"/></svg></a><a href="#boards" id="to-boards">查看点法<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#e9ebf4"/><path d="M54 16L69 29L54 42Z" fill="#6c74a8"/></svg></a></nav></div>
+<a class="skip" href="#planner">跳到計算器</a>
+<header class="room"><div class="card"><div class="lang" role="group" aria-label="繁體 / 简体" data-zh><button type="button" lang="zh-Hant" data-to="t">繁體</button><button type="button" lang="zh-Hans" data-to="s">简体</button></div>
+  <div class="hold"><div class="comp" id="ring"><div class="win"><img src="herbs/opening.webp" srcset="herbs/opening-m.webp 760w, herbs/opening.webp 1200w" sizes="(min-aspect-ratio:115/100) min(38vw,530px), 64vw" width="1200" height="1200" fetchpriority="high" alt="相思斷腸紅、望穿秋水露、幽香綺羅仙品和八瓣仙脂蘭同生一枝，繪在絹面上，像一把舊時的團扇"></div></div></div>
+  <div class="txt"><h1><b>仙草共鳴<small>計算器</small></b><span id="marks" aria-hidden="true"></span></h1><div class="rule"></div><p class="de">按<b>你現有的仙草</b>，算出最省點法。</p><div class="rule"></div>
+    <nav class="rows" aria-label="頁面導航"><a href="#planner">開始計算<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#e9ebf4"/><path d="M54 16L69 29L54 42Z" fill="#6c74a8"/></svg></a><a href="#boards" id="to-boards">查看點法<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#e9ebf4"/><path d="M54 16L69 29L54 42Z" fill="#6c74a8"/></svg></a></nav></div>
 </div></header>
 <main>
-<section class="band plan" id="planner" aria-label="计算器">
+<section class="band plan" id="planner" aria-label="計算器">
 <form id="form">
-  <div class="first"><fieldset><legend class="head"><h2>目标阶数</h2></legend>
+  <div class="first"><fieldset><legend class="head"><h2>目標階數</h2></legend>
     <div class="pick" id="modes"></div></fieldset></div>
   <div><div class="head"><h2>想做的武魂</h2></div>
-    <div class="pick" role="radiogroup" id="who" aria-label="各系数量由谁决定"><label><input type="radio" name="who" id="who-me" value="me"><span>我自己定各系数量</span></label><label><input type="radio" name="who" id="who-auto" value="auto" checked><span>自动搭配各系</span></label></div>
-    <div class="total auto"><label for="total">武魂总数</label><div class="step"><button type="button" data-for="total" data-by="-1" aria-label="减少武魂总数">−</button><input type="number" inputmode="numeric" autocomplete="off" min="0" max="20" id="total" name="total" value="12"><button type="button" data-for="total" data-by="1" aria-label="增加武魂总数">+</button></div></div>
+    <div class="pick" role="radiogroup" id="who" aria-label="各系數量由誰決定"><label><input type="radio" name="who" id="who-me" value="me"><span>我自己定各系數量</span></label><label><input type="radio" name="who" id="who-auto" value="auto" checked><span>自動搭配各系</span></label></div>
+    <div class="total auto"><label for="total">武魂總數</label><div class="step"><button type="button" data-for="total" data-by="-1" aria-label="減少武魂總數">−</button><input type="number" inputmode="numeric" autocomplete="off" min="0" max="20" id="total" name="total" value="12"><button type="button" data-for="total" data-by="1" aria-label="增加武魂總數">+</button></div></div>
     <div class="counts" id="types"></div></div>
-  <div><div class="head zero"><h2>现有仙草</h2><button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4v5.5H10M5 9.2A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>仙草全部清零</span></button></div>
+  <div><div class="head zero"><h2>現有仙草</h2><button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4v5.5H10M5 9.2A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>仙草全部清零</span></button></div>
     <div class="bag" id="herbs"></div></div>
-  <details><summary><svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-10V10M-10 0H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>缺额顺序：不够时先缺哪种</summary>
+  <details><summary><svg viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-10V10M-10 0H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>缺額順序：不夠時先缺哪種</summary>
     <div id="pri"></div></details>
 </form>
-<section id="out" aria-label="计算结果"><div aria-live="polite"><h2 id="verdict">正在计算…</h2><p id="why"></p></div><div id="plans" role="group" aria-label="选择方案" hidden></div><div id="open"></div>
-  <div class="acts" id="after" hidden><a class="btn" href="#boards">查看点法</a><button type="button" class="btn line" id="copy">复制方案</button></div></section>
+<section id="out" aria-label="計算結果"><div aria-live="polite"><h2 id="verdict">正在計算…</h2><p id="why"></p></div><div id="plans" role="group" aria-label="選擇方案" hidden></div><div id="open"></div>
+  <div class="acts" id="after" hidden><a class="btn" href="#boards">查看點法</a><button type="button" class="btn line" id="copy">複製方案</button></div></section>
 </section>
-<section class="band boards" id="boards"><h2>每个武魂怎么点</h2><p id="which"></p>
+<section class="band boards" id="boards"><h2>每個武魂怎麼點</h2><p id="which"></p>
   <ul class="key" id="key"></ul>
   <div id="plan"></div>
 </section>
 </main>
-<footer><p class="hanzi" translate="no">仙草共鸣</p><p>本工具由 <b translate="no">全民の小水</b> 制作。省下的是你的仙草，掉的是我的头发。</p><button type="button" class="pause" id="still">暂停动画</button></footer>
-<a id="peek" class="busy" href="#boards"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><path d=""/></svg><span><b>正在计算…</b><small></small></span><em><span>查看方案</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12M4.8 10.6 10 15.8l5.2-5.2"/></svg></em></a>
+<footer><p class="hanzi" translate="no">仙草共鳴</p><p>本工具由 <b translate="no">全民の小水</b> 製作。省下的是你的仙草，掉的是我的頭髮。</p><button type="button" class="pause" id="still">暫停動畫</button></footer>
+<a id="peek" class="busy" href="#boards"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><path d=""/></svg><span><b>正在計算…</b><small></small></span><em><span>查看方案</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12M4.8 10.6 10 15.8l5.2-5.2"/></svg></em></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"><clipPath id="round"><circle r="233"/></clipPath><radialGradient id="disc" cy=".4" r=".62"><stop stop-color="#f8f0dc"/><stop offset="1" stop-color="#e9dab6"/></radialGradient></defs></svg>
 <script id="solver">
 /*SOLVER*/</script>
 <script>{
 const $ = id => document.getElementById(id), form = $('form'), KEY = 'herb-planner-v2';
 const HERB = { x: '相思', y: '幽香', c: '大草', d: '小草', w: '望穿' };
-// 12 builds at 10阶 with as few herbs as possible: 2 相思, 6 幽香, 6 望穿, 18 大草 and 5 小草 each, 37 in all. One herb less and they no longer fit.
+// 12 builds at 10階 with as few herbs as possible: 2 相思, 6 幽香, 6 望穿, 18 大草 and 5 小草 each, 37 in all. One herb less and they no longer fit.
 const START = [[140, 130, 3], [30, 23, 3], [121, 109, 3], [108, 101, 3]], RANK = { d: 1, c: 1, y: 3, w: 4, x: 5 };
 
-// ---------- The game's herbs. 大草 wakes a 武魂's 潜在能力, 小草 its 潜在属性, and each type has its own pair.
-const FULL = { x: '相思断肠红', y: '幽香绮罗仙品', w: '望穿秋水露', c0: '地龙灵芝', d0: '水晶血参', c1: '奇绒金菊', d1: '烈火杏娇疏', c2: '八角冰草', d2: '水仙玉骨', c3: '金黄芬芳', d3: '八瓣仙脂兰' };
+// ---------- The game's herbs. 大草 wakes a 武魂's 潛在能力, 小草 its 潛在屬性, and each type has its own pair.
+const FULL = { x: '相思斷腸紅', y: '幽香綺羅仙品', w: '望穿秋水露', c0: '地龍靈芝', d0: '水晶血參', c1: '奇絨金菊', d1: '烈火杏嬌疏', c2: '八角冰草', d2: '水仙玉骨', c3: '金黃芬芳', d3: '八瓣仙脂蘭' };
 // Each picture comes in the exact size shown, so ordinary screens stay as crisp as phones.
 const art = (k, s, cls = '', lazy = 1) => `<img src="herbs/v5/${k}-${s * 1.5}.webp" srcset="herbs/v5/${k}-${s}.webp 1x, herbs/v5/${k}-${s * 1.5}.webp 1.5x, herbs/v5/${k}-${s === 80 ? 200 : s * 3}.webp 2.5x" width="${s}" height="${s}" alt="" class="${cls}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 // Petal colours of each flower in the game, sampled from its picture and softened a little towards the silk: from beside the number (where it covers the petal) to the tip.
@@ -286,8 +323,8 @@ const SPOT2 = { x: [0, -84], top: [0, -248], arm: [80, -140], up: [168, -186], c
 // A small picture of the board drawn last: a dot for every slot, coloured where something goes in.
 const mini = t => `<svg class="t${t}" viewBox="-332 -332 664 664" aria-hidden="true"><circle r="316" fill="#f5edd8" stroke="#dcbc82" stroke-width="26"/>${spots.map(([[x, y], on, h]) => `<circle cx="${x}" cy="${y}" r="${on ? h === 'd' ? 36 : 54 : 17}" fill="${!on ? '#b3a585' : h === 'd' ? V('d') : h === 'w' ? '#64876a' : HUE[h][1]}"/>`).join('')}</svg>`;
 function words2(a) {
-  const pair = (n, [r, l]) => [r && `右${n} ${r}级`, l && `左${n} ${l}级`];
-  return [a.x && `相思 ${a.x}级`, a.top && `上方望穿 ${a.top}级`, ...pair('相思旁小草', a.arm), ...pair('上幽香', a.up), a.w && `下方望穿 ${a.w}级`, ...pair('望穿旁小草', a.side), ...pair('独立小草', a.inner), ...pair('外侧小草', a.outer), ...pair('大草', a.c), ...pair('大草旁小草', a.hand), ...pair('下幽香', a.low)].filter(Boolean).join('，');
+  const pair = (n, [r, l]) => [r && `右${n} ${r}級`, l && `左${n} ${l}級`];
+  return [a.x && `相思 ${a.x}級`, a.top && `上方望穿 ${a.top}級`, ...pair('相思旁小草', a.arm), ...pair('上幽香', a.up), a.w && `下方望穿 ${a.w}級`, ...pair('望穿旁小草', a.side), ...pair('獨立小草', a.inner), ...pair('外側小草', a.outer), ...pair('大草', a.c), ...pair('大草旁小草', a.hand), ...pair('下幽香', a.low)].filter(Boolean).join('，');
 }
 function second(t, p, a) {
   beat = 0;
@@ -300,7 +337,7 @@ function second(t, p, a) {
     front += ring(q.arm, 5, v.arm[i]) + ring(q.hand, 3, v.hand[i]) + ring(q.inner, 5, v.inner[i]) + ring(q.outer, 5, v.outer[i]) + ring(q.side, 5, v.side[i])
       + main(q.c, 50, 10, 'c' + t, 1, '大草', a ? v.c[i] : p.c, v.c[i]) + main(q.up, 44, 3, 'y', 3, '幽香', a ? v.up[i] : p.y, v.up[i]) + main(q.low, 44, 3, 'y', 3, '幽香', v.low[i], v.low[i]);
   });
-  return `<svg class="plate t${t}" viewBox="-326 -326 652 652" role="img" aria-label="第二页：${a ? words2(a) : '只知道总数'}">${disc(t, 109, -37)}<g class="fl">${back}${front}</g></svg>`;
+  return `<svg class="plate t${t}" viewBox="-326 -326 652 652" role="img" aria-label="第二頁：${a ? words2(a) : '只知道總數'}">${disc(t, 109, -37)}<g class="fl">${back}${front}</g></svg>`;
 }
 const ICON = ['M-0.3 -17.4L-0.9 -16.7L-2.2 -12.9L-1.9 -12.1L-0.9 -11.1L-0.3 -10.8L0.3 -11.0L1.2 -11.9L1.5 -12.3L1.7 -12.9L0.3 -16.9ZM14.5 -13.7L11.9 -13.3L11.3 -13.1L9.4 -11.3L9.0 -10.5L9.0 2.9L9.3 3.7L11.1 5.5L11.9 5.8L15.1 6.4L15.5 6.3L15.8 5.9L15.8 -12.1L15.2 -13.1ZM-14.5 -13.5L-15.8 -12.1L-16.3 -11.3L-16.3 5.7L-15.9 6.3L-15.5 6.4L-12.0 5.7L-11.5 5.4L-10.0 3.9L-9.6 3.1L-9.6 -10.5L-9.9 -11.2L-11.7 -13.0L-12.5 -13.3ZM-8.3 -10.2L-8.6 -9.9L-8.7 -9.3L-8.7 1.9L-8.5 2.4L-8.1 2.6L-6.5 2.7L-5.9 2.5L-5.6 1.9L-5.6 -9.5L-5.8 -9.9L-6.1 -10.2ZM-3.5 -10.1L-3.9 -9.9L-4.1 -9.3L-4.1 -0.1L-3.9 0.6L-3.3 0.9L-1.0 -0.1L-0.3 -0.2L0.5 -0.1L2.7 0.8L3.3 0.5L3.5 -0.9L3.5 -8.9L3.3 -9.8L2.9 -10.0L2.5 -9.9L0.5 -8.4L-0.3 -8.2L-0.9 -8.3ZM5.7 -10.1L5.4 -9.9L5.2 -9.3L5.2 1.9L5.3 2.3L5.7 2.6L7.4 2.7L7.9 2.3L8.1 1.7L8.0 -9.5L7.9 -9.9L7.5 -10.2ZM-0.5 2.1L-1.8 3.5L-2.0 4.3L-1.8 4.9L-1.3 5.4L-0.7 5.7L0.1 5.7L1.1 5.1L1.5 4.5L1.5 4.1L1.2 3.5L0.3 2.3L-0.1 2.0ZM-0.7 7.0L-1.5 7.5L-2.4 8.9L-2.5 13.5L-2.7 14.7L-2.5 15.3L-0.8 17.3L-0.5 17.5L-0.0 17.5L0.3 17.3L2.2 14.9L1.9 13.3L1.9 9.3L1.4 8.1L0.9 7.4L0.1 7.0Z', 'M12.3 -15.0L10.2 -12.1L7.0 -8.9L3.9 -6.5L0.1 -4.3L-1.9 -3.4L-5.5 -2.4L-6.3 -1.9L-7.5 -1.5L-7.6 -1.9L-7.2 -3.1L-7.2 -4.3L-7.5 -4.9L-7.9 -4.8L-11.1 -1.2L-12.5 0.8L-13.6 2.7L-15.2 7.3L-15.4 8.5L-15.3 10.1L-14.5 12.5L-14.1 12.6L-13.7 12.3L-13.3 11.0L-12.5 9.3L-10.9 7.1L-10.3 6.4L-9.9 6.3L-9.7 7.1L-9.9 9.7L-9.6 11.5L-8.7 13.3L-7.8 14.3L-5.9 15.6L-5.1 15.8L-3.7 15.6L-2.4 15.1L-1.9 14.7L-2.0 14.1L-3.6 13.3L-4.4 12.7L-4.4 12.3L-3.9 12.1L-0.9 12.7L1.9 12.6L5.3 12.0L7.2 11.1L8.1 10.3L8.2 10.1L8.1 9.8L4.8 9.3L3.9 9.1L3.8 8.9L4.4 8.5L6.9 7.9L8.3 7.1L9.3 6.2L10.9 4.5L12.7 1.7L13.6 -0.5L13.6 -1.1L13.3 -1.3L12.9 -1.1L9.5 2.0L7.9 3.0L6.7 3.6L3.5 4.4L2.5 4.5L2.1 4.3L2.1 4.1L2.5 3.5L4.7 1.7L6.3 -0.1L7.9 -2.3L9.5 -5.1L11.2 -8.9L12.3 -12.5L12.7 -13.5L12.8 -14.7L12.7 -15.0Z', 'M-9.3 -16.1L-11.1 -15.4L-12.3 -14.6L-13.0 -13.9L-13.3 -13.1L-13.3 -11.9L-13.2 -11.1L-12.7 -10.3L-11.0 -9.1L-10.5 -9.1L-10.4 -9.3L-11.1 -9.8L-12.0 -11.1L-12.0 -11.9L-11.6 -12.7L-10.9 -13.2L-9.7 -13.5L-8.7 -13.5L-7.1 -13.2L-4.5 -11.7L-2.5 -10.0L-1.1 -7.5L-0.4 -5.7L-0.4 -4.9L-0.7 -4.7L-2.9 -5.5L-5.3 -5.6L-8.9 -4.7L-11.7 -3.4L-13.7 -2.8L-15.5 -2.7L-17.7 -3.3L-17.9 -3.2L-18.0 -2.9L-17.6 -2.3L-16.5 -1.2L-15.1 -0.0L-13.7 0.9L-11.7 1.8L-9.3 2.4L-5.9 2.6L-1.9 1.9L1.3 0.9L1.9 0.9L2.3 1.3L2.6 2.1L2.6 2.7L1.7 4.7L0.3 6.2L-2.8 8.5L-3.4 9.5L-3.5 10.5L-3.2 11.3L-2.3 12.5L-1.6 13.1L-1.4 13.7L-1.8 14.1L-4.1 15.3L-4.4 15.7L-4.3 16.1L-4.1 16.3L-2.5 16.6L3.1 16.6L4.3 16.3L4.7 16.0L4.8 15.3L4.5 14.7L1.0 13.3L-0.5 12.5L-1.6 11.5L-1.8 10.7L-1.7 10.1L-1.4 9.7L1.6 7.7L2.4 6.9L3.4 5.5L3.9 4.1L4.1 2.9L4.0 1.7L3.5 0.1L3.7 -0.9L4.8 -2.1L6.5 -2.9L8.1 -3.2L11.5 -3.3L13.5 -4.1L14.9 -5.2L16.3 -6.7L17.3 -8.2L17.7 -9.3L17.4 -10.1L16.9 -10.7L15.9 -10.4L13.5 -10.3L7.9 -11.3L5.9 -11.2L4.9 -10.7L4.1 -9.9L3.0 -7.9L2.5 -6.1L2.1 -5.6L1.7 -5.6L1.3 -6.1L0.6 -8.1L-0.0 -11.1L0.1 -12.1L0.4 -12.7L0.9 -13.0L2.0 -13.3L2.0 -13.7L1.7 -14.3L1.1 -14.6L0.5 -14.5L-0.5 -13.7L-1.3 -12.8L-1.9 -12.6L-2.3 -12.8L-3.9 -14.3L-5.1 -15.2L-6.5 -15.9L-7.9 -16.2Z', 'M-0.3 -16.9L-1.2 -15.5L-2.4 -14.7L-2.7 -14.3L-2.4 -13.9L-1.2 -13.3L-1.2 -12.7L-1.7 -12.1L-3.1 -11.6L-4.3 -10.4L-5.5 -9.6L-7.3 -9.5L-9.1 -10.2L-9.5 -10.1L-9.6 -9.9L-9.3 -9.1L-8.3 -8.3L-6.3 -7.7L-5.2 -7.1L-4.9 -6.7L-5.0 -6.3L-5.5 -5.2L-5.8 -3.5L-6.7 -2.0L-7.8 -1.1L-9.1 -0.9L-10.3 -1.1L-12.7 -2.3L-13.3 -2.4L-13.5 -2.1L-13.3 -1.4L-12.5 -0.6L-10.3 0.2L-7.9 0.6L-6.9 1.3L-6.6 1.9L-6.5 2.7L-7.1 4.7L-7.5 5.2L-7.9 5.4L-10.5 5.9L-11.5 5.9L-12.9 5.4L-13.6 5.5L-13.3 6.1L-12.2 7.1L-10.5 8.6L-9.7 8.9L-3.7 8.8L-3.1 8.6L-0.7 6.3L-0.1 6.1L0.5 6.4L2.5 8.4L3.3 8.8L8.9 8.9L9.9 8.6L12.6 6.3L13.1 5.5L12.7 5.3L10.3 5.9L7.1 5.3L6.6 4.9L6.3 4.3L5.9 2.9L5.9 1.9L6.3 1.3L7.3 0.7L9.5 0.3L12.1 -0.7L12.7 -1.3L13.0 -2.3L12.7 -2.6L12.1 -2.4L9.7 -1.1L8.7 -0.9L7.3 -1.1L6.1 -2.0L5.3 -3.5L4.3 -6.7L4.6 -7.1L5.7 -7.7L7.3 -8.1L8.3 -8.7L8.8 -9.3L9.0 -10.1L8.5 -10.2L6.5 -9.5L5.1 -9.6L3.9 -10.3L2.7 -11.5L1.1 -12.2L0.7 -12.7L0.7 -13.2L1.0 -13.5L1.9 -13.9L2.1 -14.5L0.7 -15.5L0.1 -16.6ZM-0.7 -7.9L0.5 -7.9L1.5 -7.6L2.2 -7.3L2.5 -6.9L2.4 -6.5L0.3 -4.5L-0.1 -4.3L-0.7 -4.5L-3.0 -6.7L-3.0 -7.1L-2.7 -7.4ZM-2.0 -0.9L-0.5 -1.1L0.9 -1.0L3.7 -0.6L4.3 -0.2L4.5 0.1L4.3 0.5L1.0 2.9L-0.1 3.5L-0.7 3.4L-4.8 0.5L-4.9 -0.1L-4.5 -0.5ZM-0.7 10.1L-3.1 11.4L-3.4 12.1L-1.9 14.3L-0.7 17.1L-0.3 17.4L-0.1 17.3L0.3 16.8L1.2 14.5L1.9 13.4L2.7 12.5L2.9 11.9L2.5 11.4L1.1 10.5L0.1 10.1Z'];   // the game's own type marks, traced
 const emblem = g => `<svg viewBox="-23 -23 46 46" aria-hidden="true"><circle r="22" fill="none" stroke="#a4a7bb" stroke-width="1.6"/><g fill="#494f6d">${g}</g></svg>`;
@@ -309,15 +346,15 @@ const badge = i => emblem(`<path d="${ICON[i]}" fill-rule="evenodd" transform="s
 // ---------- The form
 const field = (id, label, v, extra = '') => `<input type="number" inputmode="numeric" autocomplete="off" min="0" id="${id}" name="${id}" value="${v}" ${label ? `aria-label="${label}"` : ''} ${extra}>`;
 const usage = id => `<span class="use" id="use-${id}"><i><u style="--h:var(--${id[0]});transform:scaleX(0)"></u></i><span>&nbsp;</span></span>`;
-$('modes').innerHTML = [['48', '4阶'], ['73', '6阶'], ['108', '8阶'], ['175', '10阶', '只点第一页'], ['mix', '10阶', '点两页，最省']].map(([v, t, s]) => `<label><input type="radio" name="mode" id="mode-${v}" value="${v}"${v === 'mix' ? ' checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('');
-$('types').innerHTML = TYPES.map((t, i) => `<div class="count set"><div>${badge(i)}<h3 translate="no">${t}${i === 2 ? '<small>含防御</small>' : ''}</h3></div>${[['n', '武魂个数', START[i][2], 8]].map(([f, l, v, max]) =>
-  `<div class="step"><button type="button" data-for="t${i}-${f}" data-by="-1" aria-label="减少${t}武魂">−</button>${field(`t${i}-${f}`, `${t} ${l}`, v, `max="${max}"`)}<button type="button" data-for="t${i}-${f}" data-by="1" aria-label="增加${t}武魂">+</button></div>`).join('')}</div>`).join('');
+$('modes').innerHTML = [['48', '4階'], ['73', '6階'], ['108', '8階'], ['175', '10階', '只點第一頁'], ['mix', '10階', '點兩頁，最省']].map(([v, t, s]) => `<label><input type="radio" name="mode" id="mode-${v}" value="${v}"${v === 'mix' ? ' checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('');
+$('types').innerHTML = TYPES.map((t, i) => `<div class="count set"><div>${badge(i)}<h3 translate="no">${t}${i === 2 ? '<small>含防禦</small>' : ''}</h3></div>${[['n', '武魂個數', START[i][2], 8]].map(([f, l, v, max]) =>
+  `<div class="step"><button type="button" data-for="t${i}-${f}" data-by="-1" aria-label="減少${t}武魂">−</button>${field(`t${i}-${f}`, `${t} ${l}`, v, `max="${max}"`)}<button type="button" data-for="t${i}-${f}" data-by="1" aria-label="增加${t}武魂">+</button></div>`).join('')}</div>`).join('');
 const card = (cls, pic, name, cells, id = '') => `<div class="type ${cls}"${id && ` id="${id}"`} role="group" aria-label="${name}"><header>${pic}<h3 translate="no">${name}</h3></header>${cells}</div>`;
 const cell = (id, h, k, v, cls = '') => `<div${cls && ` class="${cls}"`}><label class="fld" for="${id}" translate="no" style="--g:var(--${h})">${art('p-' + k, 60)}<span><b>${HERB[h]}</b><span class="full">${FULL[k]}</span></span></label>${field(id, '', v)}${usage(k)}</div>`;
 $('herbs').innerHTML = card('all', emblem([0, 60, 120, 180, 240, 300].map(a => `<path d="M0-3.4C4.6-7 4.6-12 0-16.4C-4.6-12-4.6-7 0-3.4Z" transform="rotate(${a})"/>`).join('')), '通用草', [['x', 8], ['y', 69], ['w', 23]].map(([h, v]) => cell('own-' + h, h, h, v, h === 'w' ? 'only' : '')).join(''))
   + TYPES.map((t, i) => card('t' + i, badge(i), t, ['c', 'd'].map((h, k) => cell(`t${i}-${h}`, h, h + i, START[i][k])).join(''), 'type-' + i)).join('')
-  + card('own', emblem('<path d="M-12.5-1H-1.8V12.5H-12.5ZM1.8-1H12.5V12.5H1.8ZM-14.5-8H-1.8V-3.4H-14.5ZM1.8-8H14.5V-3.4H1.8ZM0-9.4C-3-17-12-16.6-9.6-11.6C-8.4-9.4-3-9.4 0-9.4C3-9.4 8.4-9.4 9.6-11.6C12-16.6 3-17 0-9.4Z"/>'), '自选', ['c', 'd'].map(h => `<div><label class="fld" for="box-${h}" translate="no" style="--g:transparent"><span class="four">${TYPES.map((_, i) => art(`p-${h}${i}`, 40)).join('')}</span><b>${HERB[h]}自选</b></label>${field('box-' + h, '', { c: 15, d: 9 }[h])}</div>`).join(''));
-const RANKS = ['', '1，最先缺', '2', '3', '4', '5，尽量保住', '完全不能缺'];
+  + card('own', emblem('<path d="M-12.5-1H-1.8V12.5H-12.5ZM1.8-1H12.5V12.5H1.8ZM-14.5-8H-1.8V-3.4H-14.5ZM1.8-8H14.5V-3.4H1.8ZM0-9.4C-3-17-12-16.6-9.6-11.6C-8.4-9.4-3-9.4 0-9.4C3-9.4 8.4-9.4 9.6-11.6C12-16.6 3-17 0-9.4Z"/>'), '自選', ['c', 'd'].map(h => `<div><label class="fld" for="box-${h}" translate="no" style="--g:transparent"><span class="four">${TYPES.map((_, i) => art(`p-${h}${i}`, 40)).join('')}</span><b>${HERB[h]}自選</b></label>${field('box-' + h, '', { c: 15, d: 9 }[h])}</div>`).join(''));
+const RANKS = ['', '1，最先缺', '2', '3', '4', '5，儘量保住', '完全不能缺'];
 $('pri').innerHTML = Object.keys(RANK).map(h => `<div class="rank"><label for="rank-${h}">${HERB[h]}</label><input type="range" min="1" max="6" step="1" id="rank-${h}" name="rank-${h}" value="${RANK[h]}"><output for="rank-${h}" id="say-${h}"></output></div>`).join('');
 const fields = [...form.querySelectorAll('input')], key = e => e.type === 'radio' ? e.name : e.id;
 const get = () => Object.fromEntries(fields.filter(e => e.type !== 'radio' || e.checked).map(e => [key(e), e.value]));
@@ -335,8 +372,8 @@ function readJob() {
     second: count.map(n => mode !== 'mix' || n === 1 ? 0 : null),
     box: { c: num('box-c', 0, 9999), d: num('box-d', 0, 9999) }, rank: by(h => num('rank-' + h, 1, 6)) };
 }
-const level = n => SIDE.indexOf(n) + '级';                                   // 大草 used on one side to its level: 18 is 10级
-// Where the 小草 go on the first page. Beside 大草: two slots in a row, 1级 2级 3级 cost 1, 3, 5 in total, and 2级 gives an extra point.
+const level = n => SIDE.indexOf(n) + '級';                                   // 大草 used on one side to its level: 18 is 10級
+// Where the 小草 go on the first page. Beside 大草: two slots in a row, 1級 2級 3級 cost 1, 3, 5 in total, and 2級 gives an extra point.
 // The two 小草 branches: a 5/5 slot (1 each), then a 2/2 slot (2, then 3), and 2/2 gives an extra point. As [小草, points, level of each slot].
 const NEXT = [[0, 0], [1, 1, 1], [2, 2, 1, 1], [3, 4, 2], [4, 5, 2, 1], [6, 8, 2, 2], [5, 6, 3], [8, 10, 3, 2], [10, 12, 3, 3]];
 const BRANCH = [[0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 4, 1], [7, 7, 5, 1], [10, 11, 5, 2]];
@@ -368,10 +405,10 @@ function say(cls, v, w, to) { $('out').className = cls; $('verdict').replaceChil
 // The bar at the bottom: the first line in large type, the second (or what follows the comma) below it. It lights up once when the result changes.
 const MARK = { ok: 'M12 20.8l5.6 5.6L28.4 14.6', warn: 'M12 20.8l5.6 5.6L28.4 14.6', bad: 'M20 10.8v11.4M20 28.6v.1', busy: '', none: 'M15 16.2a5 5 0 1 1 7.3 4.5c-1.6.9-2.3 1.8-2.3 3.4M20 29.4v.1' };
 function bell(cls, v, none, to) {
-  const e = $('peek'), [a, b = ''] = v.split(v.includes('\n') ? '\n' : '，'), flip = a.endsWith('的话'), news = e.dataset.v !== v;   // “…完全不能缺的话，做不到”: the outcome goes first
+  const e = $('peek'), [a, b = ''] = v.split(v.includes('\n') ? '\n' : '，'), flip = a.endsWith('的話'), news = e.dataset.v !== v;   // “…完全不能缺的話，做不到”: the outcome goes first
   e.dataset.v = v; e.classList.remove('ok', 'warn', 'bad', 'busy', 'none'); if (none) e.classList.add('none'); else if (cls) e.classList.add(cls);
   e.querySelector('b').textContent = flip ? b : a; e.querySelector('small').textContent = flip ? a : b; e.querySelector('.mk path').setAttribute('d', MARK[none ? 'none' : cls || 'none']);
-  e.querySelector('em span').textContent = none ? '去填写' : '查看' + (to || '方案'); e.href = none ? none === true ? '#who' : none : to || job?.total ? '#out' : '#boards';
+  e.querySelector('em span').textContent = none ? '去填寫' : '查看' + (to || '方案'); e.href = none ? none === true ? '#who' : none : to || job?.total ? '#out' : '#boards';
   if (news && cls !== 'busy') { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); }
 }
 function show(job, r, alt) {
@@ -381,34 +418,34 @@ function show(job, r, alt) {
   if (mix) rows.push(['望穿', r.used.w, job.own.w]);
   TYPES.forEach((t, i) => { if (job.count[i]) rows.push([t + '大草', r.used.types[i].c, job.own.types[i].c], [t + '小草', r.used.types[i].d, job.own.types[i].d]); });
   const lack = rows.filter(a => a[1] > a[2]), miss = lack.filter(a => /相思|幽香|望穿/.test(a[0])).map(a => `${a[1] - a[2]} 株${a[0]}`);
-  // 大草 and 小草 can come from 自选, shared by all types.
+  // 大草 and 小草 can come from 自選, shared by all types.
   const short = TYPES.map((t, i) => ({ t, c: Math.max(0, r.used.types[i].c - job.own.types[i].c), d: Math.max(0, r.used.types[i].d - job.own.types[i].d) })), sum = h => short.reduce((s, e) => s + e[h], 0);
   const need = { c: sum('c'), d: sum('d') }, more = { c: Math.max(0, need.c - job.box.c), d: Math.max(0, need.d - job.box.d) };
   const opens = need.c + need.d, lacks = more.c + more.d, and = l => l.length > 1 ? l.slice(0, -1).join('、') + (/^\d/.test(l[l.length - 1]) ? '和 ' : '和') + l[l.length - 1] : l.join(''), bad = miss.length || lacks;
   const blocked = Object.keys(RANK).filter(h => job.rank[h] > 5 && (h in more ? more[h] : r.used[h] > job.own[h])).length, kept = Object.keys(RANK).filter(h => job.rank[h] > 5 && (mix || h !== 'w')).map(h => HERB[h]);
-  const n = job.count.reduce((a, b) => a + b, 0), split = job.total ? `搭配：${TYPES.map((t, i) => job.count[i] && `${t} ${job.count[i]} 个`).filter(Boolean).join('、')}。` : ''; show.split = split;
-  const goal = `\n${n}\u00a0个武魂 ${{ 48: 4, 73: 6, 108: 8 }[job.mode] || 10}阶`, gone = ['x', 'y', 'w'].reduce((t, h) => t + Math.max(0, r.used[h] - job.own[h]), 0);
-  const over = alt ? due(r) - (show.base = due(best1)) : 0, best = alt && show.tip ? `${over > 0 ? `比推荐多 ${over} 个，` : opens ? '自选和推荐一样多，' : '比推荐'}${show.tip}。` : alt ? (!lack.length || miss.length || over < 0 ? '' : over ? `比推荐多 ${over} 个。` : '和推荐一样多。') : evens.length ? '还在找更均衡的搭配…' : r.early ? '还在找更省的方案…' : !r.exact ? '时间有限，还没能确认是不是最省。' : !lack.length ? '' : !miss.length && job.rank.c === job.rank.d && !(lacks && job.box.c + job.box.d) ? '最少也要这么多。' : '按你的缺额顺序，这是最好的方案。';
-  say(bad ? 'bad' : opens ? 'warn' : 'ok', !lack.length ? '仙草充足' + goal : r.early && (!r.none || blocked) ? '还没找到合适的方案' : blocked ? (r.exact ? `${and(kept)}完全不能缺的话，做不到` : `${and(kept)}完全不能缺的话，没找到方案`) : miss.length ? `仙草不足，差 ${miss.length > 1 ? gone + ' 株' : miss[0]}${goal}` : lacks ? `自选不足，差 ${lacks} 个${goal}` : `需开自选 ${opens} 个${goal}`,
-    (job.total > 1 ? '' : split) + (!lack.length ? (alt || evens.length ? '' : r.early || !r.exact ? '这个方案可行。' : '不用开自选。')
-    : miss.length ? (miss.length > 1 ? `最接近的方案还缺 ${and(miss)}，这些没有自选可换。` : `这是最接近的方案，${miss[0].split(' 株')[1]}没有自选可换。`) : '') + best, !lack.length ? '' : opens ? '自选' : '缺额');
-  const ask = h => { const own = job.box[h], left = own - need[h]; return `<section class="ask ${h}"><h3>${HERB[h]}自选</h3><p class="${more[h] ? 'gap' : ''}">${more[h] ? '还差' : '开'} <b>${more[h] || need[h]}</b></p>
-    <ul>${short.map((e, i) => e[h] ? `<li>${art('p-' + h + i, 40)}<span><b>${e.t} ${e[h]}</b>${FULL[h + i]}</span></li>` : '').join('')}</ul>${!own ? '' : more[h] ? `<div class="bar" style="--w:${(100 * own / need[h]).toFixed(1)}%"></div><div class="ends"><span>你有 ${own}</span><span>一共要 ${need[h]}</span></div>` : `<div class="ends"><span>你有 ${own}，${left ? `开完剩 ${left}` : '刚好用完'}</span></div>`}</section>`; };
+  const n = job.count.reduce((a, b) => a + b, 0), split = job.total ? `搭配：${TYPES.map((t, i) => job.count[i] && `${t} ${job.count[i]} 個`).filter(Boolean).join('、')}。` : ''; show.split = split;
+  const goal = `\n${n}\u00a0個武魂 ${{ 48: 4, 73: 6, 108: 8 }[job.mode] || 10}階`, gone = ['x', 'y', 'w'].reduce((t, h) => t + Math.max(0, r.used[h] - job.own[h]), 0);
+  const over = alt ? due(r) - (show.base = due(best1)) : 0, best = alt && show.tip ? `${over > 0 ? `比推薦多 ${over} 個，` : opens ? '自選和推薦一樣多，' : '比推薦'}${show.tip}。` : alt ? (!lack.length || miss.length || over < 0 ? '' : over ? `比推薦多 ${over} 個。` : '和推薦一樣多。') : evens.length ? '還在找更均衡的搭配…' : r.early ? '還在找更省的方案…' : !r.exact ? '時間有限，還沒能確認是不是最省。' : !lack.length ? '' : !miss.length && job.rank.c === job.rank.d && !(lacks && job.box.c + job.box.d) ? '最少也要這麼多。' : '按你的缺額順序，這是最好的方案。';
+  say(bad ? 'bad' : opens ? 'warn' : 'ok', !lack.length ? '仙草充足' + goal : r.early && (!r.none || blocked) ? '還沒找到合適的方案' : blocked ? (r.exact ? `${and(kept)}完全不能缺的話，做不到` : `${and(kept)}完全不能缺的話，沒找到方案`) : miss.length ? `仙草不足，差 ${miss.length > 1 ? gone + ' 株' : miss[0]}${goal}` : lacks ? `自選不足，差 ${lacks} 個${goal}` : `需開自選 ${opens} 個${goal}`,
+    (job.total > 1 ? '' : split) + (!lack.length ? (alt || evens.length ? '' : r.early || !r.exact ? '這個方案可行。' : '不用開自選。')
+    : miss.length ? (miss.length > 1 ? `最接近的方案還缺 ${and(miss)}，這些沒有自選可換。` : `這是最接近的方案，${miss[0].split(' 株')[1]}沒有自選可換。`) : '') + best, !lack.length ? '' : opens ? '自選' : '缺額');
+  const ask = h => { const own = job.box[h], left = own - need[h]; return `<section class="ask ${h}"><h3>${HERB[h]}自選</h3><p class="${more[h] ? 'gap' : ''}">${more[h] ? '還差' : '開'} <b>${more[h] || need[h]}</b></p>
+    <ul>${short.map((e, i) => e[h] ? `<li>${art('p-' + h + i, 40)}<span><b>${e.t} ${e[h]}</b>${FULL[h + i]}</span></li>` : '').join('')}</ul>${!own ? '' : more[h] ? `<div class="bar" style="--w:${(100 * own / need[h]).toFixed(1)}%"></div><div class="ends"><span>你有 ${own}</span><span>一共要 ${need[h]}</span></div>` : `<div class="ends"><span>你有 ${own}，${left ? `開完剩 ${left}` : '剛好用完'}</span></div>`}</section>`; };
   $('open').innerHTML = opens ? ['c', 'd'].filter(h => need[h]).map(ask).join('') : '';
   for (const h of 'xyw') use(h, r.used[h], job.own[h], true);
   TYPES.forEach((_, i) => { $('type-' + i).classList.toggle('off', !job.count[i]); for (const h of 'cd') use(h + i, r.used.types[i][h], job.own.types[i][h], more[h], !job.count[i]); });
   // One board per different build.
   const totals = p => ['x', 'y', 'w', 'c', 'd'].filter(h => p[h]), list = p => totals(p).map(h => `${HERB[h]} ${p[h]}`).join('、'), mats = (p, i) => `<ul class="mats t${i}" translate="no">${totals(p).map(h => { const k = 'cd'.includes(h) ? h + i : h; return `<li style="--h:var(--${h})"><i>${art(k, 80)}</i><span><b>${HERB[h]} ${p[h]}</b><span class="full">${FULL[k]}</span></span></li>`; }).join('')}</ul>`;
-  const stage = b => mix ? ['10阶', '9+1阶', '8+2阶'][b.level] : { 48: '4阶', 73: '6阶', 108: '8阶', 175: '10阶' }[job.mode]; let nth = 0;
+  const stage = b => mix ? ['10階', '9+1階', '8+2階'][b.level] : { 48: '4階', 73: '6階', 108: '8階', 175: '10階' }[job.mode]; let nth = 0;
   const html = r.plan.flatMap((p, i) => [...new Set(p)].map(b => { const k = p.filter(o => o === b).length, title = `${TYPES[i]}${k > 1 ? ` × ${k}` : ''}`, o = words(b.one);
     const mark = () => { const m = mini(i); spots = []; return m; }; spots = [];
-    const one = board(b.one, `${title}，第一页：${o}`, i), pic = mark(), sure = b.two && place2(b.two), two = b.two && second(i, b.two, sure), id = `build-${++nth}`, step = 10 - b.level + '阶';
-    const tab = (n, pic, step) => `<button type="button" role="tab" id="${id}-tab${n}" aria-controls="${id}-page${n}" aria-selected="${!n}" tabindex="${-n}">${n ? mark() : pic}<span>${n ? '第二页' : '第一页'}<small>${step}</small></span></button>`;
+    const one = board(b.one, `${title}，第一頁：${o}`, i), pic = mark(), sure = b.two && place2(b.two), two = b.two && second(i, b.two, sure), id = `build-${++nth}`, step = 10 - b.level + '階';
+    const tab = (n, pic, step) => `<button type="button" role="tab" id="${id}-tab${n}" aria-controls="${id}-page${n}" aria-selected="${!n}" tabindex="${-n}">${n ? mark() : pic}<span>${n ? '第二頁' : '第一頁'}<small>${step}</small></span></button>`;
     const page = (n, svg, herbs) => `<section class="pg" role="tabpanel" id="${id}-page${n}" aria-labelledby="${id}-tab${n}"${n ? ' aria-hidden="true"' : ''}>${svg}${herbs}</section>`;
-    return `<article class="build"><header>${badge(i)}<h3 translate="no">${title}</h3><b>${stage(b)}</b></header>${!mix ? `<div class="pg">${one}${mats(b.one, i)}</div>` : !b.two ? `<p class="lone">${pic}<span>只点第一页<small>${step}</small></span></p><div class="pg">${one}${mats(b.one, i)}</div>`
-      : `<div class="tabs" role="tablist" aria-label="这个武魂的两页">${tab(0, pic, step)}${tab(1, '', `+${b.level}阶`)}</div><div class="pages" tabindex="-1"><div class="stay">${page(0, one, mats(b.one, i))}${page(1, two, mats(b.two, i) + (sure ? '' : '<p>这一页只知道总数。有颜色的花表示会用到哪种仙草，不代表具体等级。</p>'))}</div><i></i><i></i></div>`}</article>`; })).join('');
-  const ask1 = h => { const l = short.filter(e => e[h]); return need[h] ? `${more[h] && !job.box[h] ? '还差' : '要开'}${HERB[h]}自选：${need[h]}（${l.map(e => l.length > 1 ? `${e.t} ${e[h]}` : e.t).join('，')}）${more[h] && job.box[h] ? `，还差 ${more[h]}` : ''}` : ''; };
-  copyText = sheet(r.plan, stage, [miss.length ? `还缺：${miss.join('，')}` : '', ...(opens ? [ask1('c'), ask1('d')] : miss.length ? [] : ['自选：不用开'])].filter(Boolean));
+    return `<article class="build"><header>${badge(i)}<h3 translate="no">${title}</h3><b>${stage(b)}</b></header>${!mix ? `<div class="pg">${one}${mats(b.one, i)}</div>` : !b.two ? `<p class="lone">${pic}<span>只點第一頁<small>${step}</small></span></p><div class="pg">${one}${mats(b.one, i)}</div>`
+      : `<div class="tabs" role="tablist" aria-label="這個武魂的兩頁">${tab(0, pic, step)}${tab(1, '', `+${b.level}階`)}</div><div class="pages" tabindex="-1"><div class="stay">${page(0, one, mats(b.one, i))}${page(1, two, mats(b.two, i) + (sure ? '' : '<p>這一頁只知道總數。有顏色的花表示會用到哪種仙草，不代表具體等級。</p>'))}</div><i></i><i></i></div>`}</article>`; })).join('');
+  const ask1 = h => { const l = short.filter(e => e[h]); return need[h] ? `${more[h] && !job.box[h] ? '還差' : '要開'}${HERB[h]}自選：${need[h]}（${l.map(e => l.length > 1 ? `${e.t} ${e[h]}` : e.t).join('，')}）${more[h] && job.box[h] ? `，還差 ${more[h]}` : ''}` : ''; };
+  copyText = sheet(r.plan, stage, [miss.length ? `還缺：${miss.join('，')}` : '', ...(opens ? [ask1('c'), ask1('d')] : miss.length ? [] : ['自選：不用開'])].filter(Boolean));
   $('after').hidden = $('boards').hidden = false;
   if (html !== show.last) { $('plan').innerHTML = show.last = html; $('plan').querySelectorAll('.pg:not([aria-hidden]) .plate').forEach(e => see.observe(e)); }
 }
@@ -426,11 +463,11 @@ const see = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting)
 // A board in words, for screen readers and the copy button.
 function words(b) {
   const w = place(b), y = [Math.ceil(b.y / 2), b.y >> 1], out = [];
-  if (b.x) out.push(`相思 ${b.x}级` + (w.near[0] ? ` + 小草 ${w.near[0]}` : ''));
+  if (b.x) out.push(`相思 ${b.x}級` + (w.near[0] ? ` + 小草 ${w.near[0]}` : ''));
   ['右', '左'].forEach((s, i) => {
-    if (b.sides[i]) out.push(`${s}大草 ${level(b.sides[i])}` + (w.c[i][0] ? ` + 小草 ${w.c[i].slice(2).map(v => v + '级').join(' → ')}` : ''));
-    if (y[i]) out.push(`${s}幽香 ${y[i]}级` + (w.near[i + 1] ? ` + 小草 ${w.near[i + 1]}` : ''));
-    if (w.d[i][0]) out.push(`${s}小草 ${w.d[i].slice(2).map(v => v + '级').join(' → ')}`);
+    if (b.sides[i]) out.push(`${s}大草 ${level(b.sides[i])}` + (w.c[i][0] ? ` + 小草 ${w.c[i].slice(2).map(v => v + '級').join(' → ')}` : ''));
+    if (y[i]) out.push(`${s}幽香 ${y[i]}級` + (w.near[i + 1] ? ` + 小草 ${w.near[i + 1]}` : ''));
+    if (w.d[i][0]) out.push(`${s}小草 ${w.d[i].slice(2).map(v => v + '級').join(' → ')}`);
   });
   return out.join('，');
 }
@@ -440,28 +477,28 @@ const lines = l => l.filter(([, v]) => v).map(([k, v]) => `　${k}：${v}`).join
 function sheet1(b) {
   const w = place(b), y = [Math.ceil(b.y / 2), b.y >> 1], c = b.sides.map(v => SIDE.indexOf(v)), top = fill(w.near[0], [0, 2, 3][b.x]), own = y.map((v, i) => fill(w.near[i + 1], [0, 2, 4, 5][v]));
   return lines([['相思', b.x], ['└ 小草', [top[0] && `上 ${top[0]}`, both(top[2], top[1])].filter(Boolean).join('，')], ['大草', both(c[1], c[0])], ['└ 小草', both(w.c[1].slice(2), w.c[0].slice(2))],
-    ['幽香', both(y[1], y[0])], ['└ 小草', both(own[1], own[0])], ['独立小草', both(w.d[1].slice(2), w.d[0].slice(2))]]);
+    ['幽香', both(y[1], y[0])], ['└ 小草', both(own[1], own[0])], ['獨立小草', both(w.d[1].slice(2), w.d[0].slice(2))]]);
 }
 function sheet2(p) {
   const a = place2(p), at = ([r, l]) => both(l, r);
-  return a ? lines([['上方望穿', a.top], ['相思', a.x], ['└ 小草', at(a.arm)], ['└ 幽香', at(a.up)], ['大草', at(a.c)], ['└ 小草', at(a.hand)], ['└ 幽香', at(a.low)], ['独立小草', at([0, 1].map(i => [a.inner[i], a.outer[i]]))], ['下方望穿', a.w], ['└ 小草', at(a.side)]])
+  return a ? lines([['上方望穿', a.top], ['相思', a.x], ['└ 小草', at(a.arm)], ['└ 幽香', at(a.up)], ['大草', at(a.c)], ['└ 小草', at(a.hand)], ['└ 幽香', at(a.low)], ['獨立小草', at([0, 1].map(i => [a.inner[i], a.outer[i]]))], ['下方望穿', a.w], ['└ 小草', at(a.side)]])
     : lines(['x', 'y', 'w', 'c', 'd'].map(h => [HERB[h], p[h] && `共 ${p[h]} 株`]));
 }
 function sheet(plan, stage, note) {
   const mix = job.mode === 'mix', seen = new Map(), types = plan.map((p, i) => {
     const kinds = [...new Set(p)], sign = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
-    return p.length && [`【${TYPES[i]}】${p.length} 个`, ...kinds.map((b, k) => {
-      const n = p.filter(o => o === b).length, no = kinds.length > 1 ? sign[k] : '', head = [no, mix && stage(b), no && n > 1 && `× ${n}`].filter(Boolean).join(' ') + (mix && !b.two ? '，只点第一页' : '');
-      const body = [b.two && '第一页', sheet1(b.one), b.two && '第二页', b.two && sheet2(b.two)].filter(Boolean).join('\n'), was = seen.get(body);
-      if (was) return `${head && head + (head === no ? ' ' : '，')}和${was}一样`;
+    return p.length && [`【${TYPES[i]}】${p.length} 個`, ...kinds.map((b, k) => {
+      const n = p.filter(o => o === b).length, no = kinds.length > 1 ? sign[k] : '', head = [no, mix && stage(b), no && n > 1 && `× ${n}`].filter(Boolean).join(' ') + (mix && !b.two ? '，只點第一頁' : '');
+      const body = [b.two && '第一頁', sheet1(b.one), b.two && '第二頁', b.two && sheet2(b.two)].filter(Boolean).join('\n'), was = seen.get(body);
+      if (was) return `${head && head + (head === no ? ' ' : '，')}和${was}一樣`;
       seen.set(body, TYPES[i] + no); return (head && head + '\n') + body; })].reduce((t, v, k, l) => t + (k < 2 || !v.includes('\n') && !l[k - 1].includes('\n') ? '\n' : '\n\n') + v);
   }).filter(Boolean);
-  return [[`目标：${mix ? '10阶，点两页' : job.mode === '175' ? '10阶，只点第一页' : stage()}`, `武魂：${plan.map((p, i) => p.length && `${TYPES[i]} ${p.length}`).filter(Boolean).join('，')}`, ...note].join('\n'), '数字是要点到的级数\n└ 连在上一行，→ 由近到远', ...types].join('\n\n');
+  return [[`目標：${mix ? '10階，點兩頁' : job.mode === '175' ? '10階，只點第一頁' : stage()}`, `武魂：${plan.map((p, i) => p.length && `${TYPES[i]} ${p.length}`).filter(Boolean).join('，')}`, ...note].join('\n'), '數字是要點到的級數\n└ 連在上一行，→ 由近到遠', ...types].join('\n\n');
 }
 $('copy').addEventListener('click', async () => {
-  let ok = true; const all = `仙草共鸣${$('which').textContent ? '　' + $('which').textContent : '方案'}\n${copyText}`;
+  let ok = true; const all = ZH.say(`仙草共鳴${$('which').textContent ? '　' + $('which').textContent : '方案'}\n${copyText}`);
   try { await navigator.clipboard.writeText(all); } catch { const t = document.createElement('textarea'); t.value = all; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); }
-  $('copy').textContent = ok ? '已复制' : '复制失败'; setTimeout(() => $('copy').textContent = '复制方案', 1800);
+  $('copy').textContent = ok ? '已複製' : '複製失敗'; setTimeout(() => $('copy').textContent = '複製方案', 1800);
 });
 
 // ---------- The opening card's clock ring and type marks
@@ -469,39 +506,41 @@ $('copy').addEventListener('click', async () => {
 const SPIKE = 'M0-533C-14-500-25-460-28-424L-14-428C-10-405-18-385-50-352C-44-328-16-326 0-312C16-326 44-328 50-352C18-385 10-405 14-428L28-424C25-460 14-500 0-533Z', DROP = 'M0-398C-3-378-17-368-17-353C-14-340-4-336 0-331C4-336 14-340 17-353C17-368 3-378 0-398Z';
 const ra = (r, d) => [r * Math.cos(d * Math.PI / 180), r * Math.sin(d * Math.PI / 180)].map(v => v.toFixed(1)).join(' '), arc = (r, a, b) => `M${ra(r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${ra(r, b)}`;
 const RING = `<svg viewBox="-414 -414 828 828" fill="none" stroke="#fff" aria-hidden="true"><circle r="327" stroke-width="20" stroke-opacity=".42"/><circle r="348" stroke-width="5"/>${[0, 90, 180, 270].map(a => `<path d="${arc(374, a + 10, a + 80)}" stroke-width="4" stroke-opacity=".75"/>`).join('')}
-  <g class="spin"><path id="numerals" d="${arc(386, -90, 269.9)}" stroke="none"/><text font-family="Noto Serif SC,serif" font-size="27" fill="#fff" stroke="none" fill-opacity=".85" letter-spacing="15"><textPath href="#numerals" textLength="2400">XII I II III IIII V VI VII VIII IX X XI XII I II III IIII V VI VII VIII IX X XI</textPath></text></g>
+  <g class="spin"><path id="numerals" d="${arc(386, -90, 269.9)}" stroke="none"/><text font-family="Noto Serif TC,Noto Serif SC,serif" font-size="27" fill="#fff" stroke="none" fill-opacity=".85" letter-spacing="15"><textPath href="#numerals" textLength="2400">XII I II III IIII V VI VII VIII IX X XI XII I II III IIII V VI VII VIII IX X XI</textPath></text></g>
   ${[-45, 135].map(a => `<path transform="rotate(${a}) translate(362)" d="M-22 0L0-15L22 0L0 15Z" fill="#fff" stroke="none"/>`).join('')}${[0, 90, 180, 270].map(a => `<g transform="rotate(${a}) translate(0 -316) scale(.44) translate(0 312)"><path d="${SPIKE}" fill="#d6d7df" stroke-width="5"/><path d="${DROP}" fill="#fff" stroke="none"/></g>`).join('')}</svg>`;
 $('ring').insertAdjacentHTML('afterbegin', RING);
 $('marks').innerHTML = ICON.map(d => `<svg viewBox="-22 -22 44 44"><path d="${d}" fill="currentColor" fill-rule="evenodd"/></svg>`).join('');
 $('to-boards').addEventListener('click', e => { if ($('boards').hidden) { e.preventDefault(); $('out').scrollIntoView(); } });
-$('still').addEventListener('click', () => { const on = document.documentElement.classList.toggle('still'); $('still').textContent = on ? '播放动画' : '暂停动画'; });
+const langs = document.querySelectorAll('.lang button'), pressed = () => langs.forEach(b => b.setAttribute('aria-pressed', (b.dataset.to === 's') === ZH.simple()));
+langs.forEach(b => b.addEventListener('click', () => { ZH.set(b.dataset.to === 's'); pressed(); })); pressed();
+$('still').addEventListener('click', () => { const on = document.documentElement.classList.toggle('still'); $('still').textContent = on ? '播放動畫' : '暫停動畫'; });
 if (matchMedia('(prefers-reduced-motion:reduce)').matches) $('still').hidden = true;
 }
 $('out').insertAdjacentHTML('beforeend', `<svg viewBox="-115 -115 230 230" aria-hidden="true" fill="none" stroke="#c9a35c"><circle r="112"/><circle r="104" stroke-width="7" stroke-dasharray="1 9.89"/><circle r="96" stroke-opacity=".4"/><circle r="70" stroke-opacity=".4"/></svg>`);
-$('key').innerHTML = [[flower(0, 0, 40, 10, 8, 'c0', 1), '数字是要点到的级数'], [`<g transform="scale(1.7)">${slot(0, 0, 3, 2)}</g>`, '圆环是小草'], [flower(0, 0, 40, 10, 0, 'c0', 1), '空心的不用点']].map(([s, t]) => `<li><svg class="plate" viewBox="-44 -44 88 88" aria-hidden="true">${s}</svg>${t}</li>`).join('');
+$('key').innerHTML = [[flower(0, 0, 40, 10, 8, 'c0', 1), '數字是要點到的級數'], [`<g transform="scale(1.7)">${slot(0, 0, 3, 2)}</g>`, '圓環是小草'], [flower(0, 0, 40, 10, 0, 'c0', 1), '空心的不用點']].map(([s, t]) => `<li><svg class="plate" viewBox="-44 -44 88 88" aria-hidden="true">${s}</svg>${t}</li>`).join('');
 // On a phone the answer sits below the form, so a small bar keeps it in view.
 const seen = new Set(), bar = new IntersectionObserver(l => { l.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)); $('peek').classList.toggle('on', seen.has('form') && !seen.has('out')); });
 bar.observe(form); bar.observe($('out'));
 
-// ---------- Other plans to choose from. Helpers solve the splits next to the best one, and the best split with 自选 for one type counted three times.
-// From all of those, choose() lists the cheapest plan for each wish: fewer 自选 for a type, more of a type, all types even.
+// ---------- Other plans to choose from. Helpers solve the splits next to the best one, and the best split with 自選 for one type counted three times.
+// From all of those, choose() lists the cheapest plan for each wish: fewer 自選 for a type, more of a type, all types even.
 let best1 = null, want = [], list = [], lean = null, evens = [], looks = [], chosen = '', open1 = false, ready = false, helpers = [], wait = 0;
 const got = new Map(), again = new Set(), dry = new Set(), spot = new Map(), sum = a => a.reduce((s, v) => s + v, 0), splitOf = r => r.plan.map(p => p.length);
-const lackOf = r => r.used.types.map((u, i) => ['c', 'd'].map(h => Math.max(0, u[h] - job.own.types[i][h]))), missOf = r => sum([...'xyw'].map(h => Math.max(0, r.used[h] - job.own[h]) * WORTH[h] * 3 ** Math.min(job.rank[h], 5)));   // herbs without 自选 that are missing, the protected ones counting more
-const byKind = r => [0, 1].map(k => sum(lackOf(r).map(l => l[k])));           // how many 大草自选 and 小草自选 a plan needs
+const lackOf = r => r.used.types.map((u, i) => ['c', 'd'].map(h => Math.max(0, u[h] - job.own.types[i][h]))), missOf = r => sum([...'xyw'].map(h => Math.max(0, r.used[h] - job.own[h]) * WORTH[h] * 3 ** Math.min(job.rank[h], 5)));   // herbs without 自選 that are missing, the protected ones counting more
+const byKind = r => [0, 1].map(k => sum(lackOf(r).map(l => l[k])));           // how many 大草自選 and 小草自選 a plan needs
 const boxes = r => { const [c, d] = byKind(r); return { opens: c + d, lacks: Math.max(0, c - job.box.c) + Math.max(0, d - job.box.d) }; };
-const due = r => boxes(r)[tight() ? 'lacks' : 'opens'];                  // the 自选 a row is about: still missing, or to be opened when there are enough
-const tight = () => boxes(best1).lacks > 0;                                // even the best plan needs more 自选 than there are
+const due = r => boxes(r)[tight() ? 'lacks' : 'opens'];                  // the 自選 a row is about: still missing, or to be opened when there are enough
+const tight = () => boxes(best1).lacks > 0;                                // even the best plan needs more 自選 than there are
 const worth = h => 3 ** (Math.min(job.rank[h], 5) - Math.min(job.rank.c, job.rank.d, 5));
-const pull = (r, t) => sum(lackOf(r)[t].map((n, k) => n * worth('cd'[k])));   // what the 自选 for one type cost
+const pull = (r, t) => sum(lackOf(r)[t].map((n, k) => n * worth('cd'[k])));   // what the 自選 for one type cost
 const price = r => sum(['c', 'd'].map((h, k) => { const n = sum(lackOf(r).map(l => l[k])), over = Math.max(0, n - job.box[h]); return worth(h) * (tight() ? over : n + 20 * over); }));
 const sign = r => `${splitOf(r)}|${lackOf(r).map(sum)}`;                   // what a row shows
 const calmer = (a, b) => (a.high || 0) - (b.high || 0) || a.cost - b.cost;   // lower levels on the second page first; herbs that are there don't have to be saved
 const spare1 = () => Math.max(8, price(best1) * .2);                       // a plan that costs more than this on top is listed behind 再看
-// Of 强攻 and 敏攻, players are usually short of one. There is always a plan with one and with two 武魂 of the one with fewer herbs.
+// Of 強攻 and 敏攻, players are usually short of one. There is always a plan with one and with two 武魂 of the one with fewer herbs.
 const weak = () => { const h = t => job.own.types[t].c + job.own.types[t].d; return h(0) < h(1) ? 0 : 1; };
 const cheapest1 = (plans, test) => plans.filter(test).sort((a, b) => price(a) - price(b))[0];
-// 推荐 opens the fewest 自选, and among the splits that open that few it has the most even one. The first answer (lean) settles how few; then the splits more even than it are tried.
+// 推薦 opens the fewest 自選, and among the splits that open that few it has the most even one. The first answer (lean) settles how few; then the splits more even than it are tried.
 const spread = n => sum(n.map(v => v * v)), owe = r => r.owe ?? r.short ?? 0;
 // A job for exactly these numbers of 武魂.
 const pin = count => ({ count, total: 0, second: count.map(n => job.mode !== 'mix' || n === 1 ? 0 : null), plain: !!(job.box.c + job.box.d) });
@@ -535,12 +574,12 @@ const start = r => { best1 = lean = r; evens = r.early || job.total < 2 ? [] : m
 // Other ways to make the same 武魂 as plan b. Each is a wish that nearby() starts from b for: ok says whether a plan is one, and the lowest f is the best one.
 const SAVE = { x: 300, y: 60, w: 100, c: 60, d: 40 }, spent = r => ({ x: r.used.x, y: r.used.y, w: r.used.w, c: sum(r.used.types.map(u => u.c)), d: sum(r.used.types.map(u => u.d)) });
 const step = h => h === 'x' ? 1 : Math.max(h === 'c' || h === 'd' ? 2 : 1, Math.round(.03 * spent(best1)[h]));   // a smaller difference than this isn't worth a row
-const alike = (a, b) => String(splitOf(a)) === String(splitOf(b)) && sum(lackOf(a).flat().map((v, i) => Math.abs(v - lackOf(b).flat()[i]))) < Math.max(3, .05 * boxes(b).opens);   // the same split, and nearly the same 自选
+const alike = (a, b) => String(splitOf(a)) === String(splitOf(b)) && sum(lackOf(a).flat().map((v, i) => Math.abs(v - lackOf(b).flat()[i]))) < Math.max(3, .05 * boxes(b).opens);   // the same split, and nearly the same 自選
 function ways(b, what, main = b === best1) {
   const l0 = lackOf(b), kind = byKind(b), short = tight(), same = r => String(splitOf(r)) === String(splitOf(b)), most = (main ? 2.5 : 1.5) * sum(kind) + 20, strict = r => ['c', 'd'].every((h, k) => job.rank[h] < 6 || byKind(r)[k] <= Math.max(job.box[h], kind[k]));
   const cost = (f = () => 1, low = short ? .01 : 1) => Object.fromEntries(['c', 'd'].map((h, k) => [h, TYPES.map((_, t) => worth(h) * (low + f(k, t) - 1))])), over = n => ({ c: n * worth('c'), d: n * worth('d') }), plain = over(short ? 1 : 20), out = [];
   if (what === 'type') TYPES.forEach((_, t) => { if (pull(b, t)) out.push({ id: 'less' + t, aim: { ...cost((k, u) => u === t ? 3 : 1), over: plain } }, { id: 'bar' + t, aim: { ...cost((k, u) => u === t ? 1000 : 1), over: plain } }); });
-  // The other kind of 自选, however many are owned: first a fair exchange, for all types and for each, then as few of this kind as can be.
+  // The other kind of 自選, however many are owned: first a fair exchange, for all types and for each, then as few of this kind as can be.
   if (what === 'swap') kind.forEach((v, k) => {
     const ts = [0, 1, 2, 3].filter(t => l0[t][k]);
     if (v) for (const [by, t] of [[4], ...(main || ts.length < 2 ? [[40]] : []), ...(main && ts.length > 1 ? ts.map(t => [4, t]) : [])]) {
@@ -548,11 +587,11 @@ function ways(b, what, main = b === best1) {
       out.push({ id: `swap${k}${by}${t === undefined ? '' : 't' + t}`, aim: { ...w, over: over(0) }, f, ok: r => same(r) && strict(r) && (t === undefined ? byKind(r)[k] < v : lackOf(r)[t][k] < l0[t][k]) && sum(byKind(r)) <= most && f(r) < f(b) });
     }
   });
-  // Halfway to those: some of the other kind of 自选.
+  // Halfway to those: some of the other kind of 自選.
   if (what === 'part') {
     kind.forEach((v, k) => { for (const q of [.5, .25, .75]) { const n = Math.floor(v * q), h = 'cd'[k]; if (v) out.push({ id: `part${k}${q}`, aim: { ...cost(() => 1, 1), over: { c: 0, d: 0, [h]: 1000 }, box: { c: 9999, d: 9999, [h]: n } }, f: r => sum(byKind(r).map((m, j) => m * worth('cd'[j]))), ok: r => same(r) && strict(r) && byKind(r)[k] <= n && sum(byKind(r)) <= most }); } });
   }
-  // A few more 自选 than b, to save a herb that has no 自选.
+  // A few more 自選 than b, to save a herb that has no 自選.
   if (what === 'extra') Object.entries({ x: 20, y: 5, w: 12 }).forEach(([h, n]) => {
     const use = { [h]: n * 1e5 }, f = r => price(r) + n * spent(r)[h]; if (h !== 'w' || job.mode === 'mix') out.push({ id: 'save' + h + '+', lead: h, aim: { ...cost(), over: over(short ? 1 : 2), use }, f, ok: r => same(r) && strict(r) && sum(byKind(r)) <= most && spent(r)[h] <= spent(b)[h] - step(h) });
   });
@@ -595,10 +634,10 @@ const left = () => {
   if (evens.length) { if (looks.length && !evens.cut) return looks.filter(t => !got.has(t.id)); const t = evens.filter(t => !got.has(t.id)); return t.filter(e => e.k === t[0].k || t.length < 40); }
   const todo = want.filter(t => !got.has(t.id)); return [...todo.filter(t => !again.has(t.id)), ...todo.filter(t => again.has(t.id))];
 };
-// The switch 隐藏自选不足方案: leaves out plans that need more 自选 than there are, and choose() looks for others in their place. Off while even the best plan needs more.
+// The switch 隱藏自選不足方案: leaves out plans that need more 自選 than there are, and choose() looks for others in their place. Off while even the best plan needs more.
 const HIDE = 'herb-planner-hide-2', beyond = r => boxes(r).lacks > 0; let hideOn = true; try { hideOn = localStorage.getItem(HIDE) !== '0'; } catch {}   // on until it is switched off
 const hiding = () => hideOn && !tight();
-const NAME = i => `方案${i + 1}${i ? '' : '（推荐）'}`, FIRST = 5;               // rows are named by their place; FIRST: how many show at once
+const NAME = i => `方案${i + 1}${i ? '' : '（推薦）'}`, FIRST = 5;               // rows are named by their place; FIRST: how many show at once
 // The rows to show, or (ask) what still has to be looked for to fill them.
 function choose(ask) {
   const n = splitOf(best1), all = job.total, plans = pool().filter(r => !hiding() || !beyond(r)), rows = [], seen = new Set([sign(best1)]), even = all >> 2;
@@ -607,13 +646,13 @@ function choose(ask) {
   const tasks = [], known = () => tasks.every(t => got.has(t.id)), go = (b, what, at = '') => ways(b, what).forEach(p => { tasks.push(p.task); if (p.ok) pick(p.id + at, p.ok, p.f, !!p.lead, p.lead && (r => tipOf(r, p.lead))); });
   const has = test => rows.some(({ r }) => test(r)), t0 = weak();
   if (all) [1, 2].forEach(k => { if (n[t0] !== k) pick('few' + k, r => splitOf(r)[t0] === k); });                      // 1 and 2 of the short type
-  TYPES.forEach((_, t) => { const f = r => price(r) + 2 * pull(r, t); if (pull(best1, t)) pick('less' + t, r => pull(r, t) < pull(best1, t) && f(r) < f(best1), f); });   // opens fewer 自选 for this type
+  TYPES.forEach((_, t) => { const f = r => price(r) + 2 * pull(r, t); if (pull(best1, t)) pick('less' + t, r => pull(r, t) < pull(best1, t) && f(r) < f(best1), f); });   // opens fewer 自選 for this type
   if (all) TYPES.forEach((_, t) => { const c = Math.min(...plans.filter(r => splitOf(r)[t] > n[t]).map(price)); if (!has(r => splitOf(r)[t] > n[t] && price(r) <= c)) pick('more' + t, r => splitOf(r)[t] > n[t]); });   // more of this type
   if (all > 3 && Math.min(...n) < even && !has(r => Math.min(...splitOf(r)) >= even)) pick('even', r => Math.min(...splitOf(r)) >= even);
   TYPES.forEach((_, t) => { if (pull(best1, t) && !has(r => !pull(r, t))) pick('bar' + t, r => !pull(r, t) && sum(byKind(r)) <= 2 * sum(byKind(best1)) + 20); });   // opens none for this type
   tasks.push(...ways(best1, 'type').map(p => p.task));
   const bases = rows.filter(p => /^(few|even|more)/.test(p.id) && boxes(p.r).opens).slice(0, FIRST - 1);
-  go(best1, 'swap'); bases.forEach(({ r }) => go(r, 'swap', '@' + splitOf(r)));                                         // the other kind of 自选
+  go(best1, 'swap'); bases.forEach(({ r }) => go(r, 'swap', '@' + splitOf(r)));                                         // the other kind of 自選
   // Still too few: other splits, one 武魂 moved from one type to another.
   if (all && known() && rows.length < FIRST - 1) {
     for (let u = 0; u < 4; u++) for (let v = 0; v < 4; v++) if (u !== v && n[u]) { const c = [...n]; c[u]--; c[v]++; const id = JSON.stringify([c, null, 'next']); if (!(hiding() ? plans : [...got.values()]).some(r => r.plan && String(splitOf(r)) === String(c)) && !got.has(id)) tasks.push({ id, lap: 3, job: { ...job, count: c, plain: !tight() && !!(job.box.c + job.box.d), lacks: best1.none, least: 0 } }); else if (got.has(id)) tasks.push({ id }); }
@@ -630,7 +669,7 @@ function choose(ask) {
   return [{ id: '', r: best1 }, ...rows].map((p, i) => ({ ...p, label: NAME(i) }));
 }
 function offer() {
-  if (evens.length) return;                                               // 推荐 isn't settled yet
+  if (evens.length) return;                                               // 推薦 isn't settled yet
   const e = $('plans'), todo = left(), now = () => list.findIndex(p => p.id === chosen), was = chosen, old = list[now()];
   ready ||= !todo.some(t => t.lap === 1 && !again.has(t.id));             // rows appear once there is one plan for each wish, and are improved from there
   if (!todo.length && !chosen) spot.clear();                             // all done and nothing picked: sort by the final prices
@@ -640,11 +679,11 @@ function offer() {
   const sw = hiding() || !tight() && list.some(p => beyond(p.r)); e.hidden = list.length < 2 && !todo.length && !(sw && pool().some(beyond)); e.classList.remove('old');
   if (e.hidden && job.total > 1 && !$('why').textContent.startsWith('搭配')) $('why').prepend(show.split);   // no table to read the split from
   const short = tight(), any = list.some(p => boxes(p.r).opens);
-  const few = open1 ? list : list.filter((p, k) => !p.more || k === now()), word = short ? '还差' : '共开'; e.classList.toggle('free', !any);   // enough herbs: every plan can be made, so there is no 自选 to count
+  const few = open1 ? list : list.filter((p, k) => !p.more || k === now()), word = short ? '還差' : '共開'; e.classList.toggle('free', !any);   // enough herbs: every plan can be made, so there is no 自選 to count
   $('which').textContent = list.length > 1 ? list[now()].label : '';
-  const html = `<div class="top"><h3>选择方案</h3>${sw ? `<button type="button" class="sw" role="switch" aria-checked="${hideOn}" data-hide><span>隐藏自选不足方案</span><u></u></button>` : ''}</div><div class="ph" aria-hidden="true"><span></span>${TYPES.map((_, i) => `<i>${badge(i)}</i>`).join('')}${any ? `<span>${word}</span>` : ''}</div>${few.map(p => { const { label, r, tip } = p, k = list.indexOf(p);
+  const html = `<div class="top"><h3>選擇方案</h3>${sw ? `<button type="button" class="sw" role="switch" aria-checked="${hideOn}" data-hide><span>隱藏自選不足方案</span><u></u></button>` : ''}</div><div class="ph" aria-hidden="true"><span></span>${TYPES.map((_, i) => `<i>${badge(i)}</i>`).join('')}${any ? `<span>${word}</span>` : ''}</div>${few.map(p => { const { label, r, tip } = p, k = list.indexOf(p);
     const lack = lackOf(r), few2 = byKind(r).map((v, j) => v <= job.box['cd'[j]]), n = splitOf(r), m = due(r), miss = boxes(r).lacks, gap = short || !(job.box.c + job.box.d) ? 0 : miss;
-    return `<button type="button" data-plan="${k}" aria-pressed="${k === now()}" aria-label="${label}：${TYPES.map((t, i) => `${t} ${n[i]} 个${lack[i].map((v, j) => v ? `，开 ${v} 个${HERB['cd'[j]]}自选` : '').join('')}`).join('；')}${any ? `；${word} ${m} 个自选${gap ? `，还差 ${gap} 个` : ''}` : ''}${tip ? '；' + tip : ''}"><b>${label.replace('（推荐）', '<span>$&</span>')}${any ? '<small>自选</small>' : ''}</b>${n.map((v, i) => `<i class="${v ? '' : 'z'}">${v}${any ? `<small class="n${lack[i].every((v, j) => !v || few2[j]) ? ' own' : ''}">${sum(lack[i]) || '&nbsp;'}</small>` : ''}</i>`).join('')}${any ? `<em class="${!m ? 'z' : short ? 'gap' : ''}">${m}${gap ? `<small>差 ${gap}</small>` : ''}</em>` : ''}</button>`; }).join('')}${few.length < list.length ? `<button type="button" class="rest" data-rest>更多方案（${list.length - few.length}）</button>` : open1 && list.some((p, k) => p.more && k !== now()) ? '<button type="button" class="rest" data-fold>收起</button>' : ''}${sw && list.length < 2 && !todo.length ? '<p>没有其他够用的方案。</p>' : ''}${todo.length ? `<p class="wait">正在计算其他方案…<span style="--w:${Math.round(100 * (1 - todo.length / want.length))}%"></span></p>` : ''}`;
+    return `<button type="button" data-plan="${k}" aria-pressed="${k === now()}" aria-label="${label}：${TYPES.map((t, i) => `${t} ${n[i]} 個${lack[i].map((v, j) => v ? `，開 ${v} 個${HERB['cd'[j]]}自選` : '').join('')}`).join('；')}${any ? `；${word} ${m} 個自選${gap ? `，還差 ${gap} 個` : ''}` : ''}${tip ? '；' + tip : ''}"><b>${label.replace('（推薦）', '<span>$&</span>')}${any ? '<small>自選</small>' : ''}</b>${n.map((v, i) => `<i class="${v ? '' : 'z'}">${v}${any ? `<small class="n${lack[i].every((v, j) => !v || few2[j]) ? ' own' : ''}">${sum(lack[i]) || '&nbsp;'}</small>` : ''}</i>`).join('')}${any ? `<em class="${!m ? 'z' : short ? 'gap' : ''}">${m}${gap ? `<small>差 ${gap}</small>` : ''}</em>` : ''}</button>`; }).join('')}${few.length < list.length ? `<button type="button" class="rest" data-rest>更多方案（${list.length - few.length}）</button>` : open1 && list.some((p, k) => p.more && k !== now()) ? '<button type="button" class="rest" data-fold>收起</button>' : ''}${sw && list.length < 2 && !todo.length ? '<p>沒有其他夠用的方案。</p>' : ''}${todo.length ? `<p class="wait">正在計算其他方案…<span style="--w:${Math.round(100 * (1 - todo.length / want.length))}%"></span></p>` : ''}`;
   if (html !== offer.last) { const { plan: at, hide } = document.activeElement?.dataset || {}; e.innerHTML = offer.last = html; if (at || hide === '') e.querySelector(at ? `[data-plan="${at}"]` : '[data-hide]')?.focus({ preventScroll: true }); }
 }
 $('plans').addEventListener('click', e => {
@@ -659,8 +698,8 @@ $('plans').addEventListener('click', e => {
   const p = list[b.dataset.plan]; if (!p) return;
   chosen = p.id; show.tip = p.tip; show(job, p.r, p.id && p.label); offer();
 });
-// The finished 推荐 is kept with the numbers it is for, so that it is there at once on the next visit.
-const DONE = 'herb-planner-plan', stamp = () => $('solver').textContent.length + JSON.stringify(job);
+// The finished 推薦 is kept with the numbers it is for, so that it is there at once on the next visit.
+const DONE = 'herb-planner-plan-2', stamp = () => $('solver').textContent.length + JSON.stringify(job);
 function remember() {
   if (!best1?.exact || best1.early || evens.length || remember.last === best1) return;
   remember.last = best1;
@@ -714,7 +753,7 @@ function calm() {
 }
 
 let worker = null, spare = null, busy = false, last = 0, timer = 0, slow = 0, soon = 0, job = null;
-const fail = () => { clearTimeout(slow); say('bad', '计算失败', '请减少武魂个数，或刷新页面再试。'); clear(); $('peek').href = '#who'; $('peek').querySelector('em span').textContent = '去修改'; };
+const fail = () => { clearTimeout(slow); say('bad', '計算失敗', '請減少武魂個數，或刷新頁面再試。'); clear(); $('peek').href = '#who'; $('peek').querySelector('em span').textContent = '去修改'; };
 let useWorker = true, link = null;
 // Each worker gets its list of builds ready before it is needed. A spare takes over at once when the numbers change mid-calculation.
 const CODE = `
@@ -736,10 +775,10 @@ function run() {
   for (const h in RANK) $('say-' + h).textContent = RANKS[$('rank-' + h).value];
   job = readJob(); const id = ++last; clearTimeout(slow); clearTimeout(soon); calm();
   if (busy) { worker.terminate(); worker = spare; spare = null; busy = false; }
-  if (!job.total && !job.count.some(Boolean)) { say('', '想做几个武魂？', auto ? '填上武魂总数，就会自动搭配。' : '至少有一系要填 1 个或以上。'); clear(); bell('', '想做几个武魂？', true); show.last = ''; return; }
-  if (![job.own, job.box, ...job.own.types].some(o => Object.values(o).some(v => v > 0))) { say('', '先填上你的仙草', '填好就会自动计算。'); clear(); bell('', '先填上你的仙草', '#herbs'); return; }
+  if (!job.total && !job.count.some(Boolean)) { say('', '想做幾個武魂？', auto ? '填上武魂總數，就會自動搭配。' : '至少有一系要填 1 個或以上。'); clear(); bell('', '想做幾個武魂？', true); show.last = ''; return; }
+  if (![job.own, job.box, ...job.own.types].some(o => Object.values(o).some(v => v > 0))) { say('', '先填上你的仙草', '填好就會自動計算。'); clear(); bell('', '先填上你的仙草', '#herbs'); return; }
   $('out').classList.add('busy');
-  slow = setTimeout(() => { say('busy', '正在计算…', '武魂较多时需要几秒钟。'); }, 600);
+  slow = setTimeout(() => { say('busy', '正在計算…', '武魂較多時需要幾秒鐘。'); }, 600);
   if (useWorker) { worker ||= makeWorker(); if (worker && !spare) setTimeout(() => { if (useWorker) spare ||= makeWorker(); }, 1500); }
   const kept = recall();
   if (kept) { finish(kept); return; }
@@ -751,7 +790,7 @@ form.addEventListener('submit', e => e.preventDefault());
 form.addEventListener('input', () => { save(); if (undo) { undo = null; $('reset').lastChild.textContent = '仙草全部清零'; } clearTimeout(timer); timer = setTimeout(run, 120); });
 let undo = null;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(get())); } catch {} };
-$('reset').addEventListener('click', () => { const old = undo; undo = old ? null : get(); if (old) set(old); else fields.forEach(e => { if (/^(own|box)-|^t\d-[cd]$/.test(e.id)) e.value = 0; }); save(); $('reset').lastChild.textContent = undo ? '撤销清零' : '仙草全部清零'; run(); });
+$('reset').addEventListener('click', () => { const old = undo; undo = old ? null : get(); if (old) set(old); else fields.forEach(e => { if (/^(own|box)-|^t\d-[cd]$/.test(e.id)) e.value = 0; }); save(); $('reset').lastChild.textContent = undo ? '撤銷清零' : '仙草全部清零'; run(); });
 for (const on of ['focusin', 'click']) form.addEventListener(on, e => { if (e.target.type === 'number' && e.target.value === '0') e.target.select(); });
 run();
 }</script>
