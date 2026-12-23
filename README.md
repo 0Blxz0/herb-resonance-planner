@@ -16,6 +16,7 @@
 - 各系数量可以自己定，也可以自动搭配，并给出几个方案供选择。
 - 每个武魂的两页都画成花盘，标出每一格要点到几级。
 - 打开上面的网址就能用，手机和电脑都可以；也可以下载后用浏览器打开 `index.html`。
+- 不清楚怎么点，可以看[仙草共鸣攻略](https://0blxz0.github.io/herb-resonance-planner/guide.html)。
 - 默认显示繁体，右上角可以切换成简体，下次打开会记住。
 
 使用仙草之前，请先在游戏里核对每一格的消耗。
@@ -52,16 +53,17 @@ Open [0blxz0.github.io/herb-resonance-planner](https://0blxz0.github.io/herb-res
 
 ## Change it
 
-The page is plain HTML, CSS and JavaScript with no dependencies. `index.html` is built from two files:
+The page is plain HTML, CSS and JavaScript with no dependencies. `index.html` and `guide.html` are built from these files:
 
 | File | What it holds |
 |---|---|
 | `src/page.html` | Layout, styles and everything on screen |
+| `src/guide.html` | The guide: level costs and how many herbs each stage takes |
 | `src/solver.js` | The rules and the search for the best plan |
-| `build.py` | Puts the two together into `index.html` |
+| `build.py` | Puts them together into `index.html` and `guide.html` |
 | `herbs/` | Pictures |
 
-The text in `src/` is Traditional Chinese. `ZH` at the top of `src/page.html` turns it into Simplified one character at a time, so a new character that differs needs adding to its two lists.
+The text in `src/` is Traditional Chinese. `ZH` at the top of `src/page.html` turns it into Simplified one character at a time, so a new character that differs needs adding to its two lists, or to `MORE` in `build.py` if only the guide uses it.
 
 After an edit, run this with Python 3:
 
