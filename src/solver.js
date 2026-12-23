@@ -1,5 +1,5 @@
-const TYPES = ['强攻', '敏攻', '控制', '辅助'];
-const SIDE = [0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 18];                       // 大草 used on one side at 0级 to 10级: each level costs 1 1 1 1 1 1 2 2 3 5
+const TYPES = ['強攻', '敏攻', '控制', '輔助'];
+const SIDE = [0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 18];                       // 大草 used on one side at 0級 to 10級: each level costs 1 1 1 1 1 1 2 2 3 5
 const SIDE_POINTS = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 8: 14, 10: 16, 13: 27, 18: 50 };
 const sideRoom = s => s >= 18 ? 10 : s >= 8 ? 6 : s >= 4 ? 2 : 0;         // 小草 that fit beside it
 const Y_ROOM = [0, 6, 12, 18, 24, 27, 30];                                // 小草 beside 幽香, split evenly
@@ -100,18 +100,18 @@ function buildsFor(mode, kind) {
 const flat = set => set.flat5 ||= { n: set.length, d5: Float64Array.from(set.flatMap(o => [o.x, o.y, o.w, o.c, o.d])) };
 const NONE = 32767, LATE = 'late', aloneCache = {}, THIN = 250, LEAD = 400, SPARE = 300;                 // SPARE: how long to look for a plan that uses less, once it is settled what has to be opened
 const USE = { x: 1, y: 1, w: 5, c: 10, d: 3 };                             // when the stock is enough: how much using one of each herb counts
-const WORTH = { x: 15, y: 4, w: 8, c: 1, d: 1 };                         // 大草 and 小草: one 自选 each. The others: roughly how much 小草 it takes to replace one
+const WORTH = { x: 15, y: 4, w: 8, c: 1, d: 1 };                         // 大草 and 小草: one 自選 each. The others: roughly how much 小草 it takes to replace one
 /* job: { mode: '48'|'73'|'108'|'175'|'mix', own: {x, y, w, types: [{c, d}×4]}, count: [4],
           second: [4: how many builds use the second page, null = free],
           rank: {x, y, w, c, d}: 1 = run short of it first … 5 = protect it most. The same number counts equally. 6 = cannot run short,
-          box: {c, d}: 大草自选 and 小草自选 owned; each gives one herb of any type,
+          box: {c, d}: 大草自選 and 小草自選 owned; each gives one herb of any type,
           total: how many builds in all, when the planner may choose the split. count is then the least for each type,
-          bar: types that must not need any 自选 (optional),
-          less: {t, k, far} (optional): each 自选 for type t counts k times, k whole. far: also those that aren't owned,
+          bar: types that must not need any 自選 (optional),
+          less: {t, k, far} (optional): each 自選 for type t counts k times, k whole. far: also those that aren't owned,
           lacks (optional): known from another run that the stock alone isn't enough (unsure: only assumed). least: the smallest shortage known to be possible,
           most (optional): only a plan that owes at most this much is wanted (owe: what a plan opens and still lacks, as returned),
-          plain (optional): first look for the smallest shortage as if no 自选 were owned. If those owned cover it, nothing opens fewer. }
-   Order of importance: nothing missing after opening the 自选 owned, then fewest 自选 opened. After that a short look for a plan that uses less.
+          plain (optional): first look for the smallest shortage as if no 自選 were owned. If those owned cover it, nothing opens fewer. }
+   Order of importance: nothing missing after opening the 自選 owned, then fewest 自選 opened. After that a short look for a plan that uses less.
    Each step up in rank makes a herb count three times as much;
    one that cannot run short counts so much that it only does when every plan would. A herb still missing counts as much as opening 100.
    Returns exact: false if time ran out before the plan was proven best, and none: true if it is proven that the stock alone isn't enough. */
@@ -142,9 +142,9 @@ function solveHerbs(job, seconds = 25, onBetter) {
   const R = 3 + parts.length * 2, have = [own.x, own.y, own.w, ...parts.flatMap(p => [p.own.c, p.own.d])];
   const herb = i => i < 3 ? 'xyw'[i] : i % 2 ? 'c' : 'd';
   const use = have.map((_, i) => USE[herb(i)]);
-  const open = {}, gone = {};                                             // price of opening one 自选, and of one herb still missing
+  const open = {}, gone = {};                                             // price of opening one 自選, and of one herb still missing
   Object.keys(WORTH).forEach(h => { const k = Math.min(job.rank[h], 5), p = WORTH[h] * 3 ** (k - 1) * FINE; gone[h] = p * FAR * (job.rank[h] > 5 ? 200 : 1); open[h] = box[h] ? p : gone[h]; });
-  const barred = i => i > 2 && !!job.bar?.includes(parts[(i - 3) >> 1].t);  // no 自选 for this type: running short counts as much as for a herb that cannot run short
+  const barred = i => i > 2 && !!job.bar?.includes(parts[(i - 3) >> 1].t);  // no 自選 for this type: running short counts as much as for a herb that cannot run short
   const tilt = have.map((_, i) => i > 2 && job.less?.t === parts[(i - 3) >> 1].t ? (job.less.k - 1) * (job.less.far ? gone : open)[herb(i)] : 0);
   const miss = have.map((_, i) => gone[herb(i)] * (barred(i) && job.rank[herb(i)] < 6 ? 200 : 1) + tilt[i]);   // 大草 and 小草 are adjusted in step 2
 
@@ -189,7 +189,7 @@ function solveHerbs(job, seconds = 25, onBetter) {
   /* Best weights, from a small linear program that allows fractions of builds (simplex, adding builds as needed).
      goal: 'use' = least herbs used within the stock, 'short' = least missing, 'fit' = smallest share of the stock,
      'tie' = least used when S may be missing (rate: what one missing herb is then worth),
-     'pool' = least missing with shared 自选 (pool: what one missing 大草 and 小草 then cost). */
+     'pool' = least missing with shared 自選 (pool: what one missing 大草 and 小草 then cost). */
   function weights(goal, S) {
     const sets = [];                                                      // which builds count towards which row
     let M = R;
@@ -525,7 +525,7 @@ function solveHerbs(job, seconds = 25, onBetter) {
           if (ok) for (const { ls, f, rest, most } of PU) if (ls[0] * x + ls[1] * y + ls[2] * w + f(cc, dd) > most - rest[all - n]) { ok = false; break; }
           if (!ok) continue;
           const v = cost(3 + 2 * i, cc) + cost(4 + 2 * i, dd), old = cells.get(cell);
-          if (extra) {                                                    // shared 自选: what each type is short of has to be added up later
+          if (extra) {                                                    // shared 自選: what each type is short of has to be added up later
             const e = { n, x, y, w, c: cc, d: dd, cost: v, run, C: Math.max(0, cc - have[3 + 2 * i]), D: Math.max(0, dd - have[4 + 2 * i]), used: use[3] * cc + use[4] * dd };
             if (!old) cells.set(cell, [e]);
             else if (!old.some(o => o.C <= e.C && o.D <= e.D && o.used <= e.used)) cells.set(cell, [...old.filter(o => !(e.C <= o.C && e.D <= o.D && e.used <= o.used)), e]);
@@ -813,7 +813,7 @@ function solveHerbs(job, seconds = 25, onBetter) {
   };
   const near = (gap, beam, cap = wide(gap), extra = null) => attempt(() => search([{ m: f2, most: dot(f2, have) + gap }, { m: t.m, most: dot(t.m, have) + gap }], cap, cost, beam, 0, [{ kind: 'short', ls: rates, most: bill(rates) + gap }], extra));
 
-  // Shared 自选: opening one is cheap until they run out, and then a missing herb is dear. Search with one fixed price in between:
+  // Shared 自選: opening one is cheap until they run out, and then a missing herb is dear. Search with one fixed price in between:
   // that price less a constant is never more than the real one, so a plan where both agree is the best there is.
   const price = { c: gone.c, d: gone.d };
   const away = (h, n) => open[h] * Math.min(n, box[h]) + gone[h] * Math.max(0, n - box[h]) - price[h] * n + (price[h] - open[h]) * box[h];
@@ -875,7 +875,7 @@ function solveHerbs(job, seconds = 25, onBetter) {
     }
     for (let gap = first, step = FINE, t0 = Date.now(); ; step *= 2, t0 = Date.now()) {
       gap = Math.min(gap, real() - 1);                                    // only plans that open or miss less than the best so far
-      const most = wide(gap).map((v, i) => i < 3 ? v : Math.min(v, have[i] + box[herb(i)] + Math.floor(Math.max(0, best.real / 1e6) / gone[herb(i)])));   // no type can lack more than all 自选 and what the best plan so far lacks
+      const most = wide(gap).map((v, i) => i < 3 ? v : Math.min(v, have[i] + box[herb(i)] + Math.floor(Math.max(0, best.real / 1e6) / gone[herb(i)])));   // no type can lack more than all 自選 and what the best plan so far lacks
       found = { cost: real() * 1e6 };
       const e = end, lead = canQuicken();
       if (lead) end = Math.min(end, Date.now() + LEAD);
@@ -903,7 +903,7 @@ function solveHerbs(job, seconds = 25, onBetter) {
   for (let gap = first, tries = 0; short() > gap && (!found || tries++ < 3) && note(near(gap, BEAM)) !== LATE; gap = Math.ceil(gap * 1.4) + 1);
   // Prove that nothing gets by with a smaller shortage...
   for (let gap = first - 1, step = Math.max(1, Math.ceil(first * .004)), t0 = 0, took = 0; gap < short() - 1; step = Math.min(step * 2, Math.max(1, Math.ceil(gap * .04))), took = Date.now() - t0) {
-    gap = Math.min(gap === first - 1 ? first : took > 250 ? gap + Math.max(step, open.c, open.d) : gap + step, short() - 1);   // slow rounds go up by a whole 自选 at a time
+    gap = Math.min(gap === first - 1 ? first : took > 250 ? gap + Math.max(step, open.c, open.d) : gap + step, short() - 1);   // slow rounds go up by a whole 自選 at a time
     t0 = Date.now();
     const e = end, lead = canQuicken() && !pooled;
     if (lead) end = Math.min(end, Date.now() + LEAD);
@@ -935,8 +935,8 @@ function solveHerbs(job, seconds = 25, onBetter) {
 
 /* From a plan that is known, find another one for the same number of each type that comes closest to a wish.
    It changes one or two builds at a time, then shakes the plan a little and tries again. Quick, but not proven best.
-   start: [4 lists of builds]. aim: { c: [4], d: [4]: what one 自选 for each type counts, over: {c, d}: what one more than those owned counts on top,
-   use: {x, y, w, c, d}: what using one of each herb counts, once the 自选 are settled,
+   start: [4 lists of builds]. aim: { c: [4], d: [4]: what one 自選 for each type counts, over: {c, d}: what one more than those owned counts on top,
+   use: {x, y, w, c, d}: what using one of each herb counts, once the 自選 are settled,
       own: {x, y, w}, box: {c, d}: to be used in place of what is owned, miss: {x, y, w}: what one missing herb counts (optional) } */
 function nearby(job, start, aim, ms = 500) {
   const own = { ...job.own, ...aim.own }, until = Date.now() + ms, use = { ...USE, ...aim.use }, box = aim.box || job.box || { c: 0, d: 0 }, MISS = 1e9, OPEN = 1e5, max = Math.max, [gx, gy, gw] = [...'xyw'].map(h => aim.miss ? OPEN * aim.miss[h] : MISS * WORTH[h] * 3 ** Math.min(job.rank[h], 5) / 12);
