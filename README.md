@@ -1,17 +1,16 @@
-# 仙草共鸣计算器 · Herb Resonance Planner
+# 仙草共鸣计算器
 
-A planner for herb resonance (仙草共鸣) in the PC game 斗罗大陆：猎魂世界.
-Enter the herbs you own and how many 武魂 you want to raise. It works out plans that open as few 自选 as possible, then draws where every herb goes.
+《斗罗大陆：猎魂世界》仙草共鸣计算器。填入现有的仙草和想做的武魂个数，算出要开自选最少的方案，并画出每一格要点到几级。
 
-The page itself is in Simplified Chinese.
+*A herb resonance planner for the PC game 斗罗大陆：猎魂世界. The page is in Simplified Chinese.*
 
 ![The planner: herbs you own on the left, plans to choose from on the right](docs/planner.webp)
 
 ## 中文简介
 
-《斗罗大陆：猎魂世界》仙草共鸣计算器，玩家自制，非官方。
+玩家自制，非官方。
 
-- 填入现有的仙草和自选，选好目标阶数和武魂个数，就能算出要开自选最少的方案。
+- 目标可选 4阶、6阶、8阶和 10阶，10阶可以只点第一页，也可以两页都点。
 - 各系数量可以自己定，也可以自动搭配，并给出几个方案供选择。
 - 每个武魂的两页都画成花盘，标出每一格要点到几级。
 - 下载后用浏览器打开 `index.html` 就能用，不用安装。
