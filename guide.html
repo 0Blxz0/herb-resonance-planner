@@ -15,7 +15,7 @@
 <script>
 // 繁體 is what the page is written in. 简体 swaps characters as text appears, before it is painted.
 const ZH = (() => {
-  const T = '個兩參夠嬌幾強換數斷時會標樣沒獵現種紅級絨綺總羅腸蘭製計認輔這選開陸階靈頁體鳴麼黃點龍來裡對幫戲準滿著補識遊邊錢給備辦約', S = '个两参够娇几强换数断时会标样没猎现种红级绒绮总罗肠兰制计认辅这选开陆阶灵页体鸣么黄点龙来里对帮戏准满着补识游边钱给备办约', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
+  const T = '來個兩參夠嬌幾強換數斷時會標樣沒獵現種紅級絨綺總羅腸蘭製計認輔這選開陸階靈頁體鳴麼黃點龍裡對幫戲準滿著補識遊邊錢給備辦約', S = '来个两参够娇几强换数断时会标样没猎现种红级绒绮总罗肠兰制计认辅这选开陆阶灵页体鸣么黄点龙里对帮戏准满着补识游边钱给备办约', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
   // Only the characters used on this page. New words need theirs added.
   const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~、。《》の一下不世之也二他仙以任位体何作你來例個值做停備先光入全兩八共其具再冰分到制前加助升半參及只可各同和品哪器四在地均填多夠大奇好始嬌子對小少就工常幫平幽幾強很怎思成或戲所抵控換搭攻效敏數斗斷方旁是時晶最會有望本杏果株核格標樣次武每民水求沒法消準滿火烈獵玉現瓣用由界留略疏的目相省秋種穿第等简算系約紅級給絨綺總繁缺置羅耗能脂腸自芝芬芳草菊著蘭血補裡製要角計認識越輔辦這通遊選邊都配金錢開陸階露靈面頁香骨體高魂鳴鸣麼黃點龍（），：';
   const to = new Map([...T].map((c, i) => [c, S[i]])), any = new RegExp(`[${T}]`, 'g'), swap = t => t.replace(any, c => to.get(c));
