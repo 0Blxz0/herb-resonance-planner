@@ -1,88 +1,84 @@
-# 仙草共鸣计算器
+# 仙草共鳴計算器
 
-《斗罗大陆：猎魂世界》仙草共鸣计算器。填入现有的仙草和想做的武魂个数，算出要开自选最少的方案，并画出每一格要点到几级。
+《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的仙草和想做的武魂個數，算出要開自選最少的方案，並畫出每一格要點到幾級。
 
-**在线使用：[0blxz0.github.io/herb-resonance-planner](https://0blxz0.github.io/herb-resonance-planner/)**
+**線上使用：[0blxz0.github.io/herb-resonance-planner](https://0blxz0.github.io/herb-resonance-planner/)**
 
-*A herb resonance planner for the PC game 斗罗大陆：猎魂世界. The page is in Chinese: Traditional by default, with a switch to Simplified.*
+**怎麼點、要多少仙草：[仙草共鳴攻略](https://0blxz0.github.io/herb-resonance-planner/guide.html)**
 
-![The planner: herbs you own on the left, plans to choose from on the right](docs/planner-hant.webp)
+手機和電腦都能用，不用安裝。頁面可以切換成简体（仙草共鸣计算器）。[English below](#english)
 
-## 中文简介
+![仙草共鳴計算器：左邊填現有仙草，右邊選方案](docs/planner-hant.webp)
 
-玩家自制，非官方。
+## 功能
 
-- 目标可选 4阶、6阶、8阶和 10阶，10阶可以只点第一页，也可以两页都点。
-- 各系数量可以自己定，也可以自动搭配，并给出几个方案供选择。
-- 每个武魂的两页都画成花盘，标出每一格要点到几级。
-- 打开上面的网址就能用，手机和电脑都可以；也可以下载后用浏览器打开 `index.html`。
-- 不清楚怎么点，可以看[仙草共鸣攻略](https://0blxz0.github.io/herb-resonance-planner/guide.html)。
-- 默认显示繁体，右上角可以切换成简体，下次打开会记住。
+**算方案**
+- 目標可選 4階、6階、8階和 10階。10階可以只點第一頁，也可以兩頁都點，兩頁都點比較省仙草。
+- 強攻、敏攻、控制、輔助各做幾個可以自己定，也可以只填總數，讓計算器自動搭配。
+- 仙草不夠時，會找出大草自選和小草自選開得最少的方案，也能調整先缺哪一種。
+- 在仙草夠用的前提下，第二頁的等級盡量壓低。
 
-使用仙草之前，请先在游戏里核对每一格的消耗。
+**選方案**
+- 一次列出幾個方案，搭配或自選數量各不相同。推薦的方案開最少自選，數量一樣時選各系最平均的。
+- 綠色是仙草充足，黃色是需要開自選，紅色是還不夠。
+- 可以隱藏自選不足的方案。
 
-## Features
+**看點法**
+- 每個武魂的兩頁都畫成花盤，標出每一格要點到幾級。
+- 整個方案可以一鍵複製成文字。
 
-**Planning**
-- Goals of 4阶, 6阶, 8阶 and 10阶. For 10阶 you can use the first page only, or both pages, which needs fewer herbs.
-- Set how many 强攻, 敏攻, 控制 and 辅助 you want, or give a total and let the planner pick the split.
-- When herbs run short, it looks for the plan that opens the fewest 大草自选 and 小草自选. You can change which herb should run short first.
-- Second-page levels are kept as low as your herbs allow.
+![仙草共鳴兩頁的點法，標出每一格的等級](docs/boards-hant.webp)
 
-**Choosing a plan**
-- Lists several plans, with different splits or different 自选. The recommended one opens the fewest, and of those it takes the most even split.
-- Green means you have enough herbs, yellow means you need to open 自选, and red means you are still short.
-- A switch hides the plans your 自选 can't cover.
+**手機和電腦**
+- 右上角可以切換繁體和简体，下次打開會記住。
+- 填過的數量只存在你自己的瀏覽器裡，不會傳到別的地方，下次打開還在。
 
-**Seeing where the herbs go**
-- Every 武魂 gets a drawn board for each page, with the level for each slot.
-- One button copies the whole plan as tidy text.
+<img src="docs/phone-hant.webp" alt="手機上的方案列表和花盤" width="560">
 
-![Boards showing the level for each slot](docs/boards-hant.webp)
+## 使用方式
 
-**Phone and desktop**
-- Switch between 繁體 and 简体 at the top right. Your choice is remembered.
-- Works on both, down to 320 px wide.
-- Your numbers are saved in your own browser and are there when you come back. They are not sent anywhere.
+打開 [0blxz0.github.io/herb-resonance-planner](https://0blxz0.github.io/herb-resonance-planner/) 就能用。想自己留一份，可以按 **Code → Download ZIP** 下載，解壓縮後用瀏覽器打開 `index.html`。字體來自 Google Fonts，沒有網路時會改用系統字體。
 
-<img src="docs/phone-hant.webp" alt="The plan list and a board on a phone" width="560">
+點之前，請先在遊戲裡核對每一格的消耗。
 
-## Run it
+## 計算方式
 
-Open [0blxz0.github.io/herb-resonance-planner](https://0blxz0.github.io/herb-resonance-planner/). To use your own copy instead, download the repository (**Code → Download ZIP**), unzip it and open `index.html` in a browser. There is nothing to install. The fonts load from Google Fonts; without a connection your system fonts are used.
+1. **列出點法。** 先列出第一頁能達到目標的各種仙草組合，再列出第二頁能多加 1階或 2階的組合，並去掉處處都比別種點法貴的。
+2. **找出搭配。** 替每個武魂選一種點法，讓總數不超過現有的仙草；不夠時，讓要開的自選最少。
+3. **壓低等級。** 自選數量定下來後，用多出來的仙草把第二頁的等級降下來。
 
-## Change it
+如果時間到了還沒確認是最省的方案，頁面會直接說明。
 
-The page is plain HTML, CSS and JavaScript with no dependencies. `index.html` and `guide.html` are built from these files:
+點法和微信小程式「清念算簿」比對過，結果一致；搭配規則相同的 194 組測試裡，兩邊要開的自選數量也都一樣。這只代表兩個工具算法相符，不保證包含遊戲裡的每一條規則。
 
-| File | What it holds |
+## 修改
+
+網頁只用 HTML、CSS 和 JavaScript，不需要其他套件。`index.html` 和 `guide.html` 由這些檔案組成：
+
+| 檔案 | 內容 |
 |---|---|
-| `src/page.html` | Layout, styles and everything on screen |
-| `src/guide.html` | The guide: level costs and how many herbs each stage takes |
-| `src/solver.js` | The rules and the search for the best plan |
-| `build.py` | Puts them together into `index.html` and `guide.html` |
-| `herbs/` | Pictures |
+| `src/page.html` | 版面、樣式和畫面上的所有內容 |
+| `src/guide.html` | 攻略：每一級的消耗，每個階數要多少仙草 |
+| `src/solver.js` | 規則和計算 |
+| `build.py` | 把上面的檔案合成 `index.html` 和 `guide.html` |
+| `herbs/`、`icon/` | 圖片和圖示 |
 
-The text in `src/` is Traditional Chinese. `ZH` at the top of `src/page.html` turns it into Simplified one character at a time, so a new character that differs needs adding to its two lists, or to `MORE` in `build.py` if only the guide uses it.
+`src/` 裡的文字是繁體。`src/page.html` 開頭的 `ZH` 會逐字換成简体，所以新加的字如果繁簡不同，要補進它的兩份字表；只有攻略用到的字，補進 `build.py` 的 `MORE`。
 
-After an edit, run this with Python 3:
+改完後用 Python 3 執行：
 
 ```powershell
 python build.py
 ```
 
-## How it works
+## 來源
 
-1. **List the builds.** For each goal, the solver lists the herb combinations that reach it on the first page, and those that add one or two stages on the second. It drops any that cost more than another in every way.
-2. **Search the combinations.** It picks a build for each 武魂 so that the total stays within your herbs, or goes over by as few 自选 as possible.
-3. **Lower the levels.** With the 自选 count fixed, it uses spare herbs to bring the second-page levels down.
+- 規則來自 [herb-resonance.pages.dev](https://herb-resonance.pages.dev/) 和微信小程式「清念算簿」，每一級的消耗再對照遊戲內的數字。
+- 玩家自製，非官方，與遊戲及發行商無關。
+- 仙草圖片和遊戲名稱屬於遊戲發行商。
 
-The search runs in Web Workers, so the page stays responsive. If time runs out before a plan is confirmed as the cheapest, the page says so.
+## English
 
-The builds were compared with those of the WeChat mini program 清念算簿 and matched. In 194 test cases with the same split rules, both needed the same number of 自选. That shows the two agree, not that either has every rule of the game, so check the cost of each slot in the game before you spend herbs.
+A herb resonance planner for the PC game 斗羅大陸：獵魂世界. Enter the herbs you own and how many 武魂 you want to build. It finds the plan that opens the fewest 自選 (herb choice boxes) and draws the level for every slot. The page is in Traditional Chinese with a switch to Simplified.
 
-## Credits
-
-- The rules come from [herb-resonance.pages.dev](https://herb-resonance.pages.dev/) and the WeChat mini program 清念算簿, plus level costs read in the game.
-- This is an unofficial tool made by a player. It is not connected with the game or its publisher.
-- The herb pictures and game names belong to the game's publisher.
+Open the [live page](https://0blxz0.github.io/herb-resonance-planner/), or download the repository and open `index.html`; there is nothing to install. The source is in `src/`, and `python build.py` rebuilds the pages. This is an unofficial tool made by a player.
