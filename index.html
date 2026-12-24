@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
-<title>仙草共鳴計算器</title>
+<title>仙草共鳴計算器｜斗羅大陸：獵魂世界</title>
 <meta name="description" content="一個《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的仙草和想做的武魂個數，就能算出最省的方案或最少要開幾個自選，並把每個武魂兩頁的點法畫成花盤，標出每一格要點到幾級。可切換繁體和简体（仙草共鸣计算器）。">
 <meta name="google-site-verification" content="K1t6kICuACWRs-Hv7mMxWRHciblPr8tFDeDSg-0kKXM">
 <link rel="canonical" href="https://0blxz0.github.io/herb-resonance-planner/">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:title" content="仙草共鳴計算器"><meta property="og:description" content="按現有仙草算出要開自選最少的方案，並畫出每一格要點到幾級。">
+<meta property="og:title" content="仙草共鳴計算器｜斗羅大陸：獵魂世界"><meta property="og:description" content="按現有仙草算出要開自選最少的方案，並畫出每一格要點到幾級。">
 <meta property="og:url" content="https://0blxz0.github.io/herb-resonance-planner/"><meta property="og:image" content="https://0blxz0.github.io/herb-resonance-planner/docs/share-hant.jpg">
+<meta property="og:site_name" content="仙草共鳴計算器">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"仙草共鳴計算器","alternateName":["仙草共鸣计算器","0blxz0.github.io"],"url":"https://0blxz0.github.io/"}</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e1d">
+<link rel="icon" href="icon/ice.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon/ice-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icon/ice-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
 // 繁體 is what the page is written in. 简体 swaps characters as text appears, before it is painted.
 const ZH = (() => {
   const T = '並個側儘兩剛動參圓團夠嬌寫導屬幾強換擇敗數斷時暫會標樣決沒減潛獨獵現環畫盤確禦種紅級結絨絹綺總繪羅腸舊薦蘭製複計試話認誰請較輔這連遠適選還銷鐘開間陸階隱靈頁順頭額顏體髮鳴麼黃點龍', S = '并个侧尽两刚动参圆团够娇写导属几强换择败数断时暂会标样决没减潜独猎现环画盘确御种红级结绒绢绮总绘罗肠旧荐兰制复计试话认谁请较辅这连远适选还销钟开间陆阶隐灵页顺头额颜体发鸣么黄点龙', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
   // Only the characters used on this page. New words need theirs added.
-  const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一上下不世並也二些他仙代以住体作你保修個做停側像儘充先入全兩八共其具再冰出切到制刷剛剩加助動去參只可右各合同含和品哪器圓團在地均填增外多夠大失奇好始嬌字完定寫導小少就工左差己已幽幾序強心怎思想成我或扇找把按掉接控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正武每比民水決沒法清減火烈獨獵玉現環瓣生用由界略畫疏的盤目相省看知確示禦秋秒種空穿立第等简算系紅級結絨絹綺總繁繪缺羅能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡表製複要角計試話認誰請计起足跳較輔近這通連道遠適選還部配量金銷鐘開間防限陸階隱零需露靈面頁順頭額顏香骨體髮魂鳴鸣麼黃點龍（），：；？';
+  const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一上下不世並也二些他仙代以住体作你保修個做停側像儘充先入全兩八共其具再冰出切到制刷剛剩加助動去參只可右各合同含和品哪器圓團在地均填增外多夠大失奇好始嬌字完定寫導小少就工左差己已幽幾序強心怎思想成我或扇找把按掉接控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正武每比民水決沒法清減火烈獨獵玉現環瓣生用由界略畫疏的盤目相省看知確示禦秋秒種空穿立第等简算系紅級結絨絹綺總繁繪缺羅能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡表製複要角計試話認誰請计起足跳較輔近這通連道遠適選還部配量金銷鐘開間防限陸階隱零需露靈面頁順頭額顏香骨體髮魂鳴鸣麼黃點龍（），：；？｜';
   const to = new Map([...T].map((c, i) => [c, S[i]])), any = new RegExp(`[${T}]`, 'g'), swap = t => t.replace(any, c => to.get(c));
   let on = false; try { on = localStorage.getItem(KEY) === 's'; } catch {}
   const was = new WeakMap();                                             // node -> { what: its 繁體 }

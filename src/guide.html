@@ -6,9 +6,11 @@
 <meta property="og:type" content="article"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="仙草共鳴攻略：怎麼點、要多少仙草"><meta property="og:description" content="兩頁每一級要幾株，4階到10階各要多少仙草。">
 <meta property="og:url" content="https://0blxz0.github.io/herb-resonance-planner/guide.html"><meta property="og:image" content="https://0blxz0.github.io/herb-resonance-planner/docs/share-hant.jpg">
+<meta property="og:site_name" content="仙草共鳴計算器">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e1d">
+<link rel="icon" href="icon/ice.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon/ice-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icon/ice-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!--ZH-->
 <style>
@@ -47,15 +49,16 @@ td:last-child.e,th:last-child.e{text-align:right}
 .three li{display:flex;align-items:center;justify-content:center;gap:12px;line-height:1.4}.three img{width:60px;height:60px}.three small{display:block;font-size:14px;color:var(--soft)}
 .tips{list-style:none;display:grid;gap:12px}.tips li{position:relative;padding-left:22px}.tips li::before{content:"";position:absolute;left:3px;top:.68em;width:8px;height:8px;background:var(--edge);rotate:45deg}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;text-align:center}.pair img{width:100%;max-width:400px;height:auto;margin:auto}.pair figcaption{margin-top:8px;font-size:16px;color:var(--soft)}
-.btn{justify-self:start;display:inline-flex;align-items:center;min-height:52px;padding:10px 28px;background:var(--deep);color:#fff;font-weight:500;text-decoration:none}.btn:hover{background:#3b4378}
+.btn{position:relative;display:flex;align-items:center;width:min(100%,400px);min-height:66px;padding:10px 104px 10px 26px;background:var(--deep);color:#fff;font-size:21px;font-weight:500;line-height:1.3;text-decoration:none;transition:background .2s}.btn svg{position:absolute;right:0;top:0;height:100%;width:110px;transition:translate .2s}.btn:hover{background:#3b4378}.btn:hover svg{translate:5px}.lead+.btn{margin-top:24px}section>.btn{margin-top:10px}@media(prefers-reduced-motion:reduce){.btn,.btn svg{transition:none}}
 footer{color:#b3b8d2;font-size:15px;padding:36px max(18px,calc((100vw - 860px)/2)) 52px}footer b{color:#e6e8f3}
-@media(max-width:560px){body{font-size:16px}th,td{padding:11px 6px}th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:14px}.sheet,.three{border-radius:24px 0 24px 0}.three li{flex-direction:column;gap:6px;text-align:center}.three small{font-size:12.5px}.pair{grid-template-columns:1fr}.pair img{max-width:330px}.h{gap:6px;font-size:15px}.h img{width:34px;height:34px}.n{word-spacing:.1em}}
+@media(max-width:560px){body{font-size:16px}.btn{width:100%}th,td{padding:11px 6px}th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:14px}.sheet,.three{border-radius:24px 0 24px 0}.three li{flex-direction:column;gap:6px;text-align:center}.three small{font-size:12.5px}.pair{grid-template-columns:1fr}.pair img{max-width:330px}.h{gap:6px;font-size:15px}.h img{width:34px;height:34px}.n{word-spacing:.1em}}
 @media(max-width:375px){tbody th,td{font-size:14.5px}.n{letter-spacing:0;word-spacing:-.04em}thead th{font-size:14px}}
 @media(max-width:350px){tbody th,td{font-size:14px}.h{gap:4px;font-size:14px}.h img{width:28px;height:28px}}
 </style></head><body>
 <header class="top"><a href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>仙草共鳴計算器</a><div class="lang" role="group" aria-label="繁體 / 简体" data-zh><button type="button" lang="zh-Hant" data-to="t">繁體</button><button type="button" lang="zh-Hans" data-to="s">简体</button></div></header>
 <main>
-<div><h1>仙草共鳴攻略</h1><p class="lead">《斗羅大陸：獵魂世界》的仙草怎麼點，每個階數要準備多少。</p></div>
+<div><h1>仙草共鳴攻略</h1><p class="lead">《斗羅大陸：獵魂世界》的仙草怎麼點，每個階數要準備多少。</p>
+<a class="btn" href="index.html#planner">開始計算<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#6670ab"/><path d="M54 16L69 29L54 42Z" fill="#fff"/></svg></a></div>
 
 <section><h2>先認識仙草</h2>
 <h3>通用草，每個武魂都能用</h3>
@@ -103,14 +106,14 @@ footer{color:#b3b8d2;font-size:15px;padding:36px max(18px,calc((100vw - 860px)/2
 <tr><th scope="row">10階<br>只點第一頁</th><td>做不到</td><td><i>相思 2，</i><wbr><i>幽香 6，</i><wbr><i>大草 36，</i><wbr><i>小草 17</i></td></tr>
 <tr><th scope="row">10階<br>點兩頁</th><td><i>大草 56，</i><wbr><i>小草 37</i></td><td><i>相思 2，</i><wbr><i>幽香 6，</i><wbr><i>望穿 6，</i><wbr><i>大草 18，</i><wbr><i>小草 5</i></td></tr>
 </tbody></table></div>
-<p>一次做很多個武魂時，通用草要分著用，每個武魂的點法都會不一樣。填入現有的仙草，計算器會幫你分好。</p>
-<a class="btn" href="index.html">開始計算</a></section>
+<p>一次做很多個武魂時，通用草要分著用，每個武魂的點法都會不一樣。填入現有的仙草，計算器會幫你分好。</p></section>
 
 <section><h2>仙草不夠怎麼辦</h2>
 <ul class="tips"><li><b>先換搭配。</b>少做一個最缺草的系，換成草多的系，常常不用開自選。</li>
 <li><b>再開自選。</b>大草自選和小草自選都可以選任何一系，缺哪種開哪種。</li>
 <li><b>相思、幽香、望穿沒有自選可換。</b>不夠時只能多用大草和小草來補。</li></ul>
-<p>開自選或點之前，先在遊戲裡核對一次消耗。</p></section>
+<p>開自選或點之前，先在遊戲裡核對一次消耗。</p>
+<a class="btn" href="index.html#planner">開始計算<svg viewBox="0 0 96 58" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M8 0H34L66 29L34 58H8L40 29ZM40 0H46L78 29L46 58H40L72 29Z" fill="#6670ab"/><path d="M54 16L69 29L54 42Z" fill="#fff"/></svg></a></section>
 </main>
 <footer><p>本工具由 <b translate="no">全民の小水</b> 製作。</p></footer>
 <script>
