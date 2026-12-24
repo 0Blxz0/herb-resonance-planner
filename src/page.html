@@ -17,9 +17,9 @@
 <script>
 // 繁體 is what the page is written in. 简体 swaps characters as text appears, before it is painted.
 const ZH = (() => {
-  const T = '並個側儘兩剛動參圓團夠嬌寫導屬幾強換擇敗數斷時暫會標樣決沒減潛獨獵現環畫盤確禦種紅級結絨絹綺總繪羅腸舊薦蘭製複計試話認誰請較輔這連遠適選還銷鐘開間陸階隱靈頁順頭額顏體髮鳴麼黃點龍', S = '并个侧尽两刚动参圆团够娇写导属几强换择败数断时暂会标样决没减潜独猎现环画盘确御种红级结绒绢绮总绘罗肠旧荐兰制复计试话认谁请较辅这连远适选还销钟开间陆阶隐灵页顺头额颜体发鸣么黄点龙', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
+  const T = '並來個側儘兩剛動參圓團夠嬌寫導屬幾強換擇敗數斷時暫會標樣決沒減潛獨獵現環畫盤確禦種紅級結絨絹綺總繪羅腸舊薦蘭製複計試話認誰請較輔這連遠適選還銷鐘開間陸階隱靈頁順頭額顏體髮鳴麼黃點龍', S = '并来个侧尽两刚动参圆团够娇写导属几强换择败数断时暂会标样决没减潜独猎现环画盘确御种红级结绒绢绮总绘罗肠旧荐兰制复计试话认谁请较辅这连远适选还销钟开间陆阶隐灵页顺头额颜体发鸣么黄点龙', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
   // Only the characters used on this page. New words need theirs added.
-  const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一上下不世並也二些他仙代以住体作你保修個做停側像儘充先入全兩八共其具再冰出切到制刷剛剩加助動去參只可右各合同含和品哪器圓團在地均填增外多夠大失奇好始嬌字完定寫導小少就工左差己已幽幾序強心怎思想成我或扇找把按掉接控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正武每比民水決沒法清減火烈獨獵玉現環瓣生用由界略畫疏的盤目相省看知確示禦秋秒種空穿立第等简算系紅級結絨絹綺總繁繪缺羅能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡表製複要角計試話認誰請计起足跳較輔近這通連道遠適選還部配量金銷鐘開間防限陸階隱零需露靈面頁順頭額顏香骨體髮魂鳴鸣麼黃點龍（），：；？｜';
+  const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一上下不世並也二些他仙代以住体作你來保修個做停側像儘充先入全兩八共其具再冰出切到制刷剛剩加助動去參及只可右各合同含和品哪器圓團在地均填增外多夠大失奇好始嬌字完定寫導小少就工左差己已幽幾序強心怎思想成我或扇找把按掉接控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正武每比民水決沒法清減潛火烈獨獵玉現環瓣生用由界略畫疏的盤目相省看知確示禦秋秒種空穿立第等简算系紅級結絨絹綺總繁繪缺羅能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡表製複要角計試話認誰請计起足跳較輔近這通連道遠適選還部都配量金銷鐘開間防限陸階隱零需露靈面頁順頭額顏香骨體髮魂鳴鸣麼黃點龍（），：；？｜';
   const to = new Map([...T].map((c, i) => [c, S[i]])), any = new RegExp(`[${T}]`, 'g'), swap = t => t.replace(any, c => to.get(c));
   let on = false; try { on = localStorage.getItem(KEY) === 's'; } catch {}
   const was = new WeakMap();                                             // node -> { what: its 繁體 }
@@ -204,7 +204,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .ln{stroke-dasharray:1;stroke-dashoffset:0}
 
 footer{color:#b3b8d2;font-size:15px;padding:44px max(18px,calc((100vw - 1200px)/2)) calc(56px + env(safe-area-inset-bottom,0px));display:grid;gap:14px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-footer b{font-weight:500;color:#e6e8f3}footer p span{display:inline-block}footer .more{justify-self:start;margin:-8px 0;padding:8px 0;font-size:11px;color:#8d93b3;text-decoration:none}footer .hanzi{font-size:26px;color:#e6e8f3}
+footer b{font-weight:500;color:#e6e8f3}footer p span{display:inline-block}footer .about{grid-column:1/-1;max-width:44em;display:grid;gap:10px}footer .more{justify-self:start;margin:-8px 0;padding:8px 0;font-size:11px;color:#8d93b3;text-decoration:none}footer .hanzi{font-size:26px;color:#e6e8f3}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 #verdict{padding-right:20px}#verdict,#why,.hint,.head p,footer p{word-break:keep-all;overflow-wrap:anywhere}
 /*tabs*/.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;border:0;background:none}.tabs::before{content:"";position:absolute;transform:translateX(calc(var(--p,0)*100%))}
@@ -249,7 +249,7 @@ footer b{font-weight:500;color:#e6e8f3}footer p span{display:inline-block}footer
   <div id="plan"></div>
 </section>
 </main>
-<footer><p class="hanzi" translate="no">仙草共鳴</p><p><span>本工具由 <b translate="no">全民の小水</b> 製作。</span><span>省下的是你的仙草，掉的是我的頭髮。</span></p><button type="button" class="pause" id="still">暫停動畫</button><a class="more" href="guide.html">仙草共鳴攻略</a></footer>
+<footer><p class="hanzi" translate="no">仙草共鳴</p><div class="about"><p><span>本工具由 <b translate="no">全民の小水</b> 製作。</span><span>省下的是你的仙草，掉的是我的頭髮。</span></p><p>《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的相思、幽香、望穿和各系大草、小草，算出最省的仙草共鳴點法，以及不夠時最少要開幾個自選。</p><p>4階、6階、8階、10階都能算。強攻、敏攻、控制、輔助各做幾個，可以自己定，也可以自動搭配。每個武魂潛能兩頁要點到幾級，都會畫出來。</p></div><button type="button" class="pause" id="still">暫停動畫</button><a class="more" href="guide.html">仙草共鳴攻略</a></footer>
 <a id="peek" class="busy" href="#boards"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><path d=""/></svg><span><b>正在計算…</b><small></small></span><em><span>查看方案</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12M4.8 10.6 10 15.8l5.2-5.2"/></svg></em></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"><clipPath id="round"><circle r="233"/></clipPath><radialGradient id="disc" cy=".4" r=".62"><stop stop-color="#f8f0dc"/><stop offset="1" stop-color="#e9dab6"/></radialGradient></defs></svg>
 <script id="solver">
