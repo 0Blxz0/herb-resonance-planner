@@ -71,12 +71,6 @@
 python build.py
 ```
 
-## 來源
-
-- 規則來自 [herb-resonance.pages.dev](https://herb-resonance.pages.dev/) 和微信小程式「清念算簿」，每一級的消耗再對照遊戲內的數字。
-- 玩家自製，非官方，與遊戲及發行商無關。
-- 仙草圖片和遊戲名稱屬於遊戲發行商。
-
 ## English
 
 A herb resonance planner for the PC game 斗羅大陸：獵魂世界. Enter the herbs you own and how many 武魂 you want to build. It finds the plan that opens the fewest 自選 (herb choice boxes) and draws the level for every slot. The page is in Traditional Chinese with a switch to Simplified.
