@@ -122,6 +122,7 @@ const WORTH = { x: 15, y: 4, w: 8, c: 1, d: 1 };                         // 大�
           rank: {x, y, w, c, d}: 1 = run short of it first … 5 = protect it most. The same number counts equally. 6 = cannot run short,
           box: {c, d}: 大草自選 and 小草自選 owned; each gives one herb of any type,
           total: how many builds in all, when the planner may choose the split. count is then the least for each type,
+          cap: [4] the most for each type (optional, only used with total),
           bar: types that must not need any 自選 (optional),
           less: {t, k, far} (optional): each 自選 for type t counts k times, k whole. far: also those that aren't owned,
           lacks (optional): known from another run that the stock alone isn't enough (unsure: only assumed). least: the smallest shortage known to be possible,
@@ -131,6 +132,8 @@ const WORTH = { x: 15, y: 4, w: 8, c: 1, d: 1 };                         // 大�
    Each step up in rank makes a herb count three times as much;
    one that cannot run short counts so much that it only does when every plan would. A herb still missing counts as much as opening 100.
    Returns exact: false if time ran out before the plan was proven best, and none: true if it is proven that the stock alone isn't enough. */
+// The most 武魂 a type may have when the planner chooses the split.
+const capOf = (job, t) => Math.min(job.total, job.cap?.[t] ?? Infinity);
 /* Of a long list, the builds that are among the best n for some price of each herb, and the best many for each of the prices given. */
 function shortList(set, n, prices, many, also = []) {
   if (set.length < 400) return set;
@@ -149,11 +152,13 @@ function solveExact(job, seconds = 25, onBetter) {
   let end = begin + seconds * 400;                                        // moved later for the second stage
   const N = job.total || 0, parts = [];                                   // N > 0: the planner chooses the split
   job.count.forEach((n, t) => {
-    if (!n && !N) return;
+    const top = N ? capOf(job, t) : n;                                    // the most builds this type may have
+    if (!n && !N || !top) return;
     const k = N ? null : job.mode === 'mix' ? job.second[t] : 0;
-    const steps = N ? Array(N).fill('any') : k === null ? Array(n).fill('any') : [...Array(k).fill('two'), ...Array(n - k).fill('one')];
-    parts.push({ t, n, own: own.types[t], steps: steps.map(s => { const set = buildsFor(job.mode, job.mode === 'mix' ? s : 'one'); return job.thin?.[t]?.get(set) || set; }) });
+    const steps = N ? Array(top).fill('any') : k === null ? Array(n).fill('any') : [...Array(k).fill('two'), ...Array(n - k).fill('one')];
+    parts.push({ t, n, top, own: own.types[t], steps: steps.map(s => { const set = buildsFor(job.mode, job.mode === 'mix' ? s : 'one'); return job.thin?.[t]?.get(set) || set; }) });
   });
+  if (N && parts.reduce((s, p) => s + p.top, 0) < N) return { plan: null, short: Infinity, exact: true, none: true };
   // One weight per herb: 相思, 幽香, 望穿, then 大草 and 小草 for each type.
   const R = 3 + parts.length * 2, have = [own.x, own.y, own.w, ...parts.flatMap(p => [p.own.c, p.own.d])];
   const herb = i => i < 3 ? 'xyw'[i] : i % 2 ? 'c' : 'd';
@@ -165,7 +170,6 @@ function solveExact(job, seconds = 25, onBetter) {
   const miss = have.map((_, i) => gone[herb(i)] * (barred(i) && job.rank[herb(i)] < 6 ? 200 : 1) + tilt[i]);   // 大草 and 小草 are adjusted in step 2
 
   // Cheapest builds under the weights, and how much those would use in total.
-  // rest(i, s, done): the least the remaining builds can cost once type i has s builds (done: it gets no more).
   function cheapest(m) {
     const used = new Float64Array(R), low = [], pick = [];
     parts.forEach((p, i) => {
@@ -187,27 +191,21 @@ function solveExact(job, seconds = 25, onBetter) {
     let sum = 0;
     if (!N) {
       low.forEach((l, i) => l.forEach((v, s) => { sum += v; add(i, pick[i][s], 1); }));
-      return { sum, used, rest: (i, s) => { let v = sum; for (let j = 0; j < s; j++) v -= low[i][j]; return v; } };
+      return { sum, used };
     }
-    const each = low.map(l => l[0]), least = Math.min(...each), best = each.indexOf(least);
+    // The minimum of every type first, the others as cheap as their limits allow.
+    const each = low.map(l => l[0]);
     let left = N;
     parts.forEach((p, i) => { sum += p.n * each[i]; left -= p.n; add(i, pick[i][0], p.n); });
-    sum += left * least; add(best, pick[best][0], left);
-    const other = each.map((_, i) => Math.min(...each.filter((_, j) => j !== i)));
-    return { sum, used, rest: (i, s, done) => {
-      const own = Math.max(0, parts[i].n - s);
-      if (done && own) return Infinity;
-      let v = own * each[i], n = N - s - own;
-      parts.forEach((p, j) => { if (j !== i) { v += p.n * each[j]; n -= p.n; } });
-      return n < 0 ? Infinity : n ? v + n * (done ? other[i] : least) : v;
-    } };
+    for (const i of parts.map((_, i) => i).sort((p, q) => each[p] - each[q])) { const n = Math.min(left, parts[i].top - parts[i].n); sum += n * each[i]; left -= n; add(i, pick[i][0], n); }
+    return { sum, used };
   }
   /* Best weights, from a small linear program that allows fractions of builds (simplex, adding builds as needed).
      goal: 'use' = least herbs used within the stock, 'short' = least missing, 'fit' = smallest share of the stock,
      'tie' = least used when S may be missing (rate: what one missing herb is then worth),
      'pool' = least missing with shared 自選 (pool: what one missing 大草 and 小草 then cost). */
   function weights(goal, S) {
-    const sets = [];                                                      // which builds count towards which row
+    const sets = [], caps = [];                                           // which builds count towards which row; caps: rows for the most of a type
     let M = R;
     const need = [], total = N ? M++ : -1;
     if (N) need[total] = N;
@@ -216,7 +214,7 @@ function solveExact(job, seconds = 25, onBetter) {
     const pools = goal === 'pool' ? { c: M++, d: M++ } : null;
     if (pools) for (const h in pools) need[pools[h]] = box[h] + 1e-7;
     parts.forEach((p, i) => {
-      if (N) { const rows = [total]; if (p.n) { need[M] = p.n; rows.push(M++); } sets.push({ i, set: p.steps[0], rows }); }
+      if (N) { const rows = [total]; if (p.n) { need[M] = p.n; rows.push(M++); } if (p.top < N) { need[M] = p.top + 1e-7; caps[M] = true; rows.push(M++); } sets.push({ i, set: p.steps[0], rows }); }
       else for (const set of new Set(p.steps)) { need[M] = p.steps.filter(q => q === set).length; sets.push({ i, set, rows: [M++] }); }
     });
     const BIG = 1e6, HUGE = Math.max(BIG, goal === 'short' || pools ? 1e3 * top : 0), base = goal === 'use' || goal === 'tie' ? use : have.map(() => 0), extra = goal === 'tie' ? have.map(() => 0) : goal === 'short' ? miss : pools ? have.map((_, i) => barred(i) ? miss[i] : open[herb(i)] + tilt[i]) : have.map(() => BIG);
@@ -247,6 +245,7 @@ function solveExact(job, seconds = 25, onBetter) {
         if (r < R) { offer(-pi[r], () => [unit(r, 1), 0]); const q = barred(r) ? undefined : pools?.[herb(r)]; offer(extra[r] + pi[r] - (B >= 0 ? pi[B] * miss[r] / top : 0) - (q ? pi[q] : 0), () => { const a = unit(r, -1); if (B >= 0) a[B] = miss[r] / top; if (q) a[q] = 1; return [a, extra[r]]; }); }   // left over, missing
         else if (r === pools?.c || r === pools?.d) { const h = r === pools.c ? 'c' : 'd'; offer(-pi[r], () => [unit(r, 1), 0]); offer(gone[h] - open[h] + pi[r], () => [unit(r, -1), gone[h] - open[h]]); }
         else if (r === B) offer(-pi[r], () => [unit(r, 1), 0]);
+        else if (caps[r]) offer(-pi[r], () => [unit(r, 1), 0]);                                                       // fewer than the most
         else if (N && r !== total) offer(pi[r], () => [unit(r, -1), 0]);                                               // more than the minimum
       }
       if (goal === 'fit') offer(1 + have.reduce((x, v, r) => x + pi[r] * v, 0), () => { const a = new Float64Array(M); have.forEach((v, r) => a[r] = -v); return [a, 1]; });
@@ -321,7 +320,7 @@ function solveExact(job, seconds = 25, onBetter) {
         A.push(prev = a);
       }
       const need = Array((N || job.count.reduce((x, y) => x + y, 0)) + 1).fill(Infinity);
-      if (!N) need[p.n] = A[p.n][0]; else for (let n = p.n; n <= N; n++) need[n] = n === 1 ? one(buildsFor(job.mode, 'one')) : A[n][0];
+      if (!N) need[p.n] = A[p.n][0]; else for (let n = p.n; n <= top; n++) need[n] = n === 1 ? one(buildsFor(job.mode, 'one')) : A[n][0];
       pot.parts.push({ A, DD, C, D, g, need, value: (c, d) => pc * c + pd * d + f(c, d), pc, pd, slim: slim(p.steps[0]).n });
     });
     return pot;
@@ -344,7 +343,7 @@ function solveExact(job, seconds = 25, onBetter) {
       const w = w5(t, i), out = Array(all + 1).fill(Infinity);
       if (!N) { let v = 0, last, low; for (const set of p.steps) { if (set !== last) low = lowest(last = set, w); v += low; } out[p.n] = v; return out; }
       const v = lowest(p.steps[0], w);
-      for (let n = p.n; n <= all; n++) out[n] = n === 1 ? lowest(single, w) : n * v;
+      for (let n = p.n; n <= p.top; n++) out[n] = n === 1 ? lowest(single, w) : n * v;
       return out;
     });
     const join = (a, b) => { const o = Array(all + 1).fill(Infinity); a.forEach((v, i) => { if (v < Infinity) for (let j = 0; i + j <= all; j++) if (v + b[j] < o[i + j]) o[i + j] = v + b[j]; }); return o; };
@@ -515,7 +514,7 @@ function solveExact(job, seconds = 25, onBetter) {
       const p = parts[i];
       if (N) {
         if (p.n < 2) runs[i].push([grow(i, [single], n => n === 1), 1, 1]);   // a single build of a type can't use the second page
-        if (N > 1) runs[i].push([grow(i, p.steps, n => n > 1 && n >= p.n), 2, N]);
+        if (p.top > 1) runs[i].push([grow(i, p.steps, n => n > 1 && n >= p.n), 2, p.top]);
       } else runs[i].push([grow(i, p.steps, n => n === p.n), p.n, p.n]);
       every.forEach((t, k) => {
         for (const [run, from, to] of runs[i]) for (let n = from; n <= to; n++) if (n >= p.n) t.need[i][n] = run.need?.[k]?.[n] ?? Infinity;
@@ -679,8 +678,8 @@ function solveExact(job, seconds = 25, onBetter) {
   const easy = () => {
     const share = parts.map(p => p.n);
     if (N) for (let left = N - share.reduce((a, b) => a + b, 0); left > 0; left--) {
-      const one = share.indexOf(1);                                       // avoid leaving a type with a single build
-      share[one >= 0 ? one : left > 1 ? share.indexOf(Math.min(...share)) : share.indexOf(Math.max(...share))]++;
+      const open = share.map((n, i) => i).filter(i => share[i] < parts[i].top), one = open.find(i => share[i] === 1), by = (a, b) => share[a] - share[b];   // avoid leaving a type with a single build
+      share[one ?? (left > 1 ? open.filter(i => parts[i].top > 1).sort(by)[0] : undefined) ?? open.sort((a, b) => by(b, a))[0]]++;
     }
     const plan = [[], [], [], []], u = have.map(() => 0);
     parts.forEach((p, i) => {
@@ -1146,22 +1145,24 @@ function keep(pool, b) {
 /* aim: { q: {c: [4], d: [4]}: what opening one 自選 for each type costs, over: {c, d}: what one more than those owned costs on top, box: {c, d}: 自選 owned,
           miss: {x, y, w, t}: what a missing herb costs, use: {x, y, w, t, c, d}: what using one of a herb costs }
    n: [4] how many builds of each type, or total: how many in all. */
-function bound(goal, own, aim, { n, total, only = [] }, until, fine) {
-  const types = [0, 1, 2, 3].filter(t => total || n[t]), rows = 14, m = rows + (total ? 1 : types.length), rowOf = t => total ? rows : rows + types.indexOf(t);
-  const rhs = Float64Array.from([own.x, own.y, own.w, own.t || 0, ...own.types.flatMap(v => [v.c, v.d]), aim.box.c, aim.box.d, ...(total ? [total] : types.map(t => n[t]))], (v, i) => v + (i < rows ? 1e-7 * (i * 7 % 11 + 1) : 0));
+function bound(goal, own, aim, { n, total, cap, only = [] }, until, fine) {
+  const most = t => Math.min(total, cap?.[t] ?? Infinity), types = [0, 1, 2, 3].filter(t => total ? most(t) : n[t]), capped = total ? types.filter(t => most(t) < total) : [], rows = 14, m = rows + (total ? 1 + capped.length : types.length), rowOf = t => total ? rows : rows + types.indexOf(t), capRow = t => rows + 1 + capped.indexOf(t);
+  const worthOf = t => y[rowOf(t)] + (capped.includes(t) ? y[capRow(t)] : 0);   // what one more 武魂 of type t is worth
+  const rhs = Float64Array.from([own.x, own.y, own.w, own.t || 0, ...own.types.flatMap(v => [v.c, v.d]), aim.box.c, aim.box.d, ...(total ? [total, ...capped.map(most)] : types.map(t => n[t]))], (v, i) => v + (i < rows ? 1e-7 * (i * 7 % 11 + 1) : 0));
   // What a variable takes from each row: a build, s = left over, h = short, v = more 自選 than owned.
-  const col = e => { const a = new Float64Array(m); if (e.b) { const b = e.b; a[0] = b.x; a[1] = b.y; a[2] = b.w; a[3] = b.t; a[4 + 2 * e.t] = b.c; a[5 + 2 * e.t] = b.d; a[rowOf(e.t)] = 1; } else if (e.k === 's') a[e.i] = 1; else if (e.k === 'h') { a[e.i] = -1; if (e.i > 3) a[12 + e.i % 2] = 1; } else a[e.i] = -1; return a; };
+  const col = e => { const a = new Float64Array(m); if (e.b) { const b = e.b; a[0] = b.x; a[1] = b.y; a[2] = b.w; a[3] = b.t; a[4 + 2 * e.t] = b.c; a[5 + 2 * e.t] = b.d; a[rowOf(e.t)] = 1; if (capped.includes(e.t)) a[capRow(e.t)] = 1; } else if (e.k === 's') a[e.i] = 1; else if (e.k === 'h') { a[e.i] = -1; if (e.i > 3) a[12 + e.i % 2] = 1; } else a[e.i] = -1; return a; };
   const U = ALL.map(h => aim.use?.[h] || 0), miss = [aim.miss.x, aim.miss.y, aim.miss.w, aim.miss.t]; let K = 1, soft = 0;
   const cost = e => e.b ? K * (U[0] * e.b.x + U[1] * e.b.y + U[2] * e.b.w + U[3] * e.b.t + U[4] * e.b.c + U[5] * e.b.d) + soft * (e.b.ease + .001 * tidy(e.b)) : e.k === 's' ? 0 : K * (e.k === 'v' ? aim.over[e.i > 12 ? 'd' : 'c'] : e.i < 4 ? miss[e.i] : aim.q[e.i % 2 ? 'd' : 'c'][(e.i - 4) >> 1]);
-  const others = [...Array(rows).keys()].flatMap(i => i < 12 ? [{ k: 's', i }, { k: 'h', i }] : [{ k: 's', i }, { k: 'v', i }]);
+  const others = [...Array(rows).keys()].flatMap(i => i < 12 ? [{ k: 's', i }, { k: 'h', i }] : [{ k: 's', i }, { k: 'v', i }]).concat(capped.map(t => ({ k: 's', i: capRow(t) })));
   const pools = types.map(t => poolOf(goal, t, only[t]));
   const ask = (pi, many = 1, stir = 0) => types.map((t, i) => cheapest(goal, [0, 1, 2, 3, 4 + 2 * t, 5 + 2 * t].map((r, j) => Math.max(0, pi[r]) + K * U[j] + soft * .001 * TIDY[j]), soft, only[t], many, stir).map(o => ({ t, v: o.v, b: keep(pools[i], o.make()) })));
   const base = ask([15, 4, 8, 8, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0]).map(l => ({ t: l[0].t, b: l[0].b }));
-  // Start: one build of each type (or of the type with most herbs), and what is short or left over with it.
-  const start = total ? [base.reduce((a, e) => own.types[e.t].c + own.types[e.t].d > own.types[a.t].c + own.types[a.t].d ? e : a)] : base, left = Float64Array.from(rhs);
-  for (const e of start) { const a = col(e), k = total || n[e.t]; for (let i = 0; i < rows; i++) left[i] -= k * a[i]; }
+  // Start: one build of each type (or of the types with most herbs, as many as they may have), and what is short or left over with it.
+  const start = [], left = Float64Array.from(rhs), num = [];
+  if (total) { let k = total; for (const e of [...base].sort((a, b) => own.types[b.t].c + own.types[b.t].d - own.types[a.t].c - own.types[a.t].d)) if (k > 0) { start.push(e); num.push(Math.min(k, most(e.t))); k -= num[num.length - 1]; } } else base.forEach(e => { start.push(e); num.push(n[e.t]); });
+  for (const [j, e] of start.entries()) { const a = col(e), k = num[j]; for (let i = 0; i < rows; i++) left[i] -= k * a[i]; }
   const basis = []; for (let i = 0; i < 12; i++) { const s = left[i] < 0; basis.push({ k: s ? 'h' : 's', i }); if (s && i > 3) left[12 + i % 2] += left[i]; }
-  for (const i of [12, 13]) basis.push({ k: left[i] < 0 ? 'v' : 's', i }); basis.push(...start);
+  for (const i of [12, 13]) basis.push({ k: left[i] < 0 ? 'v' : 's', i }); basis.push(...start, ...capped.filter(t => { const j = start.findIndex(e => e.t === t); return j < 0 || j === start.length - 1; }).map(t => ({ k: 's', i: capRow(t) })));
   let inv, x;
   const invert = () => {
     const a = basis.map(col), M = Array.from({ length: m }, (_, i) => Float64Array.from({ length: 2 * m }, (_, j) => j < m ? a[j][i] : +(j - m === i)));
@@ -1175,10 +1176,10 @@ function bound(goal, own, aim, { n, total, only = [] }, until, fine) {
       const cb = basis.map(cost); y = Float64Array.from({ length: m }, (_, j) => { let s = 0; for (let i = 0; i < m; i++) s += cb[i] * inv[i][j]; return s; });
       const eps = 1e-7 * K; let best = -eps, e = null;
       for (const o of others) { const i = o.i, v = o.k === 's' ? -y[i] : cost(o) + y[i] - (o.k === 'h' && i > 3 ? y[12 + i % 2] : 0); if (v < best) { best = v; e = o; } }
-      pools.forEach((p, i) => { const t = types[i], a = 4 + 2 * t, z = y[rowOf(t)]; for (const b of p.l) { const v = cost({ b }) - y[0] * b.x - y[1] * b.y - y[2] * b.w - y[3] * b.t - y[a] * b.c - y[a + 1] * b.d - z; if (v < best) { best = v; e = { t, b }; } } });
+      pools.forEach((p, i) => { const t = types[i], a = 4 + 2 * t, z = worthOf(t); for (const b of p.l) { const v = cost({ b }) - y[0] * b.x - y[1] * b.y - y[2] * b.w - y[3] * b.t - y[a] * b.c - y[a + 1] * b.d - z; if (v < best) { best = v; e = { t, b }; } } });
       if (!e) {
         if (Date.now() > until) return;
-        const found = ask(Float64Array.from(y, v => -v), 2).map(l => l[0]), gap = found.map(o => o.v - y[rowOf(o.t)]), all = rhs.reduce((s, v, i) => s + v * y[i], 0);
+        const found = ask(Float64Array.from(y, v => -v), 2).map(l => l[0]), gap = found.map(o => o.v - worthOf(o.t)), all = rhs.reduce((s, v, i) => s + v * y[i], 0);
         if (K === 1) low = Math.max(low, all + (total ? total * Math.min(0, ...gap) : gap.reduce((s, v, i) => s + n[types[i]] * Math.min(0, v), 0)));
         const i = gap.indexOf(Math.min(...gap)); if (gap[i] > -eps * 10) { sure = true; return; }
         e = { t: found[i].t, b: found[i].b }; if (K === 1 && low > (aim.most ?? Infinity) + 1e-6) return;
@@ -1370,10 +1371,12 @@ function solveDeep(job, seconds, onBetter, aim = wishOf(job), from) {
     return answer(best, { exact, none: floor > 0 });
   }
   // Any split: first the bound for all of them, then the splits nearest to the one it ends with.
-  const r = bound(goal, own, aim, { total }, begin + 400 * seconds, true), floor = up(r.low), mean = [0, 1, 2, 3].map(t => r.part.filter(e => e.t === t).reduce((s, e) => s + e.v, 0)), tried = new Set(); let best = null, given = 0;
+  if ([0, 1, 2, 3].reduce((s, t) => s + capOf(job, t), 0) < total) return FAIL;
+  const r = bound(goal, own, aim, { total, cap: job.cap }, begin + 400 * seconds, true), floor = up(r.low), mean = [0, 1, 2, 3].map(t => r.part.filter(e => e.t === t).reduce((s, e) => s + e.v, 0)), tried = new Set(); let best = null, given = 0;
   if (r.stop) return FAIL;
   if (lane.n > 1) onBetter?.({ low: floor, early: true });
-  const splits = []; for (let a = 0; a <= total; a++) for (let b = 0; a + b <= total; b++) for (let c = 0; a + b + c <= total; c++) { const n = [a, b, c, total - a - b - c]; if (fits(n)) splits.push(n); }
+  const splits = []; for (let a = 0; a <= total; a++) for (let b = 0; a + b <= total; b++) for (let c = 0; a + b + c <= total; c++) { const n = [a, b, c, total - a - b - c]; if (fits(n) && n.every((v, t) => v <= capOf(job, t))) splits.push(n); }
+  if (!splits.length) return FAIL;
   const mine = i => splits.length < 20 || i % lane.n === lane.i;               // few splits: all searches look at all of them
   const far = (n, m) => n.reduce((s, v, t) => s + (v - m[t]) ** 2, 0), give = () => { if (onBetter && best && best.owe !== given) { given = best.owe; onBetter(answer(best, { exact: false, none: floor > 0, early: true })); } };
   if (known) best = { list: known, owe: owes(totals(known), own, aim), v: Infinity, n: job.hint.map(l => l.length) };
@@ -1403,14 +1406,14 @@ function nearDeep(job, start, aim, ms) {
 // 10階 with 天鵝: one 武魂 that uses 天鵝 is set, for each type in turn, and the exact search does the others. Keeps r unless that opens fewer 自選.
 function besideSwan(job, r, ms, onBetter) {
   if (!r.plan || r.exact || r.owe < 1 || (job.total || job.count.reduce((a, b) => a + b, 0)) < 3) return r;
-  const until = Date.now() + ms, unit = job.box?.c || job.box?.d ? 10 : 1, own = job.own, n = job.total ? null : job.count, b = bound(10, own, wishOf(job), n ? { n, only: n.map(v => v === 1) } : { total: job.total }, Date.now() + 600, true);
+  const until = Date.now() + ms, unit = job.box?.c || job.box?.d ? 10 : 1, own = job.own, n = job.total ? null : job.count, b = bound(10, own, wishOf(job), n ? { n, only: n.map(v => v === 1) } : { total: job.total, cap: job.cap }, Date.now() + 600, true);
   // The best build for each type and number of 天鵝. Those that use most of it go first, because that leaves most of the others.
-  const tops = new Map(); for (const t of [0, 1, 2, 3]) if (!n || n[t] > 1) for (const e of poolOf(10, t, false).l) if (e.t && e.t <= own.t && e.x <= own.x && e.y <= own.y && e.w <= own.w) { const v = b.worse(t, e), id = t + ',' + e.t, o = tops.get(id); if (!o || v < o.v - 1e-6) tops.set(id, { t, b: e, v }); }
+  const tops = new Map(); for (const t of [0, 1, 2, 3]) if (n ? n[t] > 1 : capOf(job, t) > 1) for (const e of poolOf(10, t, false).l) if (e.t && e.t <= own.t && e.x <= own.x && e.y <= own.y && e.w <= own.w) { const v = b.worse(t, e), id = t + ',' + e.t, o = tops.get(id); if (!o || v < o.v - 1e-6) tops.set(id, { t, b: e, v }); }
   const now = r.plan.flatMap((p, t) => p.filter(b => b.t).map(b => ({ t, b }))), ones = own.t < 10 ? [...tops.values()].sort((a, b) => b.b.t - a.b.t || a.v - b.v).slice(0, 8).filter((_, i) => i % lane.n === lane.i).map(e => [e]) : [];
   for (const set of now.length ? [now, ...ones] : ones) {
     if (Date.now() > until || r.owe < 1) break;
     const u = totals(set), has = [0, 1, 2, 3].map(t => set.filter(e => e.t === t).map(e => e.b));
-    const rest = { ...job, most: undefined, total: job.total ? job.total - set.length : 0, count: job.count.map((v, t) => n ? v - has[t].length : v), own: { x: own.x - u.x, y: own.y - u.y, w: own.w - u.w, t: 0, types: own.types.map((v, t) => ({ c: v.c - u.types[t].c, d: v.d - u.types[t].d })) } };
+    const rest = { ...job, most: undefined, total: job.total ? job.total - set.length : 0, cap: job.cap?.map((v, t) => v === null ? null : v - has[t].length), count: job.count.map((v, t) => n ? v - has[t].length : v), own: { x: own.x - u.x, y: own.y - u.y, w: own.w - u.w, t: 0, types: own.types.map((v, t) => ({ c: v.c - u.types[t].c, d: v.d - u.types[t].d })) } };
     const over = [0, 0]; if (rest.own.x < 0 || rest.own.y < 0 || rest.own.w < 0) continue;
     rest.own.types.forEach(v => { over[0] += Math.max(0, -v.c); over[1] += Math.max(0, -v.d); v.c = Math.max(0, v.c); v.d = Math.max(0, v.d); });
     if (over[0] + over[1] >= r.owe || !(job.total ? rest.total : rest.count.some(Boolean))) continue;
@@ -1425,6 +1428,7 @@ function besideSwan(job, r, ms, onBetter) {
 /* The answer for a job. 4階 to 10階 on the first page and 10階 without 天鵝 go through the exact search of solveExact(), everything else through solveDeep().
    The exact search leaves out some second pages. When a plan of it still opens 自選 and the bound says there may be one that opens fewer, solveDeep() goes on from it with all of them. */
 function solveHerbs(job, seconds = 25, onBetter) {
+  if (job.total && [0, 1, 2, 3].reduce((s, t) => s + capOf(job, t), 0) < job.total) return { plan: null, short: Infinity, exact: true, none: true };
   if (job.brief) return isDeep(job) || job.mode !== 'mix' || job.less || job.bar || job.unsure ? solveHerbs({ ...job, brief: false }, seconds) : briefly(job);
   // Without a type that has two 武魂 there are only first pages: the exact search settles that by itself.
   if (job.mode === 'mix' && (job.total ? job.total === 1 : job.count.every(n => n < 2)) && !(job.less || job.bar || job.unsure)) { const one = r => { if (r.used) r.used.t = 0; return r; }; return one(solveExact({ ...job, lane: undefined }, seconds, onBetter && (r => onBetter(one(r))))); }
@@ -1450,9 +1454,16 @@ function solveHerbs(job, seconds = 25, onBetter) {
   const h = freely(() => solveExact({ ...job, most: undefined }, Math.min(2.5, seconds / 3))), more = h.plan ? h.owe ?? h.short : Infinity;
   return more < left - .5 * unit && more <= (job.most ?? Infinity) ? { ...out(h), exact: floor > more / unit - .999 } : { ...low, exact: false };
 }
+// Whether the herbs and the 自選 owned are enough for this job. First whether that can be ruled out, which is quick. gap: then find the nearest plan all the same, to see what is missing.
+const enough = (job, r) => !!r.plan && [...'xywt'].every(h => !(r.used[h] > job.own[h])) && ['c', 'd'].every(h => r.used.types.reduce((s, u, t) => s + Math.max(0, u[h] - job.own.types[t][h]), 0) <= (job.box?.[h] || 0));
+function rung(job, gap, seconds) {
+  const ones = v => ({ c: v, d: v }), goal = isDeep(job) || job.mode === 'mix' ? goalOf(job) : 0, aim = { q: { c: [0, 0, 0, 0], d: [0, 0, 0, 0] }, over: ones(1), box: { ...ones(0), ...job.box }, miss: { x: 1, y: 1, w: 1, t: 1 } };
+  if (goal && !gap && freely(() => bound(goal, { t: 0, ...job.own }, aim, job.total ? { total: job.total, cap: job.cap } : { n: job.count, only: job.count.map(v => goal === 10 && v === 1) }, Date.now() + 900, false).low) > .001) return { able: false };
+  const r = solveHerbs(job, seconds), able = enough(job, r); return { able, r };
+}
 const freely = f => { loose = true; try { return f(); } finally { loose = false; } };
 // The fewest 自選 any 10階 plan can open, whatever its levels.
-const leastOf = job => freely(() => bound(10, { t: 0, ...job.own }, wishOf(job), job.total ? { total: job.total } : { n: job.count, only: job.count.map(v => v === 1) }, Date.now() + 700, false).low);
+const leastOf = job => freely(() => bound(10, { t: 0, ...job.own }, wishOf(job), job.total ? { total: job.total, cap: job.cap } : { n: job.count, only: job.count.map(v => v === 1) }, Date.now() + 700, false).low);
 // One of several searches for the same job. For 10階 without 天鵝 each goes another way: the exact search or solveDeep(), with low levels or with every level.
 function oneLane(job, seconds, onBetter) {
   if (goalOf(job) > 10 && isDeep(job)) return solveDeep(job, seconds, onBetter);

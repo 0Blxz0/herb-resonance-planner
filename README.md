@@ -8,15 +8,17 @@
 
 手機和電腦都能用，不用安裝。頁面可以切換成简体（仙草共鸣计算器）。[English below](#english)
 
-![仙草共鳴計算器：左邊填現有仙草，右邊選方案](docs/planner-hant.webp)
+![仙草共鳴計算器：左邊選階數、填武魂和仙草，右邊選方案](docs/planner-scale.webp)
 
 ## 功能
 
 **算方案**
 - 目標可選 4階到 20階，第一頁、第二頁和第三頁一起算。
 - 強攻、敏攻、控制、輔助各做幾個可以自己定，也可以只填總數，讓計算器自動搭配。
+- 自動搭配時，可以限制每一系最多做幾個。
 - 仙草不夠時，會找出大草自選和小草自選開得最少的方案，也能調整先缺哪一種。
 - 自選數量一樣時，後兩頁的等級盡量壓低。
+- 依共鳴的順序，列出目前最高可做到哪一步，下一步還差多少。
 
 **選方案**
 - 一次列出幾個方案，搭配或自選數量各不相同。推薦的方案開最少自選，數量一樣時選各系最平均的。
@@ -34,7 +36,7 @@
 - 右上角可以切換繁體和简体，下次打開會記住。
 - 填過的數量只存在你自己的瀏覽器裡，不會傳到別的地方，下次打開還在。
 
-<img src="docs/phone-hant.webp" alt="手機上的方案列表和花盤" width="560">
+<img src="docs/phone-scale.webp" alt="手機上的方案列表和花盤" width="560">
 
 ## 使用方式
 
@@ -74,6 +76,6 @@ python build.py
 
 ## English
 
-A herb resonance planner for the PC game 斗羅大陸：獵魂世界. Enter the herbs you own and how many 武魂 you want to build. It finds the plan that opens the fewest 自選 (herb choice boxes) and draws the level for every slot. It covers 4階 to 20階 on all three pages. The page is in Traditional Chinese with a switch to Simplified.
+A herb resonance planner for the PC game 斗羅大陸：獵魂世界. Enter the herbs you own and how many 武魂 you want to build. It finds the plan that opens the fewest 自選 (herb choice boxes) and draws the level for every slot. It covers 4階 to 20階 on all three pages, and shows the highest step you can reach and what the next one still needs. The page is in Traditional Chinese with a switch to Simplified.
 
 Open the [live page](https://0blxz0.github.io/herb-resonance-planner/), or download the repository and open `index.html`; there is nothing to install. The source is in `src/`, and `python build.py` rebuilds the pages. This is an unofficial tool made by a player.
