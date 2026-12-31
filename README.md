@@ -8,7 +8,7 @@
 
 手機和電腦都能用，不用安裝。頁面可以切換成简体（仙草共鸣计算器）。[English below](#english)
 
-![仙草共鳴計算器：左邊選階數、填武魂和仙草，右邊選方案](docs/planner-scale.webp)
+![仙草共鳴計算器：左邊選階數、填武魂和仙草，右邊選方案](docs/planner-box.webp)
 
 ## 功能
 
@@ -36,7 +36,7 @@
 - 右上角可以切換繁體和简体，下次打開會記住。
 - 填過的數量只存在你自己的瀏覽器裡，不會傳到別的地方，下次打開還在。
 
-<img src="docs/phone-scale.webp" alt="手機上的方案列表和花盤" width="560">
+<img src="docs/phone-box.webp" alt="手機上的方案列表和花盤" width="560">
 
 ## 使用方式
 
