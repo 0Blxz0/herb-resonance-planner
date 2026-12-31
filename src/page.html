@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>仙草共鳴計算器｜斗羅大陸：獵魂世界</title>
-<meta name="description" content="一個《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的仙草和想做的武魂個數，就能算出最省的方案或最少要開幾個自選，並把每個武魂兩頁的點法畫成花盤，標出每一格要點到幾級。可切換繁體和简体（仙草共鸣计算器）。">
+<meta name="description" content="一個《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的仙草和想做的武魂個數，就能算出 4階到 20階最省的方案或最少要開幾個自選，並把每個武魂三頁的點法畫成花盤，標出每一格要點到幾級。可切換繁體和简体（仙草共鸣计算器）。">
 <meta name="google-site-verification" content="K1t6kICuACWRs-Hv7mMxWRHciblPr8tFDeDSg-0kKXM">
 <link rel="canonical" href="https://0blxz0.github.io/herb-resonance-planner/">
 <meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN">
@@ -17,9 +17,9 @@
 <script>
 // 繁體 is what the page is written in. 简体 swaps characters as text appears, before it is painted.
 const ZH = (() => {
-  const T = '並來個側儘兩剛動參圓團夠嬌寫導屬幾強換擇敗數斷時暫會標樣決沒減潛獨獵現環畫盤確禦種紅級結絨絹綺總繪羅腸舊薦蘭製複計試話認誰請較輔這連遠適選還銷鐘開間陸階隱靈頁順頭額顏體髮鳴麼黃點龍', S = '并来个侧尽两刚动参圆团够娇写导属几强换择败数断时暂会标样决没减潜独猎现环画盘确御种红级结绒绢绮总绘罗肠旧荐兰制复计试话认谁请较辅这连远适选还销钟开间陆阶隐灵页顺头额颜体发鸣么黄点龙', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
+  const T = '並來個側儘剛動參圓團夠嬌寫導屬幾強換擇敗數斷時暫會標樣歸決沒減潛獨獵現環畫盤確禦種紅級結絨絹綺總繪羅聖腸舊薦蘭製複計試話認誰請資質較輔這連遠適選還銷鐘開間陸階隱靈頁順頭額體髮鳴鵝麼黃點龍', S = '并来个侧尽刚动参圆团够娇写导属几强换择败数断时暂会标样归决没减潜独猎现环画盘确御种红级结绒绢绮总绘罗圣肠旧荐兰制复计试话认谁请资质较辅这连远适选还销钟开间陆阶隐灵页顺头额体发鸣鹅么黄点龙', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
   // Only the characters used on this page. New words need theirs added.
-  const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一上下不世並也二些他仙代以住体作你來保修個做停側像儘充先入全兩八共其具再冰出切到制刷剛剩加助動去參及只可右各合同含和品哪器圓團在地均填增外多夠大失奇好始嬌字完定寫導小少就工左差己已幽幾序強心怎思想成我或扇找把按掉接控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正武每比民水決沒法清減潛火烈獨獵玉現環瓣生用由界略畫疏的盤目相省看知確示禦秋秒種空穿立第等简算系紅級結絨絹綺總繁繪缺羅能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡表製複要角計試話認誰請计起足跳較輔近這通連道遠適選還部都配量金銷鐘開間防限陸階隱零需露靈面頁順頭額顏香骨體髮魂鳴鸣麼黃點龍（），：；？｜';
+  const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一三上下不世並中也二些他仙以住体作你來保修個做停側像儘元充先入全八共其具再冰凡出切到制刷剛剩加助動去參及只可右各合同含吻和品哪器圓團在地均填境增外多夠大天失奇好始嬌字完定寫導小少就工左差己已帝幽幾序強心怎思想成我或所扇找把按掉接控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正武每比民水決沒法清減潛火烈獨獵玄玉現環瓣生用由界略畫疏的皇盤目相省看知確禦秋秒種空穿立第简算系紅級結絨絹綺總繁繪缺羅聖能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡製複要角計試話認誰請计資質起足跳較輔近這通連道遠適選還部都配量金銷鐘開間防限陸階隱雪零需露靈面頁順頭額香骨體髮魂鳴鵝鸣麼黃點龍（），：；？｜';
   const to = new Map([...T].map((c, i) => [c, S[i]])), any = new RegExp(`[${T}]`, 'g'), swap = t => t.replace(any, c => to.get(c));
   let on = false; try { on = localStorage.getItem(KEY) === 's'; } catch {}
   const was = new WeakMap();                                             // node -> { what: its 繁體 }
@@ -41,7 +41,7 @@ const ZH = (() => {
   const go = () => {
     root.lang = on ? 'zh-Hans' : 'zh-Hant';
     const id = on ? 'fonts-s' : 'fonts-t', c = on ? 'SC' : 'TC';
-    if (!document.getElementById(id)) document.head.append(Object.assign(document.createElement('link'), { id, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Noto+Sans+${c}:wght@400;500&family=Noto+Serif+${c}:wght@500;700;900&display=swap&text=${encodeURIComponent((on ? swap(FONT) : FONT) + '繁體简体')}` }));
+    if (!document.getElementById(id)) document.head.append(Object.assign(document.createElement('link'), { id, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Noto+Sans+${c}:wght@400;500;700&family=Noto+Serif+${c}:wght@500;700;900&display=swap&text=${encodeURIComponent((on ? swap(FONT) : FONT) + '繁體简体')}` }));
     if (on) eye.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR }); else eye.disconnect();
     walk(root);
   };
@@ -55,7 +55,7 @@ const ZH = (() => {
 .lang{position:absolute;z-index:2;top:clamp(10px,2vw,26px);right:clamp(10px,2vw,26px);display:flex;border:2px solid #6c74a8;border-radius:14px 0 14px 0;overflow:hidden;background:#f6f8fd}
 .lang button{min-width:58px;min-height:40px;padding:0 13px;border:0;background:none;color:#4a528c;font:500 16px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
 .lang button:hover{background:#e3e6f2}.lang button[aria-pressed=true]{background:#4a528c;color:#fff}.lang button:focus-visible{outline-offset:-5px}.lang button[aria-pressed=true]:focus-visible{outline-color:#fff}
-:root{color-scheme:light;--paper:#d6d7df;--bg:#f6f8fd;--panel:#ebecf4;--raise:#fff;--line:#b4b7c9;--edge:#6c74a8;--deep:#4a528c;--text:#3a4061;--soft:#53587a;--bronze:#7c4900;--bad:#9c2f1f;--amber:#7c4900;--x:#d0405a;--y:#a94eac;--w:#8a9860;--c:#c08419;--d:#cf3f78;--r:clamp(44px,9vw,104px);
+:root{color-scheme:light;--paper:#d6d7df;--bg:#f6f8fd;--panel:#ebecf4;--raise:#fff;--line:#b4b7c9;--edge:#6c74a8;--deep:#4a528c;--text:#3a4061;--soft:#53587a;--bronze:#7c4900;--bad:#9c2f1f;--amber:#7c4900;--x:#d0405a;--y:#a94eac;--w:#8a9860;--t:#d9704f;--c:#c08419;--d:#cf3f78;--r:clamp(44px,9vw,104px);
 --room:radial-gradient(34% 26% at 86% 4%,#6b6d78 0,transparent),radial-gradient(22% 20% at 4% 12%,#5a2a68,transparent),radial-gradient(16% 14% at 0 36%,#7a5a2c,transparent),radial-gradient(40% 16% at 38% 101%,#6d5a35,transparent),radial-gradient(46% 20% at 74% 101%,#2c5488,transparent),#0a0e1d}
 /* 大草 and 小草 in the colours of each type's real herbs */
 .t0{--c:#c08419;--d:#cf3f78}.t1{--c:#93449c;--d:#cb4a28}.t2{--c:#3a6bcb;--d:#2b8aac}.t3{--c:#a48a0e;--d:#5676cc}
@@ -107,6 +107,7 @@ form{display:grid;gap:clamp(48px,5vw,64px)}
 .pick label{position:relative;cursor:pointer;flex:1 1 auto}
 .pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
 .pick span{display:grid;place-content:center;text-align:center;height:100%;min-height:60px;padding:8px 18px;background:var(--bg);line-height:1.35;transition:background .2s,color .2s}
+#modes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}#modes span{padding-inline:4px}@media(max-width:640px){#modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pick small{font-size:13px;color:var(--soft)}
 .pick label:hover span{background:#fff}.pick input:checked+span{background:var(--deep);color:#fff;font-weight:500}.pick input:checked+span small{color:#dfe2f3}
 .pick input:focus-visible+span{outline:3px solid #7f9bff;outline-offset:-5px}
@@ -127,13 +128,14 @@ input::placeholder{color:var(--soft)}
 .bag{display:grid;gap:14px}
 .type{--n:2;background:radial-gradient(60% 80% at 0 100%,color-mix(in srgb,var(--c) 10%,transparent),transparent),radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--d) 10%,transparent),transparent),var(--bg);border-radius:34px 0 34px 0;padding:20px 18px 22px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
 .type header{grid-column:1/-1;display:flex;align-items:center;gap:12px}.fld{display:flex;align-items:center;gap:10px;margin-bottom:12px;line-height:1.35}.fld img{display:block;width:60px;height:60px;margin-left:-4px;flex:none}.fld b{display:block;font-weight:500;font-size:17px}.fld .full{white-space:nowrap}
-.all{--n:3;--c:var(--x);--d:var(--w)}form:not(.mix) .all{--n:2;--d:var(--y)}.own{--c:var(--bronze);--d:var(--edge)}
+.all{--c:var(--x);--d:var(--w)}form:not(.mix) .all{--d:var(--y)}.own{--c:var(--bronze);--d:var(--edge)}
+@media(max-width:379px){.type:not(.own) .fld{gap:6px}.type:not(.own) .fld img{width:54px;height:54px}}@media(max-width:345px){.type:not(.own) .fld{gap:4px}.type:not(.own) .fld img{width:44px;height:44px;margin-left:-6px}.type:not(.own) .full{font-size:12px}}
 .four{display:flex;padding-right:7px}.fld .four img{width:clamp(30px,10.5cqw,40px);height:auto;aspect-ratio:1;margin:0 -7px 0 0}
 @container(max-width:639px){.own .fld{flex-direction:column;align-items:flex-start;gap:6px}}
-@container(max-width:520px){.all{gap:16px 12px}.all .fld{flex-direction:column;gap:4px;text-align:center}.all .fld img{margin:0}.all .full{font-size:12px}.all .use{text-align:center;font-size:13px}.all input[type=number]{text-align:center;padding-inline:4px}}
+
 @container(max-width:310px){.count{padding-inline:10px}.count>div:first-child{gap:6px}.count svg{width:32px;height:32px}.count h3{font-size:19px}.count .cap{font-size:13px}}
 @container(min-width:600px){.counts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
-@container(min-width:640px){.type{grid-template-columns:86px repeat(var(--n),minmax(0,1fr));gap:0 22px;padding:22px 26px 24px 22px;border-radius:44px 0 44px 0}.type header{grid-column:1;flex-direction:column;justify-content:center;gap:10px;padding-right:18px;border-right:1px solid #cdd0df}}
+@container(min-width:640px){.type{grid-template-columns:86px repeat(var(--n),minmax(0,1fr));gap:0 22px;padding:22px 26px 24px 22px;border-radius:44px 0 44px 0}.type.all header{grid-row:1/3}form:not(.mix) .all header{grid-row:1}.type.all{row-gap:20px}.type header{grid-column:1;flex-direction:column;justify-content:center;gap:10px;padding-right:18px;border-right:1px solid #cdd0df}}
 .cap{display:block;font-size:14px;color:var(--soft);white-space:nowrap}
 .step{display:grid;grid-template-columns:minmax(34px,44px) minmax(28px,1fr) minmax(34px,44px);align-items:center;border:2px solid #8a90b4;background:var(--bg)}
 .step button{height:44px;border:0;background:none;color:var(--text);font:400 22px/1 "Noto Sans",sans-serif;cursor:pointer;touch-action:manipulation;transition:background .2s}.step button:hover{background:var(--raise)}
@@ -180,7 +182,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .boards{padding-top:0}
 .key{display:flex;flex-wrap:wrap;gap:14px 34px;margin:22px 0 clamp(36px,4vw,56px);color:var(--soft)}.key li{display:flex;align-items:center;gap:12px}.key svg{width:44px;height:44px;flex:none;overflow:visible}.key .wide{width:64px;height:26px}
 #plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,352px),1fr));gap:clamp(48px,5vw,76px) clamp(36px,5vw,64px)}
-.build header{display:flex;align-items:center;gap:14px;margin-bottom:14px}.build header svg{width:40px;height:40px}.build h3{font-size:24px}.build header b{margin-left:auto;font-weight:500;color:var(--bronze);font-size:17px}
+.build header{display:flex;align-items:center;gap:14px;margin-bottom:14px}.build header svg{width:40px;height:40px}.build h3{font-size:24px}.build header b{margin-left:auto;font-weight:500;color:var(--bronze);font-size:17px;text-align:right}.build header b small{display:block;margin-top:3px;font:700 15px/1.3 var(--sans);color:var(--text)}.asks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 26px;font-size:16px}.asks b{font-weight:500;color:var(--bronze)}.asks i{font-style:normal;opacity:.75}
 .mats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:16px}.mats li{display:flex;align-items:center;gap:12px;line-height:1.3}
 .mats i{flex:none;margin:5px;width:80px;height:80px;border-radius:50%;box-shadow:0 0 0 2.5px #dcbc82,0 0 0 5px #fff}.mats img{display:block;width:100%;height:100%;border-radius:50%}@container(max-width:444px){.mats i{width:clamp(52px,50cqw - 114px,80px);height:auto;aspect-ratio:1}.mats li{gap:8px}}
 .mats b{display:block;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums}.mats .full{white-space:nowrap}
@@ -191,9 +193,9 @@ input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;bac
 .tabs button:focus-visible{outline:3px solid #7f9bff;outline-offset:-5px}
 .tabs [aria-selected=true]{color:#fff}.tabs small,.lone small{display:block;font-size:clamp(13.5px,4cqw,15px);color:var(--bronze)}.tabs [aria-selected=true] small{color:#f3dcae}
 .tabs svg,.lone svg{flex:none;width:clamp(32px,11.4cqw,50px);height:auto}.lone{margin:0 0 18px;border:3px solid transparent}
-.pages{display:grid;grid-template-columns:100% 100%;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:0}.pages::-webkit-scrollbar{display:none}
-.pages>i{grid-area:1/1;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}.pages>i+i{grid-column:2}.stay{grid-area:1/1/2/3;position:sticky;left:0;width:50%;display:grid}.stay>.pg{grid-area:1/1}.pg{min-width:0}.pg[aria-hidden=true]{pointer-events:none}
-.stay>:first-child>:not(svg){opacity:calc(1 - 1.75*var(--p,0));translate:calc(-10px*var(--p,0))}.stay>:last-child .ds{opacity:var(--p,0)}.stay>:first-child .fl{opacity:calc(1 - 1.75*var(--p,0))}.stay>:last-child .fl{opacity:calc(1.75*var(--p,0) - .75)}.stay>:last-child>:not(svg){opacity:calc(1.75*var(--p,0) - .75);translate:calc(10px - 10px*var(--p,0))}
+.pages{display:grid;grid-template-columns:repeat(var(--k),100%);overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:0}.pages::-webkit-scrollbar{display:none}
+.pages>i{grid-area:1/1;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}.pages>i+i{grid-column:2}.pages>i+i+i{grid-column:3}.stay{grid-area:1/1/2/-1;position:sticky;left:0;width:calc(100%/var(--k));display:grid}.stay>.pg{grid-area:1/1}.pg{min-width:0}.pg[aria-hidden=true]{pointer-events:none}
+.stay>.pg{--q:calc(1 - 1.75*max(var(--p,0) - var(--i),var(--i) - var(--p,0)))}.stay>.pg>:not(svg){opacity:var(--q);translate:calc(10px*(var(--i) - var(--p,0)))}.stay .fl{opacity:var(--q)}.stay .ds{opacity:calc(1 + var(--p,0) - var(--i))}
 .build .plate{display:block;width:100%}.pages,.build>.pg{margin-inline:-11px}.pg .mats,.pg p{margin-inline:11px}
 .build{container-type:inline-size}@container(min-width:640px){.pg{display:grid;grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:1fr auto auto 1fr;column-gap:16px}.pages,.build>.pg{margin-inline:0}.pg .plate{grid-row:1/-1}.pg .mats{grid-area:2/2;grid-template-columns:1fr;gap:10px;margin:0}.pg .mats li{gap:8px}.pg p{grid-area:3/2;margin-inline:0}}.pg p{font-size:14px;color:var(--soft);margin-top:14px}
 .plate text{font-family:var(--sans);font-weight:500;text-anchor:middle;dominant-baseline:central}
@@ -207,18 +209,18 @@ footer{color:#b3b8d2;font-size:15px;padding:44px max(18px,calc((100vw - 1200px)/
 footer b{font-weight:500;color:#e6e8f3}footer p span{display:inline-block}footer .about{grid-column:1/-1;max-width:44em;display:grid;gap:10px}footer .more{justify-self:start;margin:-8px 0;padding:8px 0;font-size:11px;color:#8d93b3;text-decoration:none}footer .hanzi{font-size:26px;color:#e6e8f3}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 #verdict{padding-right:20px}#verdict,#why,.hint,.head p,footer p{word-break:keep-all;overflow-wrap:anywhere}
-/*tabs*/.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;border:0;background:none}.tabs::before{content:"";position:absolute;transform:translateX(calc(var(--p,0)*100%))}
+/*tabs*/.tabs{position:relative;display:grid;grid-template-columns:repeat(var(--k),1fr);border:0;background:none}.tabs::before{content:"";position:absolute;transform:translateX(calc(var(--p,0)*100%))}
 .tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:4px 8px;border:0;background:none;cursor:pointer;touch-action:manipulation;color:#565b7c;font:700 18px/1.2 var(--serif);transition:color .25s,opacity .25s}
 .tabs button+button{border-left:0}.tabs button span{display:flex;align-items:baseline;gap:8px}.tabs small{display:inline;font:500 15px/1.2 var(--sans);color:var(--bronze)}.tabs [aria-selected=true],.tabs [aria-selected=true] small{color:#2f3560}.tabs [aria-selected=true] small{color:var(--bronze)}
 .tabs button:focus-visible{outline:3px solid #2f55c4;outline-offset:-3px;border-radius:12px}
 .tabs,.lone{margin:0 0 20px;background:linear-gradient(90deg,transparent,#c2ad7c 14%,#c2ad7c 86%,transparent) bottom/100% 1.5px no-repeat}.tabs svg,.lone svg{display:none}
-.tabs::before{inset:0 50% 0 0;background:linear-gradient(90deg,transparent,#c18f3c 26%,#c18f3c 74%,transparent) bottom/100% 3px no-repeat,radial-gradient(50% 78% at 50% 100%,rgb(255 247 224/.95),rgb(255 247 224/.4) 58%,transparent)}
-.tabs::after{content:"";position:absolute;left:calc(25% + var(--p,0)*50% - 7px);bottom:-6px;width:14px;height:14px;box-sizing:border-box;border:2.5px solid #c18f3c;background:#fffaf0;background:radial-gradient(#c18f3c 0 2px,#fffaf0 2.6px);box-shadow:0 0 0 3px var(--paper);transform:rotate(45deg)}
+.tabs::before{inset:0 calc(100% - 100%/var(--k)) 0 0;background:linear-gradient(90deg,transparent,#c18f3c 26%,#c18f3c 74%,transparent) bottom/100% 3px no-repeat,radial-gradient(50% 78% at 50% 100%,rgb(255 247 224/.95),rgb(255 247 224/.4) 58%,transparent)}
+.tabs::after{content:"";position:absolute;left:calc(100%/var(--k)*(.5 + var(--p,0)) - 7px);bottom:-6px;width:14px;height:14px;box-sizing:border-box;border:2.5px solid #c18f3c;background:#fffaf0;background:radial-gradient(#c18f3c 0 2px,#fffaf0 2.6px);box-shadow:0 0 0 3px var(--paper);transform:rotate(45deg)}
 .tabs button,.lone{min-height:58px;padding:4px 4px 12px;color:#5c6182;font:700 clamp(18px,5.4cqw,21px)/1.2 var(--serif)}.tabs button span,.lone span{display:flex;align-items:center;gap:clamp(6px,2.2cqw,10px)}.tabs button:hover{color:#2f3560}.tabs button:focus-visible{outline:2px solid #8a5a12;outline-offset:-4px;border-radius:14px}
 .tabs small,.lone small{display:block;padding:3px 9px;border-radius:99px;box-shadow:inset 0 0 0 1.5px #c2ad7c;font:500 14px/1.3 var(--sans);color:var(--bronze);transition:background .25s,box-shadow .25s,color .25s}.tabs [aria-selected=true] small{color:#452d04;background:#e2b968;box-shadow:inset 0 0 0 1.5px #c18f3c}
 .tabs button::after{content:"";position:absolute;top:calc(50% - 8px);right:clamp(2px,2.4cqw,18px);width:8px;height:8px;border:solid #a9772a;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);transition:opacity .25s,translate .2s}.tabs button:first-child::after{right:auto;left:clamp(2px,2.4cqw,18px);transform:rotate(-135deg)}.tabs [aria-selected=true]::after{opacity:0}
 @media(hover:hover){.tabs button:hover::after{translate:3px 0}.tabs button:first-child:hover::after{translate:-3px 0}}
-.lone{display:flex;justify-content:center;border:0}@container(min-width:640px){.tabs,.lone{margin-right:192px}}
+.lone{display:flex;justify-content:center;border:0}.three button::after{content:none}.three button{padding-top:6px}.three button span{flex-direction:column;gap:5px;font-size:clamp(17px,5cqw,20px)}@container(min-width:480px){.three button span{flex-direction:row;gap:8px}}@container(min-width:640px){.tabs,.lone{margin-right:192px}}
 @container(max-width:310px){.tabs small,.lone small{padding-inline:6px}.tabs button span{gap:5px}.tabs button::after{right:0}.tabs button:first-child::after{left:0}}
 </style></head><body>
 <a class="skip" href="#planner">跳到計算器</a>
@@ -233,7 +235,7 @@ footer b{font-weight:500;color:#e6e8f3}footer p span{display:inline-block}footer
   <div class="first"><fieldset><legend class="head"><h2>目標階數</h2></legend>
     <div class="pick" id="modes"></div></fieldset></div>
   <div><div class="head"><h2>想做的武魂</h2></div>
-    <div class="pick" role="radiogroup" id="who" aria-label="各系數量由誰決定"><label><input type="radio" name="who" id="who-me" value="me"><span>我自己定各系數量</span></label><label><input type="radio" name="who" id="who-auto" value="auto" checked><span>自動搭配各系</span></label></div>
+    <div class="pick" role="radiogroup" id="who" aria-label="各系數量由誰決定"><label><input type="radio" name="who" id="who-me" value="me"><span>自己定各系數量</span></label><label><input type="radio" name="who" id="who-auto" value="auto" checked><span>自動搭配各系</span></label></div>
     <div class="total auto"><label for="total">武魂總數</label><div class="step"><button type="button" data-for="total" data-by="-1" aria-label="減少武魂總數">−</button><input type="number" inputmode="numeric" autocomplete="off" min="0" max="20" id="total" name="total" value="12"><button type="button" data-for="total" data-by="1" aria-label="增加武魂總數">+</button></div></div>
     <div class="counts" id="types"></div></div>
   <div><div class="head zero"><h2>現有仙草</h2><button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4v5.5H10M5 9.2A8 8 0 1 1 4 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>仙草全部清零</span></button></div>
@@ -246,31 +248,31 @@ footer b{font-weight:500;color:#e6e8f3}footer p span{display:inline-block}footer
 </section>
 <section class="band boards" id="boards"><h2>每個武魂怎麼點</h2><p id="which"></p>
   <ul class="key" id="key"></ul>
-  <div id="plan"></div>
+  <p class="asks" id="asks"></p><div id="plan"></div>
 </section>
 </main>
-<footer><p class="hanzi" translate="no">仙草共鳴</p><div class="about"><p><span>本工具由 <b translate="no">全民の小水</b> 製作。</span><span>省下的是你的仙草，掉的是我的頭髮。</span></p><p>《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的相思、幽香、望穿和各系大草、小草，算出最省的仙草共鳴點法，以及不夠時最少要開幾個自選。</p><p>4階、6階、8階、10階都能算。強攻、敏攻、控制、輔助各做幾個，可以自己定，也可以自動搭配。每個武魂潛能兩頁要點到幾級，都會畫出來。</p></div><button type="button" class="pause" id="still">暫停動畫</button><a class="more" href="guide.html">仙草共鳴攻略</a></footer>
+<footer><p class="hanzi" translate="no">仙草共鳴</p><div class="about"><p><span>本工具由 <b translate="no">全民の小水</b> 製作。</span><span>省下的是你的仙草，掉的是我的頭髮。</span></p><p>《斗羅大陸：獵魂世界》仙草共鳴計算器。填入現有的相思、幽香、望穿、天鵝和各系大草、小草，算出最省的仙草共鳴點法，以及不夠時最少要開幾個自選。</p><p>4階到 20階都能算。強攻、敏攻、控制、輔助各做幾個，可以自己定，也可以自動搭配。每個武魂潛能三頁要點到幾級，都會畫出來。</p></div><button type="button" class="pause" id="still">暫停動畫</button><a class="more" href="guide.html">仙草共鳴攻略</a></footer>
 <a id="peek" class="busy" href="#boards"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17.5"/><path d=""/></svg><span><b>正在計算…</b><small></small></span><em><span>查看方案</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12M4.8 10.6 10 15.8l5.2-5.2"/></svg></em></a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"><clipPath id="round"><circle r="233"/></clipPath><radialGradient id="disc" cy=".4" r=".62"><stop stop-color="#f8f0dc"/><stop offset="1" stop-color="#e9dab6"/></radialGradient></defs></svg>
 <script id="solver">
 /*SOLVER*/</script>
 <script>{
 const $ = id => document.getElementById(id), form = $('form'), KEY = 'herb-planner-v2';
-const HERB = { x: '相思', y: '幽香', c: '大草', d: '小草', w: '望穿' };
+const HERB = { x: '相思', y: '幽香', c: '大草', d: '小草', w: '望穿', t: '天鵝' };
 // 12 builds at 10階 with as few herbs as possible: 2 相思, 6 幽香, 6 望穿, 18 大草 and 5 小草 each, 37 in all. One herb less and they no longer fit.
-const START = [[140, 130, 3], [30, 23, 3], [121, 109, 3], [108, 101, 3]], RANK = { d: 1, c: 1, y: 3, w: 4, x: 5 };
+const START = [[140, 130, 3], [30, 23, 3], [121, 109, 3], [108, 101, 3]], RANK = { d: 1, c: 1, y: 3, w: 4, t: 4, x: 5 };
 
 // ---------- The game's herbs. 大草 wakes a 武魂's 潛在能力, 小草 its 潛在屬性, and each type has its own pair.
-const FULL = { x: '相思斷腸紅', y: '幽香綺羅仙品', w: '望穿秋水露', c0: '地龍靈芝', d0: '水晶血參', c1: '奇絨金菊', d1: '烈火杏嬌疏', c2: '八角冰草', d2: '水仙玉骨', c3: '金黃芬芳', d3: '八瓣仙脂蘭' };
+const FULL = { t: '雪色天鵝吻', x: '相思斷腸紅', y: '幽香綺羅仙品', w: '望穿秋水露', c0: '地龍靈芝', d0: '水晶血參', c1: '奇絨金菊', d1: '烈火杏嬌疏', c2: '八角冰草', d2: '水仙玉骨', c3: '金黃芬芳', d3: '八瓣仙脂蘭' };
 // Each picture comes in the exact size shown, so ordinary screens stay as crisp as phones.
 const art = (k, s, cls = '', lazy = 1) => `<img src="herbs/v5/${k}-${s * 1.5}.webp" srcset="herbs/v5/${k}-${s}.webp 1x, herbs/v5/${k}-${s * 1.5}.webp 1.5x, herbs/v5/${k}-${s === 80 ? 200 : s * 3}.webp 2.5x" width="${s}" height="${s}" alt="" class="${cls}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 // Petal colours of each flower in the game, sampled from its picture and softened a little towards the silk: from beside the number (where it covers the petal) to the tip.
-const HUE = { x: ['#d97c7f', '#f6939b', '#fbc5c9', '#fdf1eb'], y: ['#fde2f0', '#f3ace5', '#cd8fc8', '#a383ad'], w: ['#e0ddc4', '#f4f1e2', '#fbf9f0', '#fdf9f2'],
+const HUE = { t: ['#e0714f', '#f59f7c', '#fbd0b4', '#fff5ea'], x: ['#d97c7f', '#f6939b', '#fbc5c9', '#fdf1eb'], y: ['#fde2f0', '#f3ace5', '#cd8fc8', '#a383ad'], w: ['#e0ddc4', '#f4f1e2', '#fbf9f0', '#fdf9f2'],
   c0: ['#cd9f6f', '#f3c57b', '#fbdd86', '#fdf1be'], c1: ['#fbd3af', '#e197d1', '#b683b6', '#f6cc95'], c2: ['#d9f3f2', '#92b9ef', '#7f9add', '#b9e7f2'], c3: ['#91b98d', '#c9cf82', '#fbe986', '#fbf5c5'] };
 $('defs').innerHTML += Object.entries(HUE).map(([k, c]) => `<linearGradient id="p-${k}" x1="0" y1="1" x2="0" y2="0">${c.map((v, i) => `<stop offset="${[.36, .54, .72, .93][i]}" stop-color="${v}"/>`).join('')}</linearGradient>`).join('');
 
 // ---------- Drawing. Petals and slot rings light up one by one to show the level.
-const INK = '#33385a', PALE = '#fffaf0', OFF = '#8b8069', LINE = { x: '#86273a', y: '#44264f', w: '#857655', c0: '#6d4d1f', c1: '#45224e', c2: '#22395f', c3: '#5d5320' };
+const INK = '#33385a', PALE = '#fffaf0', OFF = '#8b8069', LINE = { t: '#8a4526', x: '#86273a', y: '#44264f', w: '#857655', c0: '#6d4d1f', c1: '#45224e', c2: '#22395f', c3: '#5d5320' };
 const petal = (l, w, k = 0) => `M0 0C${w * .85} ${-l * .2} ${w} ${-l * .6} ${k} ${-l}C${-w} ${-l * .6} ${-w * .85} ${-l * .2} 0 0Z`;
 const V = h => `var(--${h})`, SOFT = 'color-mix(in srgb,var(--d) 76%,#fff3e2)';
 let beat = 0, spots = [];
@@ -319,17 +321,12 @@ function board(b, label, t = 0) {
 // The second page as it sits in the game, with the highest level of each slot: 相思 in the middle with 望穿 above it, 大草 on both sides, 幽香 at the ends of their branches,
 // two separate pairs of 小草 slots, and 望穿 at the bottom between two more. Where only the totals are known, the herbs are coloured in without a level.
 const SPOT2 = { x: [0, -84], top: [0, -248], arm: [80, -140], up: [168, -186], c: [142, -48], hand: [240, -30], low: [230, 64], inner: [70, 46], outer: [126, 100], w: [0, 196], side: [114, 176] };
-// The herb totals of a second page, slot by slot. Costs per level there: 相思 1, 幽香 1 2 2, 望穿 1 1 2 2, 大草 2 2 2 2 2 2 2 4 4 5,
-// 小草 2 3 5 in the slot beside 大草 and 2 2 2 3 5 in every other slot. The slots beside 望穿 go up to its own level, and to 5 once it is on 4.
-// 幽香 behind 相思: 1 in the slot before it for level 1; 3 for level 2, the most that slot can take at 2 a level. 幽香 behind 大草: 大草 on 4 and 2 in the slot between them for level 2.
-// Pairs are [right, left]. Returns null if a total can't be placed.
-// A small picture of the board drawn last: a dot for every slot, coloured where something goes in.
-const mini = t => `<svg class="t${t}" viewBox="-332 -332 664 664" aria-hidden="true"><circle r="316" fill="#f5edd8" stroke="#dcbc82" stroke-width="26"/>${spots.map(([[x, y], on, h]) => `<circle cx="${x}" cy="${y}" r="${on ? h === 'd' ? 36 : 54 : 17}" fill="${!on ? '#b3a585' : h === 'd' ? V('d') : h === 'w' ? '#64876a' : HUE[h][1]}"/>`).join('')}</svg>`;
+// Which slot takes what comes with every page (at, worked out next to the solver). Pairs are [right, left].
 function words2(a) {
   const pair = (n, [r, l]) => [r && `右${n} ${r}級`, l && `左${n} ${l}級`];
   return [a.x && `相思 ${a.x}級`, a.top && `上方望穿 ${a.top}級`, ...pair('相思旁小草', a.arm), ...pair('上幽香', a.up), a.w && `下方望穿 ${a.w}級`, ...pair('望穿旁小草', a.side), ...pair('獨立小草', a.inner), ...pair('外側小草', a.outer), ...pair('大草', a.c), ...pair('大草旁小草', a.hand), ...pair('下幽香', a.low)].filter(Boolean).join('，');
 }
-function second(t, p, a) {
+function second(t, p, a = p.at) {
   beat = 0;
   const S = SPOT2, main = (q, r, max, h, each, label, on, n) => { const s = bloom(q, r, max, on ? n || max : 0, h, each, label); return on && !n ? s.replace(/<text font-size[^>]*>\d+<\/text>/, '') : s; };
   const v = a || { x: 0, w: 0, top: 0, up: [0, 0], arm: [0, 0], side: [0, 0], inner: [0, 0], outer: [0, 0], c: [0, 0], hand: [0, 0], low: [0, 0] };
@@ -343,18 +340,31 @@ function second(t, p, a) {
   return `<svg class="plate t${t}" viewBox="-326 -326 652 652" role="img" aria-label="第二頁：${a ? words2(a) : '只知道總數'}">${disc(t, 109, -37)}<g class="fl">${back}${front}</g></svg>`;
 }
 const ICON = ['M-0.3 -17.4L-0.9 -16.7L-2.2 -12.9L-1.9 -12.1L-0.9 -11.1L-0.3 -10.8L0.3 -11.0L1.2 -11.9L1.5 -12.3L1.7 -12.9L0.3 -16.9ZM14.5 -13.7L11.9 -13.3L11.3 -13.1L9.4 -11.3L9.0 -10.5L9.0 2.9L9.3 3.7L11.1 5.5L11.9 5.8L15.1 6.4L15.5 6.3L15.8 5.9L15.8 -12.1L15.2 -13.1ZM-14.5 -13.5L-15.8 -12.1L-16.3 -11.3L-16.3 5.7L-15.9 6.3L-15.5 6.4L-12.0 5.7L-11.5 5.4L-10.0 3.9L-9.6 3.1L-9.6 -10.5L-9.9 -11.2L-11.7 -13.0L-12.5 -13.3ZM-8.3 -10.2L-8.6 -9.9L-8.7 -9.3L-8.7 1.9L-8.5 2.4L-8.1 2.6L-6.5 2.7L-5.9 2.5L-5.6 1.9L-5.6 -9.5L-5.8 -9.9L-6.1 -10.2ZM-3.5 -10.1L-3.9 -9.9L-4.1 -9.3L-4.1 -0.1L-3.9 0.6L-3.3 0.9L-1.0 -0.1L-0.3 -0.2L0.5 -0.1L2.7 0.8L3.3 0.5L3.5 -0.9L3.5 -8.9L3.3 -9.8L2.9 -10.0L2.5 -9.9L0.5 -8.4L-0.3 -8.2L-0.9 -8.3ZM5.7 -10.1L5.4 -9.9L5.2 -9.3L5.2 1.9L5.3 2.3L5.7 2.6L7.4 2.7L7.9 2.3L8.1 1.7L8.0 -9.5L7.9 -9.9L7.5 -10.2ZM-0.5 2.1L-1.8 3.5L-2.0 4.3L-1.8 4.9L-1.3 5.4L-0.7 5.7L0.1 5.7L1.1 5.1L1.5 4.5L1.5 4.1L1.2 3.5L0.3 2.3L-0.1 2.0ZM-0.7 7.0L-1.5 7.5L-2.4 8.9L-2.5 13.5L-2.7 14.7L-2.5 15.3L-0.8 17.3L-0.5 17.5L-0.0 17.5L0.3 17.3L2.2 14.9L1.9 13.3L1.9 9.3L1.4 8.1L0.9 7.4L0.1 7.0Z', 'M12.3 -15.0L10.2 -12.1L7.0 -8.9L3.9 -6.5L0.1 -4.3L-1.9 -3.4L-5.5 -2.4L-6.3 -1.9L-7.5 -1.5L-7.6 -1.9L-7.2 -3.1L-7.2 -4.3L-7.5 -4.9L-7.9 -4.8L-11.1 -1.2L-12.5 0.8L-13.6 2.7L-15.2 7.3L-15.4 8.5L-15.3 10.1L-14.5 12.5L-14.1 12.6L-13.7 12.3L-13.3 11.0L-12.5 9.3L-10.9 7.1L-10.3 6.4L-9.9 6.3L-9.7 7.1L-9.9 9.7L-9.6 11.5L-8.7 13.3L-7.8 14.3L-5.9 15.6L-5.1 15.8L-3.7 15.6L-2.4 15.1L-1.9 14.7L-2.0 14.1L-3.6 13.3L-4.4 12.7L-4.4 12.3L-3.9 12.1L-0.9 12.7L1.9 12.6L5.3 12.0L7.2 11.1L8.1 10.3L8.2 10.1L8.1 9.8L4.8 9.3L3.9 9.1L3.8 8.9L4.4 8.5L6.9 7.9L8.3 7.1L9.3 6.2L10.9 4.5L12.7 1.7L13.6 -0.5L13.6 -1.1L13.3 -1.3L12.9 -1.1L9.5 2.0L7.9 3.0L6.7 3.6L3.5 4.4L2.5 4.5L2.1 4.3L2.1 4.1L2.5 3.5L4.7 1.7L6.3 -0.1L7.9 -2.3L9.5 -5.1L11.2 -8.9L12.3 -12.5L12.7 -13.5L12.8 -14.7L12.7 -15.0Z', 'M-9.3 -16.1L-11.1 -15.4L-12.3 -14.6L-13.0 -13.9L-13.3 -13.1L-13.3 -11.9L-13.2 -11.1L-12.7 -10.3L-11.0 -9.1L-10.5 -9.1L-10.4 -9.3L-11.1 -9.8L-12.0 -11.1L-12.0 -11.9L-11.6 -12.7L-10.9 -13.2L-9.7 -13.5L-8.7 -13.5L-7.1 -13.2L-4.5 -11.7L-2.5 -10.0L-1.1 -7.5L-0.4 -5.7L-0.4 -4.9L-0.7 -4.7L-2.9 -5.5L-5.3 -5.6L-8.9 -4.7L-11.7 -3.4L-13.7 -2.8L-15.5 -2.7L-17.7 -3.3L-17.9 -3.2L-18.0 -2.9L-17.6 -2.3L-16.5 -1.2L-15.1 -0.0L-13.7 0.9L-11.7 1.8L-9.3 2.4L-5.9 2.6L-1.9 1.9L1.3 0.9L1.9 0.9L2.3 1.3L2.6 2.1L2.6 2.7L1.7 4.7L0.3 6.2L-2.8 8.5L-3.4 9.5L-3.5 10.5L-3.2 11.3L-2.3 12.5L-1.6 13.1L-1.4 13.7L-1.8 14.1L-4.1 15.3L-4.4 15.7L-4.3 16.1L-4.1 16.3L-2.5 16.6L3.1 16.6L4.3 16.3L4.7 16.0L4.8 15.3L4.5 14.7L1.0 13.3L-0.5 12.5L-1.6 11.5L-1.8 10.7L-1.7 10.1L-1.4 9.7L1.6 7.7L2.4 6.9L3.4 5.5L3.9 4.1L4.1 2.9L4.0 1.7L3.5 0.1L3.7 -0.9L4.8 -2.1L6.5 -2.9L8.1 -3.2L11.5 -3.3L13.5 -4.1L14.9 -5.2L16.3 -6.7L17.3 -8.2L17.7 -9.3L17.4 -10.1L16.9 -10.7L15.9 -10.4L13.5 -10.3L7.9 -11.3L5.9 -11.2L4.9 -10.7L4.1 -9.9L3.0 -7.9L2.5 -6.1L2.1 -5.6L1.7 -5.6L1.3 -6.1L0.6 -8.1L-0.0 -11.1L0.1 -12.1L0.4 -12.7L0.9 -13.0L2.0 -13.3L2.0 -13.7L1.7 -14.3L1.1 -14.6L0.5 -14.5L-0.5 -13.7L-1.3 -12.8L-1.9 -12.6L-2.3 -12.8L-3.9 -14.3L-5.1 -15.2L-6.5 -15.9L-7.9 -16.2Z', 'M-0.3 -16.9L-1.2 -15.5L-2.4 -14.7L-2.7 -14.3L-2.4 -13.9L-1.2 -13.3L-1.2 -12.7L-1.7 -12.1L-3.1 -11.6L-4.3 -10.4L-5.5 -9.6L-7.3 -9.5L-9.1 -10.2L-9.5 -10.1L-9.6 -9.9L-9.3 -9.1L-8.3 -8.3L-6.3 -7.7L-5.2 -7.1L-4.9 -6.7L-5.0 -6.3L-5.5 -5.2L-5.8 -3.5L-6.7 -2.0L-7.8 -1.1L-9.1 -0.9L-10.3 -1.1L-12.7 -2.3L-13.3 -2.4L-13.5 -2.1L-13.3 -1.4L-12.5 -0.6L-10.3 0.2L-7.9 0.6L-6.9 1.3L-6.6 1.9L-6.5 2.7L-7.1 4.7L-7.5 5.2L-7.9 5.4L-10.5 5.9L-11.5 5.9L-12.9 5.4L-13.6 5.5L-13.3 6.1L-12.2 7.1L-10.5 8.6L-9.7 8.9L-3.7 8.8L-3.1 8.6L-0.7 6.3L-0.1 6.1L0.5 6.4L2.5 8.4L3.3 8.8L8.9 8.9L9.9 8.6L12.6 6.3L13.1 5.5L12.7 5.3L10.3 5.9L7.1 5.3L6.6 4.9L6.3 4.3L5.9 2.9L5.9 1.9L6.3 1.3L7.3 0.7L9.5 0.3L12.1 -0.7L12.7 -1.3L13.0 -2.3L12.7 -2.6L12.1 -2.4L9.7 -1.1L8.7 -0.9L7.3 -1.1L6.1 -2.0L5.3 -3.5L4.3 -6.7L4.6 -7.1L5.7 -7.7L7.3 -8.1L8.3 -8.7L8.8 -9.3L9.0 -10.1L8.5 -10.2L6.5 -9.5L5.1 -9.6L3.9 -10.3L2.7 -11.5L1.1 -12.2L0.7 -12.7L0.7 -13.2L1.0 -13.5L1.9 -13.9L2.1 -14.5L0.7 -15.5L0.1 -16.6ZM-0.7 -7.9L0.5 -7.9L1.5 -7.6L2.2 -7.3L2.5 -6.9L2.4 -6.5L0.3 -4.5L-0.1 -4.3L-0.7 -4.5L-3.0 -6.7L-3.0 -7.1L-2.7 -7.4ZM-2.0 -0.9L-0.5 -1.1L0.9 -1.0L3.7 -0.6L4.3 -0.2L4.5 0.1L4.3 0.5L1.0 2.9L-0.1 3.5L-0.7 3.4L-4.8 0.5L-4.9 -0.1L-4.5 -0.5ZM-0.7 10.1L-3.1 11.4L-3.4 12.1L-1.9 14.3L-0.7 17.1L-0.3 17.4L-0.1 17.3L0.3 16.8L1.2 14.5L1.9 13.4L2.7 12.5L2.9 11.9L2.5 11.4L1.1 10.5L0.1 10.1Z'];   // the game's own type marks, traced
+// The third page, placed as in the game: 相思 in the middle with 望穿 behind a 小草 on both sides, 大草 above it with 幽香 at the top behind a 小草, and 天鵝 at the bottom with two 小草 in a row.
+const SPOT3 = { x: [0, 20], arm: [125, 20], up: [236, -40], c: [96, -92], hand: [196, -152], low: [96, -226], t: [70, 146], inner: [132, 224], outer: [210, 146] };
+const words3 = a => { const pair = (n, [r, l]) => [r && `右${n} ${r}級`, l && `左${n} ${l}級`]; return [a.x && `相思 ${a.x}級`, ...pair('相思旁小草', a.arm), ...pair('望穿', a.up), ...pair('大草', a.c), ...pair('大草旁小草', a.hand), ...pair('幽香', a.low), ...pair('天鵝', a.t), ...pair('天鵝旁小草', a.ring.map(v => v[0])), ...pair('外側小草', a.ring.map(v => v[1]))].filter(Boolean).join('，'); };
+function third(t, p) {
+  beat = 0; const S = SPOT3, a = p.at; let back = '', front = bloom(S.x, a.x ? 56 : 60, 3, a.x, 'x', 3, '相思');
+  [1, -1].forEach((m, i) => {
+    const q = Object.fromEntries(Object.entries(S).map(([k, v]) => [k, [m * v[0], v[1]]])), [r1, r2] = a.ring[i];
+    back += stem(q.x, q.arm, a.arm[i]) + stem(q.arm, q.up, a.up[i]) + stem(q.c, q.hand, a.hand[i]) + stem(q.hand, q.low, a.low[i]) + stem(q.t, q.inner, r1) + stem(q.inner, q.outer, r2);
+    front += ring(q.arm, 5, a.arm[i]) + ring(q.hand, 3, a.hand[i]) + ring(q.inner, 5, r1) + ring(q.outer, 5, r2)
+      + bloom(q.c, 48, 10, a.c[i], 'c' + t, 1, '大草') + bloom(q.up, 44, 3, a.up[i], 'w', 2, '望穿') + bloom(q.low, 44, 3, a.low[i], 'y', 3, '幽香') + bloom(q.t, 46, 3, a.t[i], 't', 3, '天鵝');
+  });
+  return `<svg class="plate t${t}" viewBox="-326 -326 652 652" role="img" aria-label="第三頁：${words3(a)}">${disc(t, 109, -37)}<g class="fl">${back}${front}</g></svg>`;
+}
 const emblem = g => `<svg viewBox="-23 -23 46 46" aria-hidden="true"><circle r="22" fill="none" stroke="#a4a7bb" stroke-width="1.6"/><g fill="#494f6d">${g}</g></svg>`;
 const badge = i => emblem(`<path d="${ICON[i]}" fill-rule="evenodd" transform="scale(.86)"/>`);
 
 // ---------- The form
 const field = (id, label, v, extra = '') => `<input type="number" inputmode="numeric" autocomplete="off" min="0" id="${id}" name="${id}" value="${v}" ${label ? `aria-label="${label}"` : ''} ${extra}>`;
 const usage = id => `<span class="use" id="use-${id}"><i><u style="--h:var(--${id[0]});transform:scaleX(0)"></u></i><span>&nbsp;</span></span>`;
-$('modes').innerHTML = [['48', '4階'], ['73', '6階'], ['108', '8階'], ['175', '10階', '只點第一頁'], ['mix', '10階', '點兩頁，最省']].map(([v, t, s]) => `<label><input type="radio" name="mode" id="mode-${v}" value="${v}"${v === 'mix' ? ' checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('');
+$('modes').innerHTML = [['48', '4階'], ['73', '6階'], ['108', '8階'], ['mix', '10階'], ...[12, 14, 16, 18, 20].map(n => ['n' + n, n + '階'])].map(([v, t, s]) => `<label><input type="radio" name="mode" id="mode-${v}" value="${v}"${v === 'mix' ? ' checked' : ''}><span>${t}${s ? `<small>${s}</small>` : ''}</span></label>`).join('');
 $('types').innerHTML = TYPES.map((t, i) => `<div class="count set"><div>${badge(i)}<h3 translate="no">${t}${i === 2 ? '<small>含防禦</small>' : ''}</h3></div>${[['n', '武魂個數', START[i][2], 8]].map(([f, l, v, max]) =>
   `<div class="step"><button type="button" data-for="t${i}-${f}" data-by="-1" aria-label="減少${t}武魂">−</button>${field(`t${i}-${f}`, `${t} ${l}`, v, `max="${max}"`)}<button type="button" data-for="t${i}-${f}" data-by="1" aria-label="增加${t}武魂">+</button></div>`).join('')}</div>`).join('');
 const card = (cls, pic, name, cells, id = '') => `<div class="type ${cls}"${id && ` id="${id}"`} role="group" aria-label="${name}"><header>${pic}<h3 translate="no">${name}</h3></header>${cells}</div>`;
 const cell = (id, h, k, v, cls = '') => `<div${cls && ` class="${cls}"`}><label class="fld" for="${id}" translate="no" style="--g:var(--${h})">${art('p-' + k, 60)}<span><b>${HERB[h]}</b><span class="full">${FULL[k]}</span></span></label>${field(id, '', v)}${usage(k)}</div>`;
-$('herbs').innerHTML = card('all', emblem([0, 60, 120, 180, 240, 300].map(a => `<path d="M0-3.4C4.6-7 4.6-12 0-16.4C-4.6-12-4.6-7 0-3.4Z" transform="rotate(${a})"/>`).join('')), '通用草', [['x', 8], ['y', 69], ['w', 23]].map(([h, v]) => cell('own-' + h, h, h, v, h === 'w' ? 'only' : '')).join(''))
+$('herbs').innerHTML = card('all', emblem([0, 60, 120, 180, 240, 300].map(a => `<path d="M0-3.4C4.6-7 4.6-12 0-16.4C-4.6-12-4.6-7 0-3.4Z" transform="rotate(${a})"/>`).join('')), '通用草', [['x', 8], ['y', 69], ['w', 23], ['t', 0]].map(([h, v]) => cell('own-' + h, h, h, v, 'wt'.includes(h) ? 'only' : '')).join(''))
   + TYPES.map((t, i) => card('t' + i, badge(i), t, ['c', 'd'].map((h, k) => cell(`t${i}-${h}`, h, h + i, START[i][k])).join(''), 'type-' + i)).join('')
   + card('own', emblem('<path d="M-12.5-1H-1.8V12.5H-12.5ZM1.8-1H12.5V12.5H1.8ZM-14.5-8H-1.8V-3.4H-14.5ZM1.8-8H14.5V-3.4H1.8ZM0-9.4C-3-17-12-16.6-9.6-11.6C-8.4-9.4-3-9.4 0-9.4C3-9.4 8.4-9.4 9.6-11.6C12-16.6 3-17 0-9.4Z"/>'), '自選', ['c', 'd'].map(h => `<div><label class="fld" for="box-${h}" translate="no" style="--g:transparent"><span class="four">${TYPES.map((_, i) => art(`p-${h}${i}`, 40)).join('')}</span><b>${HERB[h]}自選</b></label>${field('box-' + h, '', { c: 15, d: 9 }[h])}</div>`).join(''));
 const RANKS = ['', '1，最先缺', '2', '3', '4', '5，儘量保住', '完全不能缺'];
@@ -363,15 +373,17 @@ const fields = [...form.querySelectorAll('input')], key = e => e.type === 'radio
 const get = () => Object.fromEntries(fields.filter(e => e.type !== 'radio' || e.checked).map(e => [key(e), e.value]));
 const set = s => fields.forEach(e => { if (key(e) in s) if (e.type === 'radio') e.checked = e.value === s[e.name]; else e.value = s[e.id]; });
 const val = n => form.elements[n].value;
+// 10階 on more than one page is 'mix', the higher stages are 'n12' to 'n20'. These use the later pages, so 望穿 and 天鵝 count.
+const many = m => m === 'mix' || m[0] === 'n', goalNo = m => ({ 48: 4, 73: 6, 108: 8, mix: 10 })[m] || +m.slice(1);
 let saved = null;
-try { saved = JSON.parse(localStorage.getItem(KEY)); if (!saved) { saved = JSON.parse(localStorage.getItem('herb-planner-v1')) || {}; for (const k in saved) if (/^(own|box)-|^t\d-[cd]$/.test(k)) delete saved[k]; } set(saved); } catch {}
+try { saved = JSON.parse(localStorage.getItem(KEY)); if (!saved) { saved = JSON.parse(localStorage.getItem('herb-planner-v1')) || {}; for (const k in saved) if (/^(own|box)-|^t\d-[cd]$/.test(k)) delete saved[k]; } if (saved.mode === '175') saved.mode = 'mix'; set(saved); } catch {}
 const num = (id, lo = 0, hi = 99999) => Math.min(hi, Math.max(lo, Math.floor(+$(id).value) || 0));
 
 function readJob() {
   const mode = val('mode'), auto = val('who') === 'auto', by = f => Object.fromEntries(Object.keys(HERB).map(h => [h, f(h)]));
   const count = TYPES.map((_, i) => auto ? 0 : num(`t${i}-n`, 0, 8)), total = auto ? num('total', 0, 20) : 0;
   return { mode, count, total,
-    own: { x: num('own-x'), y: num('own-y'), w: num('own-w'), types: TYPES.map((_, i) => ({ c: num(`t${i}-c`), d: num(`t${i}-d`) })) },
+    own: { x: num('own-x'), y: num('own-y'), w: num('own-w'), t: many(mode) ? num('own-t') : 0, types: TYPES.map((_, i) => ({ c: num(`t${i}-c`), d: num(`t${i}-d`) })) },
     second: count.map(n => mode !== 'mix' || n === 1 ? 0 : null),
     box: { c: num('box-c', 0, 9999), d: num('box-d', 0, 9999) }, rank: by(h => num('rank-' + h, 1, 6)) };
 }
@@ -379,7 +391,7 @@ const level = n => SIDE.indexOf(n) + '級';                                   //
 // Where the 小草 go on the first page. Beside 大草: two slots in a row, 1級 2級 3級 cost 1, 3, 5 in total, and 2級 gives an extra point.
 // The two 小草 branches: a 5/5 slot (1 each), then a 2/2 slot (2, then 3), and 2/2 gives an extra point. As [小草, points, level of each slot].
 const NEXT = [[0, 0], [1, 1, 1], [2, 2, 1, 1], [3, 4, 2], [4, 5, 2, 1], [6, 8, 2, 2], [5, 6, 3], [8, 10, 3, 2], [10, 12, 3, 3]];
-const BRANCH = [[0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 4, 1], [7, 7, 5, 1], [10, 11, 5, 2]];
+const BRANCH = [[0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 3, 1], [6, 6, 4, 1], [7, 7, 5, 1], [10, 11, 5, 2]];
 const beside = c => NEXT.slice(0, c >= 18 ? 9 : c >= 8 ? 6 : c >= 4 ? 3 : 1);
 function place(b) {
   const ys = [Math.ceil(b.y / 2), b.y >> 1], room = [[0, 6, 9][b.x], ...ys.map(y => [0, 6, 12, 15][y])], base = b.x * 15 + b.y * 4 + SIDE_POINTS[b.sides[0]] + SIDE_POINTS[b.sides[1]];
@@ -394,6 +406,15 @@ function place(b) {
   return best;
 }
 
+
+// The 資質 a 武魂 needs for the highest level it uses, as a place in GRADES (-1: any). Listed by level, from 0. 相思 and what is linked to it ask for none as far as known.
+const GRADES = [...'凡黃玄地天靈魂元聖皇帝'].flatMap(g => (g === '凡' ? '下上' : '下中上').split('').map(p => g + '階' + p + '境'));
+const ASKS = { c1: [-1, -1, 1, 2, 4, 6, 8, 10, 11, 12, 13], d1: [-1, -1, 2, 5, 8, 12], c: [-1, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31], d: [-1, 17, 20, 23, 26, 29], t: [-1, 17, 19, 20] };
+const gradeOf = b => {
+  const two = b.two?.at, three = b.three?.at, one = place(b.one);
+  return Math.max(...b.one.sides.map(n => ASKS.c1[SIDE.indexOf(n)]), ...(one ? one.d.map(row => ASKS.d1[row[2] || 0]) : []), ...(two ? [...two.c.map(n => ASKS.c[n]), ...two.inner.concat(two.outer).map(n => ASKS.d[n])] : []), ...(three ? [...three.c.map(n => ASKS.c[n]), ...three.t.map(n => ASKS.t[n])] : []));
+};
+const grade = b => GRADES[gradeOf(b)] || '不限資質';
 
 // ---------- The answer
 let copyText = '';
@@ -417,17 +438,17 @@ function bell(cls, v, none, to) {
 function show(job, r, alt) {
   if (!r.plan) return fail();
   if (job.total) job = { ...job, count: r.plan.map(p => p.length) };
-  const mix = job.mode === 'mix', rows = [['相思', r.used.x, job.own.x], ['幽香', r.used.y, job.own.y]];
-  if (mix) rows.push(['望穿', r.used.w, job.own.w]);
+  const mix = many(job.mode), rows = [['相思', r.used.x, job.own.x], ['幽香', r.used.y, job.own.y]];
+  if (mix) rows.push(['望穿', r.used.w, job.own.w], ['天鵝', r.used.t, job.own.t]);
   TYPES.forEach((t, i) => { if (job.count[i]) rows.push([t + '大草', r.used.types[i].c, job.own.types[i].c], [t + '小草', r.used.types[i].d, job.own.types[i].d]); });
-  const lack = rows.filter(a => a[1] > a[2]), miss = lack.filter(a => /相思|幽香|望穿/.test(a[0])).map(a => `${a[1] - a[2]} 株${a[0]}`);
+  const lack = rows.filter(a => a[1] > a[2]), miss = lack.filter(a => /相思|幽香|望穿|天鵝/.test(a[0])).map(a => `${a[1] - a[2]} 株${a[0]}`);
   // 大草 and 小草 can come from 自選, shared by all types.
   const short = TYPES.map((t, i) => ({ t, c: Math.max(0, r.used.types[i].c - job.own.types[i].c), d: Math.max(0, r.used.types[i].d - job.own.types[i].d) })), sum = h => short.reduce((s, e) => s + e[h], 0);
   const need = { c: sum('c'), d: sum('d') }, more = { c: Math.max(0, need.c - job.box.c), d: Math.max(0, need.d - job.box.d) };
   const opens = need.c + need.d, lacks = more.c + more.d, and = l => l.length > 1 ? l.slice(0, -1).join('、') + (/^\d/.test(l[l.length - 1]) ? '和 ' : '和') + l[l.length - 1] : l.join(''), bad = miss.length || lacks;
-  const blocked = Object.keys(RANK).filter(h => job.rank[h] > 5 && (h in more ? more[h] : r.used[h] > job.own[h])).length, kept = Object.keys(RANK).filter(h => job.rank[h] > 5 && (mix || h !== 'w')).map(h => HERB[h]);
+  const blocked = Object.keys(RANK).filter(h => job.rank[h] > 5 && (h in more ? more[h] : r.used[h] > job.own[h])).length, kept = Object.keys(RANK).filter(h => job.rank[h] > 5 && (mix || !'wt'.includes(h))).map(h => HERB[h]);
   const n = job.count.reduce((a, b) => a + b, 0), split = job.total ? `搭配：${TYPES.map((t, i) => job.count[i] && `${t} ${job.count[i]} 個`).filter(Boolean).join('、')}。` : ''; show.split = split;
-  const goal = `\n${n}\u00a0個武魂 ${{ 48: 4, 73: 6, 108: 8 }[job.mode] || 10}階`, gone = ['x', 'y', 'w'].reduce((t, h) => t + Math.max(0, r.used[h] - job.own[h]), 0);
+  const goal = `\n${n}\u00a0個武魂 ${goalNo(job.mode)}階`, gone = [...'xywt'].reduce((t, h) => t + Math.max(0, r.used[h] - job.own[h]), 0);
   const over = alt ? due(r) - (show.base = due(best1)) : 0, best = alt && show.tip ? `${over > 0 ? `比推薦多 ${over} 個，` : opens ? '自選和推薦一樣多，' : '比推薦'}${show.tip}。` : alt ? (!lack.length || miss.length || over < 0 ? '' : over ? `比推薦多 ${over} 個。` : '和推薦一樣多。') : evens.length ? '還在找更均衡的搭配…' : r.early ? '還在找更省的方案…' : !r.exact ? '時間有限，還沒能確認是不是最省。' : !lack.length ? '' : !miss.length && job.rank.c === job.rank.d && !(lacks && job.box.c + job.box.d) ? '最少也要這麼多。' : '按你的缺額順序，這是最好的方案。';
   say(bad ? 'bad' : opens ? 'warn' : 'ok', !lack.length ? '仙草充足' + goal : r.early && (!r.none || blocked) ? '還沒找到合適的方案' : blocked ? (r.exact ? `${and(kept)}完全不能缺的話，做不到` : `${and(kept)}完全不能缺的話，沒找到方案`) : miss.length ? `仙草不足，差 ${miss.length > 1 ? gone + ' 株' : miss[0]}${goal}` : lacks ? `自選不足，差 ${lacks} 個${goal}` : `需開自選 ${opens} 個${goal}`,
     (job.total > 1 ? '' : split) + (!lack.length ? (alt || evens.length ? '' : r.early || !r.exact ? '這個方案可行。' : '不用開自選。')
@@ -435,32 +456,32 @@ function show(job, r, alt) {
   const ask = h => { const own = job.box[h], left = own - need[h]; return `<section class="ask ${h}"><h3>${HERB[h]}自選</h3><p class="${more[h] ? 'gap' : ''}">${more[h] ? '還差' : '開'} <b>${more[h] || need[h]}</b></p>
     <ul>${short.map((e, i) => e[h] ? `<li>${art('p-' + h + i, 40)}<span><b>${e.t} ${e[h]}</b>${FULL[h + i]}</span></li>` : '').join('')}</ul>${!own ? '' : more[h] ? `<div class="bar" style="--w:${(100 * own / need[h]).toFixed(1)}%"></div><div class="ends"><span>你有 ${own}</span><span>一共要 ${need[h]}</span></div>` : `<div class="ends"><span>你有 ${own}，${left ? `開完剩 ${left}` : '剛好用完'}</span></div>`}</section>`; };
   $('open').innerHTML = opens ? ['c', 'd'].filter(h => need[h]).map(ask).join('') : '';
-  for (const h of 'xyw') use(h, r.used[h], job.own[h], true);
+  for (const h of 'xywt') use(h, r.used[h], job.own[h], true);
   TYPES.forEach((_, i) => { $('type-' + i).classList.toggle('off', !job.count[i]); for (const h of 'cd') use(h + i, r.used.types[i][h], job.own.types[i][h], more[h], !job.count[i]); });
   // One board per different build.
-  const totals = p => ['x', 'y', 'w', 'c', 'd'].filter(h => p[h]), list = p => totals(p).map(h => `${HERB[h]} ${p[h]}`).join('、'), mats = (p, i) => `<ul class="mats t${i}" translate="no">${totals(p).map(h => { const k = 'cd'.includes(h) ? h + i : h; return `<li style="--h:var(--${h})"><i>${art(k, 80)}</i><span><b>${HERB[h]} ${p[h]}</b><span class="full">${FULL[k]}</span></span></li>`; }).join('')}</ul>`;
-  const stage = b => mix ? ['10階', '9+1階', '8+2階'][b.level] : { 48: '4階', 73: '6階', 108: '8階', 175: '10階' }[job.mode]; let nth = 0;
+  const totals = p => ['x', 'y', 'w', 't', 'c', 'd'].filter(h => p[h]), list = p => totals(p).map(h => `${HERB[h]} ${p[h]}`).join('、'), mats = (p, i) => `<ul class="mats t${i}" translate="no">${totals(p).map(h => { const k = 'cd'.includes(h) ? h + i : h; return `<li style="--h:var(--${h})"><i>${art(k, 80)}</i><span><b>${HERB[h]} ${p[h]}</b><span class="full">${FULL[k]}</span></span></li>`; }).join('')}</ul>`;
+  const stage = b => mix ? [b.base, b.level, b.top].filter(Boolean).join('+') + '階' : goalNo(job.mode) + '階'; let nth = 0;
   const html = r.plan.flatMap((p, i) => [...new Set(p)].map(b => { const k = p.filter(o => o === b).length, title = `${TYPES[i]}${k > 1 ? ` × ${k}` : ''}`, o = words(b.one);
-    const mark = () => { const m = mini(i); spots = []; return m; }; spots = [];
-    const one = board(b.one, `${title}，第一頁：${o}`, i), pic = mark(), sure = b.two && place2(b.two), two = b.two && second(i, b.two, sure), id = `build-${++nth}`, step = 10 - b.level + '階';
-    const tab = (n, pic, step) => `<button type="button" role="tab" id="${id}-tab${n}" aria-controls="${id}-page${n}" aria-selected="${!n}" tabindex="${-n}">${n ? mark() : pic}<span>${n ? '第二頁' : '第一頁'}<small>${step}</small></span></button>`;
-    const page = (n, svg, herbs) => `<section class="pg" role="tabpanel" id="${id}-page${n}" aria-labelledby="${id}-tab${n}"${n ? ' aria-hidden="true"' : ''}>${svg}${herbs}</section>`;
-    return `<article class="build"><header>${badge(i)}<h3 translate="no">${title}</h3><b>${stage(b)}</b></header>${!mix ? `<div class="pg">${one}${mats(b.one, i)}</div>` : !b.two ? `<p class="lone">${pic}<span>只點第一頁<small>${step}</small></span></p><div class="pg">${one}${mats(b.one, i)}</div>`
-      : `<div class="tabs" role="tablist" aria-label="這個武魂的兩頁">${tab(0, pic, step)}${tab(1, '', `+${b.level}階`)}</div><div class="pages" tabindex="-1"><div class="stay">${page(0, one, mats(b.one, i))}${page(1, two, mats(b.two, i) + (sure ? '' : '<p>這一頁只知道總數。有顏色的花表示會用到哪種仙草，不代表具體等級。</p>'))}</div><i></i><i></i></div>`}</article>`; })).join('');
+    const id = `build-${++nth}`, one = board(b.one, `${title}，第一頁：${o}`, i), all = [['第一頁', b.base + '階', one, b.one], b.two && ['第二頁', `+${b.level}階`, second(i, b.two), b.two], b.three && ['第三頁', `+${b.top}階`, third(i, b.three), b.three]].filter(Boolean);
+    const tab = ([name, step], n) => `<button type="button" role="tab" id="${id}-tab${n}" aria-controls="${id}-page${n}" aria-selected="${!n}" tabindex="${n ? -1 : 0}"><span>${name}<small>${step}</small></span></button>`;
+    const page = ([, , svg, p], n) => `<section class="pg" style="--i:${n}" role="tabpanel" id="${id}-page${n}" aria-labelledby="${id}-tab${n}"${n ? ' aria-hidden="true"' : ''}>${svg}${mats(p, i)}</section>`;
+    return `<article class="build" style="--k:${all.length}"><header>${badge(i)}<h3 translate="no">${title}</h3><b>${stage(b)}<small>${grade(b)}</small></b></header>${all.length < 2 ? `${mix ? `<p class="lone"><span>只點第一頁<small>${b.base}階</small></span></p>` : ''}<div class="pg">${one}${mats(b.one, i)}</div>`
+      : `<div class="tabs${all.length > 2 ? ' three' : ''}" role="tablist" aria-label="這個武魂的每一頁">${all.map(tab).join('')}</div><div class="pages" tabindex="-1"><div class="stay">${all.map(page).join('')}</div>${all.map(() => '<i></i>').join('')}</div>`}</article>`; })).join('');
   const ask1 = h => { const l = short.filter(e => e[h]); return need[h] ? `${more[h] && !job.box[h] ? '還差' : '要開'}${HERB[h]}自選：${need[h]}（${l.map(e => l.length > 1 ? `${e.t} ${e[h]}` : e.t).join('，')}）${more[h] && job.box[h] ? `，還差 ${more[h]}` : ''}` : ''; };
   copyText = sheet(r.plan, stage, [miss.length ? `還缺：${miss.join('，')}` : '', ...(opens ? [ask1('c'), ask1('d')] : miss.length ? [] : ['自選：不用開'])].filter(Boolean));
   $('after').hidden = $('boards').hidden = false;
+  const asks = new Map(); r.plan.flat().sort((a, b) => gradeOf(b) - gradeOf(a)).forEach(b => asks.set(grade(b), (asks.get(grade(b)) || 0) + 1)); $('asks').innerHTML = `<b>所需資質</b>${[...asks].map(([g, n]) => `<span>${g} <i>× ${n}</i></span>`).join('')}`;
   if (html !== show.last) { $('plan').innerHTML = show.last = html; $('plan').querySelectorAll('.pg:not([aria-hidden]) .plate').forEach(e => see.observe(e)); }
 }
-// Page tabs: a tap, an arrow key or a swipe scrolls .pages. The pages themselves stay put (sticky) and fade into each other with --p.
-const turn = (tabs, n) => { const e = tabs.nextElementSibling; e.scrollTo({ left: n * (e.scrollWidth - e.clientWidth), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+// Page tabs: a tap, an arrow key or a swipe scrolls .pages. The pages themselves stay put (sticky) and fade into each other with --p, which goes from 0 to the last page.
+const turn = (tabs, n) => { const e = tabs.nextElementSibling; e.scrollTo({ left: n * e.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
 $('plan').addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) turn(t.parentNode, +t.id.slice(-1)); });
-$('plan').addEventListener('keydown', e => { const t = e.target.closest('[role=tab]'), n = { ArrowLeft: 0, Home: 0, ArrowRight: 1, End: 1 }[e.key]; if (t && n !== undefined) { e.preventDefault(); t.parentNode.children[n].focus(); turn(t.parentNode, n); } });
+$('plan').addEventListener('keydown', e => { const t = e.target.closest('[role=tab]'); if (!t) return; const last = t.parentNode.children.length - 1, at = +t.id.slice(-1), n = { ArrowLeft: Math.max(0, at - 1), Home: 0, ArrowRight: Math.min(last, at + 1), End: last }[e.key]; if (n !== undefined) { e.preventDefault(); t.parentNode.children[n].focus(); turn(t.parentNode, n); } });
 $('plan').addEventListener('scroll', e => {
   const b = e.target; if (!b.classList?.contains('pages')) return;
-  const p = Math.max(0, Math.min(1, b.scrollLeft / (b.scrollWidth - b.clientWidth || 1))), n = Math.round(p), tabs = b.previousElementSibling, pages = b.firstChild.children;
+  const tabs = b.previousElementSibling, pages = b.firstChild.children, p = Math.max(0, Math.min(pages.length - 1, b.scrollLeft / (b.clientWidth || 1))), n = Math.round(p);
   b.parentNode.style.setProperty('--p', p);
-  if (tabs.children[n].ariaSelected !== 'true') [0, 1].forEach(k => { tabs.children[k].ariaSelected = String(k === n); tabs.children[k].tabIndex = k === n ? 0 : -1; pages[k].ariaHidden = String(k !== n); });
+  if (tabs.children[n].ariaSelected !== 'true') [...tabs.children].forEach((t, k) => { t.ariaSelected = String(k === n); t.tabIndex = k === n ? 0 : -1; pages[k].ariaHidden = String(k !== n); });
 }, { capture: true, passive: true });
 const see = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { play(e.target); see.unobserve(e.target); } }));
 // A board in words, for screen readers and the copy button.
@@ -482,21 +503,24 @@ function sheet1(b) {
   return lines([['相思', b.x], ['└ 小草', [top[0] && `上 ${top[0]}`, both(top[2], top[1])].filter(Boolean).join('，')], ['大草', both(c[1], c[0])], ['└ 小草', both(w.c[1].slice(2), w.c[0].slice(2))],
     ['幽香', both(y[1], y[0])], ['└ 小草', both(own[1], own[0])], ['獨立小草', both(w.d[1].slice(2), w.d[0].slice(2))]]);
 }
-function sheet2(p) {
-  const a = place2(p), at = ([r, l]) => both(l, r);
-  return a ? lines([['上方望穿', a.top], ['相思', a.x], ['└ 小草', at(a.arm)], ['└ 幽香', at(a.up)], ['大草', at(a.c)], ['└ 小草', at(a.hand)], ['└ 幽香', at(a.low)], ['獨立小草', at([0, 1].map(i => [a.inner[i], a.outer[i]]))], ['下方望穿', a.w], ['└ 小草', at(a.side)]])
-    : lines(['x', 'y', 'w', 'c', 'd'].map(h => [HERB[h], p[h] && `共 ${p[h]} 株`]));
+function sheet2({ at: a }) {
+  const at = ([r, l]) => both(l, r);
+  return lines([['上方望穿', a.top], ['相思', a.x], ['└ 小草', at(a.arm)], ['└ 幽香', at(a.up)], ['大草', at(a.c)], ['└ 小草', at(a.hand)], ['└ 幽香', at(a.low)], ['獨立小草', at([0, 1].map(i => [a.inner[i], a.outer[i]]))], ['下方望穿', a.w], ['└ 小草', at(a.side)]]);
+}
+function sheet3({ at: a }) {
+  const at = ([r, l]) => both(l, r);
+  return lines([['相思', a.x], ['└ 小草', at(a.arm)], ['└ 望穿', at(a.up)], ['大草', at(a.c)], ['└ 小草', at(a.hand)], ['└ 幽香', at(a.low)], ['天鵝', at(a.t)], ['└ 小草', at(a.ring)]]);
 }
 function sheet(plan, stage, note) {
-  const mix = job.mode === 'mix', seen = new Map(), types = plan.map((p, i) => {
+  const mix = many(job.mode), seen = new Map(), types = plan.map((p, i) => {
     const kinds = [...new Set(p)], sign = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
     return p.length && [`【${TYPES[i]}】${p.length} 個`, ...kinds.map((b, k) => {
-      const n = p.filter(o => o === b).length, no = kinds.length > 1 ? sign[k] : '', head = [no, mix && stage(b), no && n > 1 && `× ${n}`].filter(Boolean).join(' ') + (mix && !b.two ? '，只點第一頁' : '');
-      const body = [b.two && '第一頁', sheet1(b.one), b.two && '第二頁', b.two && sheet2(b.two)].filter(Boolean).join('\n'), was = seen.get(body);
+      const n = p.filter(o => o === b).length, no = kinds.length > 1 ? sign[k] : '', head = [no, mix && stage(b), no && n > 1 && `× ${n}`].filter(Boolean).join(' ') + (mix && !b.two && !b.three ? '，只點第一頁' : '');
+      const body = [`資質：${grade(b)}`, (b.two || b.three) && '第一頁', sheet1(b.one), b.two && '第二頁', b.two && sheet2(b.two), b.three && '第三頁', b.three && sheet3(b.three)].filter(Boolean).join('\n'), was = seen.get(body);
       if (was) return `${head && head + (head === no ? ' ' : '，')}和${was}一樣`;
       seen.set(body, TYPES[i] + no); return (head && head + '\n') + body; })].reduce((t, v, k, l) => t + (k < 2 || !v.includes('\n') && !l[k - 1].includes('\n') ? '\n' : '\n\n') + v);
   }).filter(Boolean);
-  return [[`目標：${mix ? '10階，點兩頁' : job.mode === '175' ? '10階，只點第一頁' : stage()}`, `武魂：${plan.map((p, i) => p.length && `${TYPES[i]} ${p.length}`).filter(Boolean).join('，')}`, ...note].join('\n'), '數字是要點到的級數\n└ 連在上一行，→ 由近到遠', ...types].join('\n\n');
+  return [[`目標：${goalNo(job.mode)}階`, `武魂：${plan.map((p, i) => p.length && `${TYPES[i]} ${p.length}`).filter(Boolean).join('，')}`, ...note].join('\n'), '數字是要點到的級數\n└ 連在上一行，→ 由近到遠', ...types].join('\n\n');
 }
 $('copy').addEventListener('click', async () => {
   let ok = true; const all = ZH.say(`仙草共鳴${$('which').textContent ? '　' + $('which').textContent : '方案'}\n${copyText}`);
@@ -529,7 +553,7 @@ bar.observe(form); bar.observe($('out'));
 // From all of those, choose() lists the cheapest plan for each wish: fewer 自選 for a type, more of a type, all types even.
 let best1 = null, want = [], list = [], lean = null, evens = [], looks = [], chosen = '', open1 = false, ready = false, helpers = [], wait = 0;
 const got = new Map(), again = new Set(), dry = new Set(), spot = new Map(), sum = a => a.reduce((s, v) => s + v, 0), splitOf = r => r.plan.map(p => p.length);
-const lackOf = r => r.used.types.map((u, i) => ['c', 'd'].map(h => Math.max(0, u[h] - job.own.types[i][h]))), missOf = r => sum([...'xyw'].map(h => Math.max(0, r.used[h] - job.own[h]) * WORTH[h] * 3 ** Math.min(job.rank[h], 5)));   // herbs without 自選 that are missing, the protected ones counting more
+const lackOf = r => r.used.types.map((u, i) => ['c', 'd'].map(h => Math.max(0, u[h] - job.own.types[i][h]))), missOf = r => sum([...'xywt'].map(h => Math.max(0, r.used[h] - job.own[h]) * (WORTH[h] || 8) * 3 ** Math.min(job.rank[h], 5)));   // herbs without 自選 that are missing, the protected ones counting more
 const byKind = r => [0, 1].map(k => sum(lackOf(r).map(l => l[k])));           // how many 大草自選 and 小草自選 a plan needs
 const boxes = r => { const [c, d] = byKind(r); return { opens: c + d, lacks: Math.max(0, c - job.box.c) + Math.max(0, d - job.box.d) }; };
 const due = r => boxes(r)[tight() ? 'lacks' : 'opens'];                  // the 自選 a row is about: still missing, or to be opened when there are enough
@@ -546,10 +570,10 @@ const cheapest1 = (plans, test) => plans.filter(test).sort((a, b) => price(a) - 
 // 推薦 opens the fewest 自選, and among the splits that open that few it has the most even one. The first answer (lean) settles how few; then the splits more even than it are tried.
 const spread = n => sum(n.map(v => v * v)), owe = r => r.owe ?? r.short ?? 0;
 // A job for exactly these numbers of 武魂.
-const pin = count => ({ count, total: 0, second: count.map(n => job.mode !== 'mix' || n === 1 ? 0 : null), plain: !!(job.box.c + job.box.d) });
+const pin = count => ({ count, total: 0, second: count.map(n => !many(job.mode) || n === 1 ? 0 : null), plain: !!(job.box.c + job.box.d) });
 function moreEven() {
   const n = splitOf(lean), all = job.total, h = job.own.types.map(o => o.c + o.d), out = [];
-  for (let a = 0; a <= all; a++) for (let b = 0; a + b <= all; b++) for (let c = 0; a + b + c <= all; c++) { const s = [a, b, c, all - a - b - c]; if (spread(s) < spread(n)) out.push(s); }
+  for (let a = 0; a <= all; a++) for (let b = 0; a + b <= all; b++) for (let c = 0; a + b + c <= all; c++) { const s = [a, b, c, all - a - b - c]; if (spread(s) < spread(n) && !(goalNo(job.mode) > 10 && s.includes(1))) out.push(s); }
   const fit = s => sum(s.map((v, i) => v * h[i]));
   return out.sort((a, b) => spread(a) - spread(b) || fit(b) - fit(a)).slice(0, useWorker ? 400 : 3).map(count => ({ id: 'even' + count + ',' + owe(lean), lap: 0, k: spread(count), job: { ...job, ...pin(count), plain: false, lacks: lean.none, least: lean.exact ? lean.short : 0, most: owe(lean) } }));
 }
@@ -575,7 +599,7 @@ function settled() {
 }
 const start = r => { best1 = lean = r; evens = r.early || job.total < 2 ? [] : moreEven(); looks = evens.length > 4 ? probes() : []; evens.until = performance.now() + 6000; };
 // Other ways to make the same 武魂 as plan b. Each is a wish that nearby() starts from b for: ok says whether a plan is one, and the lowest f is the best one.
-const SAVE = { x: 300, y: 60, w: 100, c: 60, d: 40 }, spent = r => ({ x: r.used.x, y: r.used.y, w: r.used.w, c: sum(r.used.types.map(u => u.c)), d: sum(r.used.types.map(u => u.d)) });
+const spent = r => ({ x: r.used.x, y: r.used.y, w: r.used.w, t: r.used.t, c: sum(r.used.types.map(u => u.c)), d: sum(r.used.types.map(u => u.d)) });
 const step = h => h === 'x' ? 1 : Math.max(h === 'c' || h === 'd' ? 2 : 1, Math.round(.03 * spent(best1)[h]));   // a smaller difference than this isn't worth a row
 const alike = (a, b) => String(splitOf(a)) === String(splitOf(b)) && sum(lackOf(a).flat().map((v, i) => Math.abs(v - lackOf(b).flat()[i]))) < Math.max(3, .05 * boxes(b).opens);   // the same split, and nearly the same 自選
 function ways(b, what, main = b === best1) {
@@ -595,14 +619,14 @@ function ways(b, what, main = b === best1) {
     kind.forEach((v, k) => { for (const q of [.5, .25, .75]) { const n = Math.floor(v * q), h = 'cd'[k]; if (v) out.push({ id: `part${k}${q}`, aim: { ...cost(() => 1, 1), over: { c: 0, d: 0, [h]: 1000 }, box: { c: 9999, d: 9999, [h]: n } }, f: r => sum(byKind(r).map((m, j) => m * worth('cd'[j]))), ok: r => same(r) && strict(r) && byKind(r)[k] <= n && sum(byKind(r)) <= most }); } });
   }
   // A few more 自選 than b, to save a herb that has no 自選.
-  if (what === 'extra') Object.entries({ x: 20, y: 5, w: 12 }).forEach(([h, n]) => {
-    const use = { [h]: n * 1e5 }, f = r => price(r) + n * spent(r)[h]; if (h !== 'w' || job.mode === 'mix') out.push({ id: 'save' + h + '+', lead: h, aim: { ...cost(), over: over(short ? 1 : 2), use }, f, ok: r => same(r) && strict(r) && sum(byKind(r)) <= most && spent(r)[h] <= spent(b)[h] - step(h) });
+  if (what === 'extra') Object.entries({ x: 20, y: 5, w: 12, t: 12 }).forEach(([h, n]) => {
+    const use = { [h]: n * 1e5 }, f = r => price(r) + n * spent(r)[h]; if (spent(b)[h]) out.push({ id: 'save' + h + '+', lead: h, aim: { ...cost(), over: over(short ? 1 : 2), use }, f, ok: r => same(r) && strict(r) && sum(byKind(r)) <= most && spent(r)[h] <= spent(b)[h] - step(h) });
   });
   return out.map(p => ({ ...p, task: { id: `near ${p.id}${p.at ?? ''} ${JSON.stringify([splitOf(b), b.used])}`, lap: job.total ? 3 : 1, near: { start: b.plan, aim: p.aim, ms: useWorker ? 700 : 120 } } }));
 }
 const tipOf = (r, l = '') => {
-  const a = spent(best1), b = spent(r), by = h => b[h] - a[h], sort = [...l, ...'xywcd'].filter((h, i, o) => o.indexOf(h) === i), say = l => l.map(h => `${HERB[h]} ${Math.abs(by(h))}`).join('、');
-  const less = sort.filter(h => by(h) <= -step(h)).slice(0, 2), more = 'cdxyw'.split('').filter(h => by(h) >= step(h)).slice(0, 2); return [less.length && `少用${say(less)}`, more.length && `多用${say(more)}`].filter(Boolean).join('，');
+  const a = spent(best1), b = spent(r), by = h => b[h] - a[h], sort = [...l, ...'xywtcd'].filter((h, i, o) => o.indexOf(h) === i), say = l => l.map(h => `${HERB[h]} ${Math.abs(by(h))}`).join('、');
+  const less = sort.filter(h => by(h) <= -step(h)).slice(0, 2), more = 'cdxywt'.split('').filter(h => by(h) >= step(h)).slice(0, 2); return [less.length && `少用${say(less)}`, more.length && `多用${say(more)}`].filter(Boolean).join('，');
 };
 function ideas() {
   if (evens.length) return evens.cut || !looks.length ? evens : looks;
@@ -623,14 +647,23 @@ function ideas() {
       for (const u of rest0) for (const v of rest0) if (u !== v && from[u]) { const c = [...from]; c[u]--; c[v]++; add(2, { count: c }); }
     }
     TYPES.forEach((_, t) => {
-      const [a, b, c] = [0, 1, 2, 3].filter(u => u !== t).sort((p, q) => n[q] - n[p]), two = !n[t] && job.mode === 'mix';
+      const [a, b, c] = [0, 1, 2, 3].filter(u => u !== t).sort((p, q) => n[q] - n[p]), two = !n[t] && many(job.mode);
       if (two) [[a, b], [a, c], [b, c]].forEach((from, k) => at(k ? 2 : 1, t, 2, from));   // a single 武魂 of a type can't use the second page, so two come first
       [a, b, c].forEach((u, k) => at(k || two ? 2 : 1, t, 1, [u]));
     });
     if (all > 3) add(1, { count: TYPES.map(() => all >> 2) });
   }
   const main = [...out.values()].sort((a, b) => a.lap - b.lap).slice(0, useWorker ? 99 : 6);
-  return main.every(t => got.has(t.id) || again.has(t.id)) ? [...main, ...choose(true)] : main;   // then other ways to make the same 武魂
+  const past = l => l.every(t => got.has(t.id) || again.has(t.id)), fine = past(main.filter(t => t.lap < 2)) ? finer() : [];
+  return past(main) ? [...fine, ...main, ...choose(true)] : [...fine, ...main];   // then other ways to make the same 武魂
+}
+// While 推薦 isn't proven to be the best: a longer try at the splits that come closest, each once, because one of them can still turn out cheaper.
+function finer() {
+  if (best1.exact || !useWorker || !job.total || !boxes(best1).opens) return [];
+  const short = tight(), c = Object.fromEntries(['c', 'd'].map(h => [h, TYPES.map(() => worth(h) * (short ? .01 : 1))])), k = short ? 1 : 20, id = r => 'near fine ' + splitOf(r), by = new Map();
+  pool().sort((a, b) => price(a) - price(b)).forEach(r => { if (!by.has(id(r))) by.set(id(r), r); });
+  const done = [...got.keys()].filter(i => i.startsWith('near fine')).length;
+  return [...by].slice(0, 3).filter(([i]) => got.has(i) || done < 6).map(([i, r]) => ({ id: i, lap: 3, near: { start: r.plan, aim: { ...c, over: { c: k * worth('c'), d: k * worth('d') } }, ms: 2500 } }));
 }
 const pool = () => [best1, lean, ...got.values()].filter(r => r.plan && missOf(r) <= missOf(best1));
 const left = () => {
@@ -724,6 +757,7 @@ const finish = r => {
   want = ideas(); if (!chosen) show(job, best1); offer(); remember();
   clearTimeout(wait); wait = setTimeout(hunt, r.early ? 500 : 0);
 };
+const level1 = r => missOf(r) <= missOf(best1) && price(r) < price(best1) + 1e-9 && boxes(r).opens <= boxes(best1).opens && spread(splitOf(r)) < spread(splitOf(best1));
 const beats = r => missOf(r) <= missOf(best1) && price(r) < price(best1);
 // A split next to the best one can turn out cheaper while the best isn't proven yet. It then becomes the best, and its neighbours are next.
 function take(id, r) {
@@ -735,24 +769,67 @@ function take(id, r) {
   if (!r.plan && !r.exact && !even && !near && !again.has(id) && want.find(t => t.id === id)?.job.most === undefined) again.add(id); else got.set(id, r);   // no plan in time: once more at the end, with more time
   if (r.plan && !near && !best1.exact && job.total && beats(r)) start({ ...r, exact: false, early: best1.early, none: best1.none });
   if (even && evens.length) settled();
+  if (job.total && !evens.length) { const t = pool().filter(level1).sort((a, b) => spread(splitOf(a)) - spread(splitOf(b)) || calmer(a, b))[0]; if (t) best1 = { ...t, owe: best1.owe, short: best1.short, exact: best1.exact, early: best1.early, none: best1.none }; }
   if (!chosen && (was !== best1 || even && !evens.length)) show(job, best1);
   want = ideas(); offer(); remember(); hunt();
 }
 function hunt() {
   const next = () => left().find(t => !helpers.some(h => h.task === t.id)), id = last;
   if (!useWorker) { const t = next(); if (t) setTimeout(() => { if (id !== last) return; let r = {}; try { r = t.near ? gentle(job, nearby(job, t.near.start, t.near.aim, t.near.ms), t.near.aim.use) : gentle(t.job, solveHerbs(t.job, 1)); } catch {} take(t.id, r); }, 60); return; }
-  while (helpers.length < Math.max(2, Math.min(4, (navigator.hardwareConcurrency >> 1) - 1))) {
+  staff();
+  for (const w of helpers.slice(team ? LANES - 1 : 0)) if (!w.task) { const t = next(); if (!t) break; w.task = t.id; w.id = id; w.postMessage({ id: t.id, job: t.job && !again.has(t.id) ? fixed(t.job) : t.job || job, near: t.near, seconds: again.has(t.id) ? 12 : 3 }); }
+}
+// A split that is given in full is a job for just those numbers, and a quick plan is enough at first.
+const fixed = j => many(j.mode) && j.count.some(Boolean) && (!j.total || sum(j.count) === j.total) ? { ...j, total: 0, second: j.count.map(n => n === 1 ? 0 : null), brief: true } : j;
+function staff() {
+  while (helpers.length < CREW) {
     let w; try { w = new Worker(link); } catch { return; }
-    const done = r => { const t = w.task; w.task = null; if (t && w.id === last) take(t, r); };
-    w.onmessage = e => { if (!e.data.r.early) done(e.data.r); };
+    const done = r => { const t = w.task; w.task = null; if (t && w.id === last) t === 'lane' ? team?.told(w, r) : take(t, r); };
+    w.onmessage = e => { const r = e.data.r; if (!r.early) done(r); else if (w.task === 'lane' && w.id === last) team?.told(w, r); };
     w.onerror = e => { e.preventDefault(); done({}); };
-    helpers.push(w);
+    helpers.push(w); if (helpers.length === 1) w.postMessage({ warm: true });   // it is the one that goes through every level
   }
-  for (const w of helpers) if (!w.task) { const t = next(); if (!t) break; w.task = t.id; w.id = id; w.postMessage({ id: t.id, job: t.job || job, near: t.near, seconds: again.has(t.id) ? 12 : 3 }); }
+}
+// The main search, by several workers. With enough herbs one is quickest alone. When 自選 have to be opened the helpers join in: each looks in its own way (job.lane) and tells what it has so far. It ends when a plan is proven best, or when the time is up;
+// above 10階 as soon as all of them have the same number of 自選, or else after 8 seconds.
+const CORES = navigator.hardwareConcurrency || 4, CREW = Math.max(2, Math.min(4, (CORES >> 1) - 1)), LANES = Math.min(4, CORES, 1 + CREW);
+let team = null;
+function gather() {
+  const id = last, high = goalNo(job.mode) > 10, few = (job.total || sum(job.count)) < 5, short = (few && !high ? 19200 : 12800) / LANES, long = high ? Math.max(8000, short) : short, t0 = performance.now(), had = new Map(), all = () => [...had.values()].map(v => v.r).filter(r => r.plan);
+  const dear = r => r.dear ??= missOf(r) * 1e6 + sum(['c', 'd'].map((h, k) => { const n = byKind(r)[k]; return worth(h) * (n + (job.box.c + job.box.d ? 99 : 0) * Math.max(0, n - job.box[h])); })), rank = (a, b) => dear(a) - dear(b) || calmer(a, b), top = () => all().sort(rank)[0], same = () => { const l = all().map(dear); return l.length === LANES && new Set(l).size === 1; };
+  let crew = [worker], shown = null, ends = 0, ends2 = 0, joins = 0; const zero = r => !dear(r);
+  const end = () => {
+    if (team !== me) return; team = null; clearTimeout(ends); clearTimeout(joins); clearTimeout(soon);
+    if (busy) { worker.terminate(); worker = spare || makeWorker(); spare = null; busy = false; setTimeout(() => { spare ||= makeWorker(); }, 1500); }
+    helpers = helpers.filter(w => w.task !== 'lane' || w.terminate());
+    const best = top() || [...had.values()].map(v => v.r).find(r => r.used || 'exact' in r) || { plan: null, short: Infinity }, lows = new Map(), done = [...had.values()].filter(v => v.r.lows); let exact = [...had.values()].some(v => v.done && v.r.exact && (!best.plan || !v.r.plan || dear(v.r) === dear(best))) || !!best.plan && zero(best);
+    // Splits that one of them ruled out don't have to be ruled out by the others.
+    for (const { r } of done) for (const [k, v] of r.lows) lows.set(k, Math.max(v, lows.get(k) ?? -1));
+    if (high && !exact && best.plan && done.length && lows.size === done[0].r.splits && Object.values(job.rank).every(v => v === 1 || v > 0 && Number.isInteger(v)) && [...lows.values()].every(v => v > best.owe - .999)) exact = true;
+    finish({ ...best, exact, early: undefined, none: [...had.values()].some(v => v.r.none) });
+  };
+  const me = team = {
+    stop() { team = null; clearTimeout(ends); clearTimeout(joins); },
+    told(w, r) {
+      if (r.low !== undefined) { if (r.low > .001) join(); return; }
+      const old = had.get(w); if (!r.early || r.plan && !(old?.r.plan && rank(old.r, r) < 0)) had.set(w, { r: !r.early && !r.plan && old?.r.plan ? { ...old.r, exact: false } : r, done: !r.early });
+      if (!r.early && r.exact || crew.length === [...had.values()].filter(v => v.done).length && (crew.length === LANES || LANES === 1 || r.plan && zero(r))) return end();
+      if (!r.early && crew.length < LANES) join();
+      if (high && performance.now() - t0 > short && same()) return end();
+      const best = top(); if (best && zero(best)) { if (crew.length > 1) ends2 ||= setTimeout(end, 1500); else clearTimeout(joins); } if (best && (!shown || rank(best, shown) < 0)) { shown = best; clearTimeout(soon); soon = setTimeout(() => { if (team === me) finish({ ...best, exact: false, early: true }); }, 80); }   // a first answer shows only if the final one isn't about to
+    },
+  };
+  const join = () => {
+    if (team !== me || crew.length > 1 || LANES < 2) return; staff(); clearTimeout(joins);
+    for (const w of helpers.filter(w => !w.task).slice(0, LANES - 1)) { w.task = 'lane'; w.id = id; crew.push(w); w.postMessage({ id: 'lane', job: { ...job, lane: { i: crew.length - 1, n: LANES } }, seconds: (long - (performance.now() - t0)) / 1000 }); }
+  };
+  if (LANES > 1) staff();
+  busy = true; worker.postMessage({ id, job: { ...job, lane: { i: 0, n: LANES } }, seconds: LANES > 1 ? long / 1000 : 25 }); joins = setTimeout(join, high ? 500 : 2200);
+  if (LANES > 1) { ends = setTimeout(end, long + (high ? 500 : 2500)); if (high) setTimeout(() => { if (team === me && same()) end(); }, short); }
 }
 // The numbers changed: stop looking, and grey the old plans out until the new answer is there.
 function calm() {
-  clearTimeout(wait); helpers = helpers.filter(w => !w.task || w.terminate()); got.clear(); again.clear(); dry.clear(); spot.clear(); ready = false; want = []; list = []; chosen = ''; best1 = lean = null; evens = looks = []; open1 = false; $('plans').classList.add('old');
+  clearTimeout(wait); team?.stop(); helpers = helpers.filter(w => !w.task || w.terminate()); got.clear(); again.clear(); dry.clear(); spot.clear(); ready = false; want = []; list = []; chosen = ''; best1 = lean = null; evens = looks = []; open1 = false; $('plans').classList.add('old');
 }
 
 let worker = null, spare = null, busy = false, last = 0, timer = 0, slow = 0, soon = 0, job = null;
@@ -761,34 +838,36 @@ let useWorker = true, link = null;
 // Each worker gets its list of builds ready before it is needed. A spare takes over at once when the numbers change mid-calculation.
 const CODE = `
 for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k));
-onmessage = e => { const { id, job, near, seconds = 25 } = e.data; postMessage({ id, r: near ? gentle(job, nearby(job, near.start, near.aim, near.ms), near.aim.use) : gentle(job, solveHerbs(job, seconds, r => postMessage({ id, r: gentle(job, r, {}, 60) }))) }); };`;
+onmessage = e => { const { id, job, near, seconds = 25, warm } = e.data; if (warm) return void freely(() => { for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k)); }); postMessage({ id, r: near ? gentle(job, nearby(job, near.start, near.aim, near.ms), near.aim.use) : gentle(job, solveHerbs(job, seconds, r => postMessage({ id, r: gentle(job, r, {}, 60) }))) }); };`;
 function makeWorker() {
   try {
     link ||= URL.createObjectURL(new Blob([$('solver').textContent + CODE]));
     const w = new Worker(link);
-    w.onmessage = e => { const { id, r } = e.data; if (w !== worker) return; if (!r.early) busy = false; clearTimeout(soon); if (id === last) if (r.early) soon = setTimeout(() => { if (id === last) finish(r); }, 80); else finish(r); };   // a first answer shows only if the final one isn't about to
+    w.onmessage = e => { const { id, r } = e.data; if (w !== worker) return; if (!r.early) busy = false; if (team) { if (id === last) team.told(w, r); return; } clearTimeout(soon); if (id === last) if (r.early) soon = setTimeout(() => { if (id === last) finish(r); }, 80); else finish(r); };   // a first answer shows only if the final one isn't about to
     w.onerror = e => { e.preventDefault(); if (!useWorker) return; useWorker = busy = false; worker = spare = null; run(); };
     return w;
   } catch { useWorker = false; return null; }
 }
 function run() {
-  form.classList.toggle('mix', val('mode') === 'mix');
+  form.classList.toggle('mix', many(val('mode')));
   const auto = val('who') === 'auto';
   form.classList.toggle('free', auto);
   for (const h in RANK) $('say-' + h).textContent = RANKS[$('rank-' + h).value];
   job = readJob(); const id = ++last; clearTimeout(slow); clearTimeout(soon); calm();
   if (busy) { worker.terminate(); worker = spare; spare = null; busy = false; }
   if (!job.total && !job.count.some(Boolean)) { say('', '想做幾個武魂？', auto ? '填上武魂總數，就會自動搭配。' : '至少有一系要填 1 個或以上。'); clear(); bell('', '想做幾個武魂？', true); show.last = ''; return; }
+  if (goalNo(job.mode) > 10 && (job.total === 1 || job.count.includes(1))) { say('', '同系至少 2 個武魂', '一個系只有 1 個武魂時，第二頁和第三頁不會開。'); clear(); bell('', '同系至少 2 個武魂', true); return; }
   if (![job.own, job.box, ...job.own.types].some(o => Object.values(o).some(v => v > 0))) { say('', '先填上你的仙草', '填好就會自動計算。'); clear(); bell('', '先填上你的仙草', '#herbs'); return; }
   $('out').classList.add('busy');
   slow = setTimeout(() => { say('busy', '正在計算…', '武魂較多時需要幾秒鐘。'); }, 600);
   if (useWorker) { worker ||= makeWorker(); if (worker && !spare) setTimeout(() => { if (useWorker) spare ||= makeWorker(); }, 1500); }
   const kept = recall();
   if (kept) { finish(kept); return; }
-  if (worker) { busy = true; worker.postMessage({ id, job }); } else setTimeout(() => { if (id === last) try { finish(gentle(job, solveHerbs(job))); } catch { fail(); } }, 20);
+  if (worker && many(job.mode)) gather(); else if (worker) { busy = true; worker.postMessage({ id, job }); } else setTimeout(() => { if (id === last) try { finish(gentle(job, solveHerbs(job))); } catch { fail(); } }, 20);
 }
 
 form.addEventListener('click', e => { const b = e.target.closest('[data-by]'); if (!b) return; const i = $(b.dataset.for); i.value = Math.min(+i.max, Math.max(0, (Math.floor(+i.value) || 0) + +b.dataset.by)); i.dispatchEvent(new Event('input', { bubbles: true })); });
+form.addEventListener('change', e => { const i = e.target; if (i.type === 'number') i.value = num(i.id, 0, +i.max || (/^box/.test(i.id) ? 9999 : 99999)); save(); });
 form.addEventListener('submit', e => e.preventDefault());
 form.addEventListener('input', () => { save(); if (undo) { undo = null; $('reset').lastChild.textContent = '仙草全部清零'; } clearTimeout(timer); timer = setTimeout(run, 120); });
 let undo = null;

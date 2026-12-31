@@ -4,7 +4,7 @@ from pathlib import Path
 
 root = Path(__file__).parent
 page, solver, guide = ((root / "src" / name).read_text(encoding="utf-8") for name in ("page.html", "solver.js", "guide.html"))
-MORE = "來来 裡里 對对 幫帮 戲戏 準准 滿满 著着 補补 識识 遊游 邊边 錢钱 給给 備备 辦办 約约"  # 繁體 and 简体 of characters that are in the guide but not in the planner
+MORE = "來来 裡里 對对 幫帮 戲戏 準准 滿满 著着 補补 識识 遊游 邊边 錢钱 給给 備备 辦办 約约 後后"  # 繁體 and 简体 of characters that are in the guide but not in the planner
 
 
 def write(name, text):
