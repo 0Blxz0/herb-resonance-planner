@@ -2280,14 +2280,14 @@ $('plans').addEventListener('click', e => {
   chosen = p.id; show.tip = p.tip; show(job, p.r, p.id && p.label); offer();
 });
 // What was found for the last few sets of numbers is kept, so that the same numbers don't have to be calculated again.
-const DONE = 'herb-planner-plans-3', stamp = () => $('solver').textContent.length + JSON.stringify(job), FAR1 = '∞';
+const DONE = 'herb-planner-plans-4', stamp = () => $('solver').textContent.length + JSON.stringify(job), FAR1 = '∞';
 function remember() {
   if (!best1?.plan || best1.early || evens.length) return;
   const builds = [], at = new Map(), pack = r => { const { lows, dear, ...o } = r; return r.plan ? { ...o, plan: r.plan.map(p => p.map(b => { const k = JSON.stringify(b); if (!at.has(k)) at.set(k, builds.push(b) - 1); return at.get(k); })) } : { plan: null, exact: r.exact }; };
   const now = { id: stamp(), best: pack(best1), lean: pack(lean), got: [...got].map(([k, r]) => [k, pack(r)]), again: [...again], dry: [...dry], looks: looks.map(({ id, t, n }) => ({ id, t, n })), rungs: [...rungs].map(([k, v]) => [k, { able: v.able, r: v.r && pack(v.r) }]), builds };
   try {
     const old = (JSON.parse(localStorage.getItem(DONE)) || []).filter(o => o.id !== now.id).slice(0, 3);
-    localStorage.setItem(DONE, JSON.stringify([now, ...old], (k, v) => v === Infinity ? FAR1 : v)); localStorage.removeItem('herb-planner-plan-2');
+    localStorage.setItem(DONE, JSON.stringify([now, ...old], (k, v) => v === Infinity ? FAR1 : v)); localStorage.removeItem('herb-planner-plans-3');
   } catch { try { localStorage.removeItem(DONE); } catch {} }
 }
 function recall() {
@@ -2374,7 +2374,7 @@ const fixed = j => many(j.mode) && j.count.some(Boolean) && (!j.total || sum(j.c
 const stepped = (mode, r) => { rungs.set(mode, 'able' in r ? r : { able: false, r: {} }); line(); hunt(); };
 function staff() {
   while (helpers.length < CREW) {
-    let w; try { w = new Worker(link); } catch { return; }
+    let w; try { w = new Worker(code()); } catch { return; }
     const done = r => { const t = w.task; w.task = null; if (t && w.id === last) t === 'lane' ? team?.told(w, r) : t === 'rung' ? stepped(w.mode, r) : take(t, r); };
     w.onmessage = e => { const r = e.data.r; if (!r.early) done(r); else if (w.task === 'lane' && w.id === last) team?.told(w, r); };
     w.onerror = e => { e.preventDefault(); done({}); };
@@ -2430,10 +2430,10 @@ let useWorker = true, link = null;
 const CODE = `
 for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k));
 onmessage = e => { const { id, job, near, seconds = 25, warm, rung: up, gap } = e.data; if (up) { const a = rung(job, gap, seconds); if (a.r?.plan) a.r = gentle(job, a.r, {}, 60); return void postMessage({ id, r: a }); } if (warm) return void freely(() => { for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k)); }); postMessage({ id, r: near ? gentle(job, nearby(job, near.start, near.aim, near.ms), near.aim.use) : gentle(job, solveHerbs(job, seconds, r => postMessage({ id, r: gentle(job, r, {}, 60) }))) }); };`;
+const code = () => link ||= URL.createObjectURL(new Blob([$('solver').textContent + CODE]));
 function makeWorker() {
   try {
-    link ||= URL.createObjectURL(new Blob([$('solver').textContent + CODE]));
-    const w = new Worker(link);
+    const w = new Worker(code());
     w.onmessage = e => { const { id, r } = e.data; if (w !== worker) return; if (!r.early) busy = false; if (team) { if (id === last) team.told(w, r); return; } clearTimeout(soon); if (id === last) if (r.early) soon = setTimeout(() => { if (id === last) finish(r); }, 80); else finish(r); };   // a first answer shows only if the final one isn't about to
     w.onerror = e => { e.preventDefault(); if (!useWorker) return; useWorker = busy = false; worker = spare = null; run(); };
     return w;
