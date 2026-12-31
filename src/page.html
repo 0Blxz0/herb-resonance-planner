@@ -546,8 +546,8 @@ if (matchMedia('(prefers-reduced-motion:reduce)').matches) $('still').hidden = t
 $('out').insertAdjacentHTML('beforeend', `<svg viewBox="-115 -115 230 230" aria-hidden="true" fill="none" stroke="#c9a35c"><circle r="112"/><circle r="104" stroke-width="7" stroke-dasharray="1 9.89"/><circle r="96" stroke-opacity=".4"/><circle r="70" stroke-opacity=".4"/></svg>`);
 $('key').innerHTML = [[flower(0, 0, 40, 10, 8, 'c0', 1), '數字是要點到的級數'], [`<g transform="scale(1.7)">${slot(0, 0, 3, 2)}</g>`, '圓環是小草'], [flower(0, 0, 40, 10, 0, 'c0', 1), '空心的不用點']].map(([s, t]) => `<li><svg class="plate" viewBox="-44 -44 88 88" aria-hidden="true">${s}</svg>${t}</li>`).join('');
 // On a phone the answer sits below the form, so a small bar keeps it in view.
-const seen = new Set(), bar = new IntersectionObserver(l => { l.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)); $('peek').classList.toggle('on', seen.has('form') && !seen.has('out')); });
-bar.observe(form); bar.observe($('out'));
+const seen = new Set(), bar = new IntersectionObserver(l => { l.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)); $('peek').classList.toggle('on', seen.has('form') && !seen.has('out') && !seen.has('begin')); });
+bar.observe(form); bar.observe($('out')); bar.observe(Object.assign(document.querySelector('.rows'), { id: 'begin' }));
 new ResizeObserver(() => $('out').style.setProperty('--tall', $('out').offsetHeight + 'px')).observe($('out'));    // a card taller than the window stops at its last row, not its first
 
 // ---------- Other plans to choose from. Helpers solve the splits next to the best one, and the best split with 自選 for one type counted three times.
