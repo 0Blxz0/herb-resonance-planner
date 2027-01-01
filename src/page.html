@@ -645,7 +645,7 @@ function settled() {
   }
   evens = []; if (owe(lean)) looks = []; return true;
 }
-const start = r => { best1 = lean = r; evens = r.early || job.total < 2 ? [] : moreEven(); looks = evens.length > 4 ? probes() : []; evens.until = performance.now() + 6000; };
+const start = r => { best1 = lean = r; evens = r.early || job.total < 2 ? [] : moreEven(); looks = evens.length > 4 ? probes() : []; evens.until = performance.now() + 6000 * extra(); };
 // Other ways to make the same 武魂 as plan b. Each is a wish that nearby() starts from b for: ok says whether a plan is one, and the lowest f is the best one.
 const spent = r => ({ x: r.used.x, y: r.used.y, w: r.used.w, t: r.used.t, c: sum(r.used.types.map(u => u.c)), d: sum(r.used.types.map(u => u.d)) });
 const step = h => h === 'x' ? 1 : Math.max(h === 'c' || h === 'd' ? 2 : 1, Math.round(.03 * spent(best1)[h]));   // a smaller difference than this isn't worth a row
@@ -885,7 +885,7 @@ function staff() {
   while (helpers.length < CREW) {
     let w; try { w = new Worker(code()); } catch { return; }
     const done = r => { const t = w.task; w.task = null; if (t && w.id === last) t === 'lane' ? team?.told(w, r) : t === 'rung' ? stepped(w.mode, r) : take(t, r); };
-    w.onmessage = e => { const r = e.data.r; if (!r.early) done(r); else if (w.task === 'lane' && w.id === last) team?.told(w, r); };
+    w.onmessage = e => { if (e.data.slow) return; const r = e.data.r; if (!r.early) done(r); else if (w.task === 'lane' && w.id === last) team?.told(w, r); };
     w.onerror = e => { e.preventDefault(); done({}); };
     helpers.push(w); if (helpers.length === 1) w.postMessage({ warm: true });   // it is the one that goes through every level
   }
@@ -893,11 +893,12 @@ function staff() {
 // The main search, by several workers. With enough herbs one is quickest alone. When 自選 have to be opened the helpers join in: each looks in its own way (job.lane) and tells what it has so far. It ends when a plan is proven best, or when the time is up;
 // above 10階 as soon as all of them have the same number of 自選, or else after 8 seconds.
 const CORES = navigator.hardwareConcurrency || 4, CREW = Math.max(2, Math.min(4, (CORES >> 1) - 1)), LANES = Math.min(4, CORES, 1 + CREW);
-let team = null;
+let team = null, pace = 1;                                                 // pace: how many times slower than a quick computer
+const extra = () => goalNo(job.mode) > 10 ? 1 : pace;                      // that many times longer to search
 function gather() {
-  const id = last, high = goalNo(job.mode) > 10, few = (job.total || sum(job.count)) < 5, short = few && high ? 8000 : (few ? 19200 : 12800) / LANES, long = high ? Math.max(8000, short) : short, t0 = performance.now(), had = new Map(), all = () => [...had.values()].map(v => v.r).filter(r => r.plan);
+  const id = last, high = goalNo(job.mode) > 10, few = (job.total || sum(job.count)) < 5, short = few && high ? 8000 : (few ? 19200 : 12800) / LANES, long = high ? Math.max(8000, short) : short, had = new Map(), all = () => [...had.values()].map(v => v.r).filter(r => r.plan);
   const dear = r => r.dear ??= missOf(r) * 1e6 + sum(['c', 'd'].map((h, k) => { const n = byKind(r)[k]; return worth(h) * (n + (job.box.c + job.box.d ? 99 : 0) * Math.max(0, n - job.box[h])); })), rank = (a, b) => dear(a) - dear(b) || calmer(a, b), top = () => all().sort(rank)[0], same = () => { const l = all().map(dear); return l.length === LANES && new Set(l).size === 1; };
-  let crew = [worker], shown = null, ends = 0, ends2 = 0, joins = 0; const zero = r => !dear(r);
+  let t0 = performance.now(), more = 0, crew = [worker], shown = null, ends = 0, ends2 = 0, joins = 0; const zero = r => !dear(r);
   const end = () => {
     if (team !== me) return; team = null; clearTimeout(ends); clearTimeout(joins); clearTimeout(soon);
     if (busy) { worker.terminate(); worker = spare || makeWorker(); spare = null; busy = false; setTimeout(() => { spare ||= makeWorker(); }, 1500); }
@@ -910,22 +911,25 @@ function gather() {
   };
   const me = team = {
     stop() { team = null; clearTimeout(ends); clearTimeout(joins); },
+    paced() { t0 = performance.now(); arm(); },                             // the search starts now
     told(w, r) {
       if (r.low !== undefined) { if (r.low > .001) join(); return; }
       const old = had.get(w); if (!r.early || r.plan && !(old?.r.plan && rank(old.r, r) < 0)) had.set(w, { r: !r.early && !r.plan && old?.r.plan ? { ...old.r, exact: false } : r, done: !r.early });
       if (!r.early && r.exact || crew.length === [...had.values()].filter(v => v.done).length && (crew.length === LANES || LANES === 1 || r.plan && zero(r))) return end();
       if (!r.early && crew.length < LANES) join();
-      if (high && performance.now() - t0 > short && same()) return end();
+      if (high && performance.now() - t0 > short * extra() && same()) return end();
       const best = top(); if (best && zero(best)) { if (crew.length > 1) ends2 ||= setTimeout(end, 1500); else clearTimeout(joins); } if (best && (!shown || rank(best, shown) < 0)) { shown = best; clearTimeout(soon); soon = setTimeout(() => { if (team === me) finish({ ...best, exact: false, early: true }); }, 80); }   // a first answer shows only if the final one isn't about to
     },
   };
   const join = () => {
     if (team !== me || crew.length > 1 || LANES < 2) return; staff(); clearTimeout(joins);
-    for (const w of helpers.filter(w => !w.task).slice(0, LANES - 1)) { w.task = 'lane'; w.id = id; crew.push(w); w.postMessage({ id: 'lane', job: { ...job, lane: { i: crew.length - 1, n: LANES } }, seconds: (long - (performance.now() - t0)) / 1000 }); }
+    for (const w of helpers.filter(w => !w.task).slice(0, LANES - 1)) { w.task = 'lane'; w.id = id; crew.push(w); w.postMessage({ id: 'lane', job: { ...job, lane: { i: crew.length - 1, n: LANES } }, seconds: Math.max(1, (long - (performance.now() - t0) / extra()) / 1000) }); }
   };
+  const late = () => { if (team !== me) return; if (top() || more++ > 4) end(); else ends = setTimeout(late, 4000); };   // never stops empty-handed while they are still at it
+  const arm = () => { if (LANES < 2) return; clearTimeout(ends); ends = setTimeout(late, long * extra() + (high ? 500 : 2500)); if (high) setTimeout(() => { if (team === me && performance.now() - t0 > short * extra() - 50 && same()) end(); }, short * extra()); };
   if (LANES > 1) staff();
   busy = true; worker.postMessage({ id, job: { ...job, lane: { i: 0, n: LANES } }, seconds: LANES > 1 ? long / 1000 : 25 }); joins = setTimeout(join, high ? 500 : 2200);
-  if (LANES > 1) { ends = setTimeout(end, long + (high ? 500 : 2500)); if (high) setTimeout(() => { if (team === me && same()) end(); }, short); }
+  arm();
 }
 // The numbers changed: stop looking, and grey the old plans out until the new answer is there.
 function calm() {
@@ -936,14 +940,16 @@ let worker = null, spare = null, busy = false, last = 0, timer = 0, slow = 0, so
 const fail = () => { clearTimeout(slow); say('bad', '計算失敗', '請減少武魂個數，或刷新頁面再試。'); clear(); $('peek').href = '#who'; $('peek').querySelector('em span').textContent = '去修改'; };
 let useWorker = true, link = null;
 // Each worker gets its list of builds ready before it is needed. A spare takes over at once when the numbers change mid-calculation.
+// How long the list takes tells how slow the device is. For the main search the clock of a slow one runs slower, by up to eight times; the other plans and everything above 10階 don't get more time: it finds nothing better there, and phones stay cool.
 const CODE = `
-for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k));
-onmessage = e => { const { id, job, near, seconds = 25, warm, rung: up, gap } = e.data; if (up) { const a = rung(job, gap, seconds); if (a.r?.plan) a.r = gentle(job, a.r, {}, 60); return void postMessage({ id, r: a }); } if (warm) return void freely(() => { for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k)); }); postMessage({ id, r: near ? gentle(job, nearby(job, near.start, near.aim, near.ms), near.aim.use) : gentle(job, solveHerbs(job, seconds, r => postMessage({ id, r: gentle(job, r, {}, 60) }))) }); };`;
+const t0 = performance.now(); for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k));
+const slow = Math.min(8, Math.max(1, (performance.now() - t0) / 110)), clock = Date.now.bind(Date); let from = clock(), pace = 1; Date.now = () => from + (clock() - from) / pace; postMessage({ slow });
+onmessage = e => { const { id, job, near, seconds = 25, warm, rung: up, gap } = e.data; from = clock(); pace = (typeof id === 'number' || /^(lane|even)/.test(id)) && goalOf(job) <= 10 ? slow : 1; if (up) { const a = rung(job, gap, seconds); if (a.r?.plan) a.r = gentle(job, a.r, {}, 60); return void postMessage({ id, r: a }); } if (warm) return void freely(() => { for (const k of ['one', 'two', 'any']) flat(buildsFor('mix', k)); }); postMessage({ id, r: near ? gentle(job, nearby(job, near.start, near.aim, near.ms), near.aim.use) : gentle(job, solveHerbs(job, seconds, r => postMessage({ id, r: gentle(job, r, {}, 60) }))) }); };`;
 const code = () => link ||= URL.createObjectURL(new Blob([$('solver').textContent + CODE]));
 function makeWorker() {
   try {
     const w = new Worker(code());
-    w.onmessage = e => { const { id, r } = e.data; if (w !== worker) return; if (!r.early) busy = false; if (team) { if (id === last) team.told(w, r); return; } clearTimeout(soon); if (id === last) if (r.early) soon = setTimeout(() => { if (id === last) finish(r); }, 80); else finish(r); };   // a first answer shows only if the final one isn't about to
+    w.onmessage = e => { if (e.data.slow) { if (w === worker) { pace = e.data.slow; team?.paced(); } return; } const { id, r } = e.data; if (w !== worker) return; if (!r.early) busy = false; if (team) { if (id === last) team.told(w, r); return; } clearTimeout(soon); if (id === last) if (r.early) soon = setTimeout(() => { if (id === last) finish(r); }, 80); else finish(r); };   // a first answer shows only if the final one isn't about to
     w.onerror = e => { e.preventDefault(); if (!useWorker) return; useWorker = busy = false; worker = spare = null; run(); };
     return w;
   } catch { useWorker = false; return null; }

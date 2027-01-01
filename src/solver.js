@@ -100,17 +100,26 @@ const buildCache = {};
 function buildsFor(mode, kind) {
   const id = mode + kind + (loose ? '+' : '');
   if (buildCache[id]) return buildCache[id];
-  let list = [];
-  if (kind !== 'two') list = firstPage(mode === 'mix' ? 175 : +mode).map(p => ({ x: p.x, y: p.y, w: 0, t: 0, c: p.c, d: p.d, base: 10, level: 0, top: 0, one: p }));
+  // Every pair of pages as numbers first: only the few that are kept become builds.
+  const from = [], num = [], ease = new Map(), add = (one, two, base) => { const s = strain(two); from.push([one, two, base, s]); ease.set(s, 0); num.push(one.x + (two?.x || 0), one.y + (two?.y || 0), two?.w || 0, one.c + (two?.c || 0), one.d + (two?.d || 0)); };
+  if (kind !== 'two') for (const p of firstPage(mode === 'mix' ? 175 : +mode)) add(p, undefined, 10);
   if (kind !== 'one') for (const [target, level] of [[140, 1], [108, 2]]) {
     const pages = {};
-    for (const p of firstPage(target)) {
-      const xf = p.x === 2, cf = fullSides(p);
-      for (const s of pages[[xf, cf]] ||= pareto(secondPage(level, xf, cf))) list.push({ x: p.x + s.x, y: p.y + s.y, w: s.w, c: p.c + s.c, d: p.d + s.d, t: 0, base: 10 - level, level, top: 0, one: p, two: s });
-    }
+    for (const p of firstPage(target)) { const xf = p.x === 2, cf = fullSides(p); for (const s of pages[[xf, cf]] ||= pareto(secondPage(level, xf, cf))) add(p, s, 10 - level); }
   }
-  for (const o of list) o.strain = strain(o.two);
-  return buildCache[id] = pareto(list.sort((a, b) => a.strain - b.strain));   // of builds that take the same herbs, the one with the lowest levels stays
+  [...ease.keys()].sort((a, b) => a - b).forEach((s, i) => ease.set(s, i));
+  // In order of the herbs they take, of those that take as many the lowest levels first. A build that needs at least as much of everything as an earlier one is dropped.
+  const n = from.length, v = Int32Array.from(num), top = [0, 1, 2, 3].map(h => { let m = 0; for (let i = h; i < v.length; i += 5) if (v[i] > m) m = v[i]; return m + 1; }), [, Y, W, C] = top, S = ease.size * n;
+  const line = Float64Array.from(from, (f, i) => (v[5 * i] + v[5 * i + 1] + v[5 * i + 2] + v[5 * i + 3] + v[5 * i + 4]) * S + ease.get(f[3]) * n + i).sort(), least = new Int16Array(top[0] * Y * W * C).fill(32767), out = [];   // least: the fewest 小草 so far for up to that much 大草
+  for (const k of line) {
+    const i = k % n, q = 5 * i, x = v[q], y = v[q + 1], w = v[q + 2], c = v[q + 3], d = v[q + 4]; let drop = false;
+    for (let a = x; a >= 0 && !drop; a--) for (let b = y; b >= 0 && !drop; b--) for (let e = w, at = ((a * Y + b) * W + w) * C + c; e >= 0; e--, at -= C) if (least[at] <= d) { drop = true; break; }
+    if (drop) continue;
+    for (let at = ((x * Y + y) * W + w) * C + c, end = at - c + C; at < end; at++) if (least[at] > d) least[at] = d;
+    const [one, two, base, strain] = from[i];
+    out.push(two ? { x, y, w, c, d, t: 0, base, level: 10 - base, top: 0, one, two, strain } : { x, y, w, t: 0, c, d, base, level: 0, top: 0, one, strain });
+  }
+  return buildCache[id] = out;
 }
 
 const flat = set => set.flat5 ||= { n: set.length, d5: Float64Array.from(set.flatMap(o => [o.x, o.y, o.w, o.c, o.d])) };
