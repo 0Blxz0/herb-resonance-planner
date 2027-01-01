@@ -14,13 +14,13 @@
 <link rel="icon" href="icon/ice.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" href="icon/ice-192.png" sizes="192x192"><link rel="apple-touch-icon" href="icon/ice-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>
-// 繁體 is what the page is written in. 简体 swaps characters as text appears, before it is painted.
+// The page is written in 繁體 and opens in 简体. 简体 swaps characters as text appears, before it is painted.
 const ZH = (() => {
   const T = '並來個側儘剛動參團夠嬌寫導屬幾強換擇敗數斷時暫會標樣歸決沒減潛獨獵現畫盤禦種約紅級結絨絹綺總繪羅聖腸舊薦蘭製複計試話誰請資質較輔這連遠適選還銷鐘開陸階隱靈頁順頭額體髮鳴鵝麼黃點龍', S = '并来个侧尽刚动参团够娇写导属几强换择败数断时暂会标样归决没减潜独猎现画盘御种约红级结绒绢绮总绘罗圣肠旧荐兰制复计试话谁请资质较辅这连远适选还销钟开陆阶隐灵页顺头额体发鸣鹅么黄点龙', KEY = 'herb-planner-lang', root = document.documentElement, ATTR = ['aria-label', 'alt', 'title', 'placeholder'];
   // Only the characters used on this page. New words need theirs added.
   const FONT = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×…→−∞①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳└　、。《》【】の一三上下不世並中也二些他仙以低住体作你來保修個做停側像儘元充先入全八共其具再冰凡出切到制刷剛剩加助動去參及只可右各合同含吻和品哪器團在地均填境增外多夠大天太失奇好始嬌字完定寫導小少就工左差己已帝幽幾序強怎思想成我或扇找把按掉控推換搭撤播擇收改攻放敏敗數斗新斷方旁是時晶暫更最會有望本杏果枝查株格案標樣正步武每民水決沒法清減潛火烈獨獵玄玉現瓣生用由界略畫疏的皇盤目相省看知禦秋秒種穿立第简算系約紅級結絨絹綺總繁繪缺羅聖能脂腸自至舊航色芝芬花芳草菊薦藏蘭血行衡製複要角計試話誰請计資質起足跳較輔近這通連道遠適選還部都配量金銷鐘開防限陸階隱雪零需露靈面頁順頭額香骨體高髮魂鳴鵝鸣麼黃點龍（），：；？｜';
   const to = new Map([...T].map((c, i) => [c, S[i]])), any = new RegExp(`[${T}]`, 'g'), swap = t => t.replace(any, c => to.get(c));
-  let on = false; try { on = localStorage.getItem(KEY) === 's'; } catch {}
+  let on = true; try { on = localStorage.getItem(KEY) !== 't'; } catch {}   // 简体, unless 繁體 was picked before
   const was = new WeakMap();                                             // node -> { what: its 繁體 }
   const one = (n, k, now, put) => {
     const old = was.get(n) || {};
